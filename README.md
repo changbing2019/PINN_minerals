@@ -73,6 +73,13 @@ Two scripts check the code and the published numbers:
   saved reports unchanged. `--quick` runs one case per group in about ten minutes. Report:
   `analysis/results/check_reproduction.md`.
 
+- `python analysis/trace_numbers.py` recomputes the numbers in the text of the paper that do not come from a
+  scoring report (values read from figures, interval integrals, timings, parity statistics) and compares each with
+  the stated value (about one minute on a CPU). Report: `analysis/results/trace_numbers.md`.
+- `analysis/results/review/` holds the additional analyses of the review (gradients and mass balance of the 2-D
+  equilibrium network, convergence of the reference, the near-inlet integral, timings), each with its script in
+  `review/scripts/`.
+
 ## Retraining
 
 Training is stochastic (random initialization, collocation points redrawn every epoch, non-deterministic GPU

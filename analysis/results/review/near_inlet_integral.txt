@@ -1,0 +1,16 @@
+time grid (300.0, 300, 600) (900 times)
+  y-integrated dP at x = 0 (node): exact 7388.8, PINN 198.8 mol/L dm
+  integral over x >= 1e-05 dm: exact   52.59, PINN   43.67 mol/L dm2, PINN/exact 0.830
+  integral over x >= 0.001 dm: exact   51.89, PINN   43.43 mol/L dm2, PINN/exact 0.837
+  integral over x >= 0.01 dm: exact   49.14, PINN   41.38 mol/L dm2, PINN/exact 0.842
+  integral over x >= 0.1 dm: exact   32.71, PINN   28.31 mol/L dm2, PINN/exact 0.865
+  integral over x >= 0.2 dm: exact   26.10, PINN   22.78 mol/L dm2, PINN/exact 0.873
+  uniform 0.01-dm trapezoid incl. x = 0 overweights the node by 36.9 mol/L dm2
+time grid (300.0, 600, 1200) (1800 times)
+  y-integrated dP at x = 0 (node): exact 7388.8, PINN 198.8 mol/L dm
+  integral over x >= 1e-05 dm: exact   52.59, PINN   43.67 mol/L dm2, PINN/exact 0.830
+  integral over x >= 0.001 dm: exact   51.89, PINN   43.43 mol/L dm2, PINN/exact 0.837
+  integral over x >= 0.01 dm: exact   49.14, PINN   41.38 mol/L dm2, PINN/exact 0.842
+  integral over x >= 0.1 dm: exact   32.71, PINN   28.31 mol/L dm2, PINN/exact 0.865
+  integral over x >= 0.2 dm: exact   26.10, PINN   22.78 mol/L dm2, PINN/exact 0.873
+  uniform 0.01-dm trapezoid incl. x = 0 overweights the node by 36.9 mol/L dm2
