@@ -2,7 +2,7 @@
 
 Written by `analysis/trace_numbers.py` from the checkpoints, the CORE2D runs and `analysis/results/review/timing_sources.csv` (manuscript_updated_v39.docx, supplementary_material.docx). A value agrees when the recomputed number rounds to it at the precision it is written with.
 
-39 statements checked, 0 disagree. Run time 33 s.
+39 statements checked, 0 disagree. Run time 34 s.
 
 | id | location | statement | stated | recomputed | source / method | agrees |
 |---|---|---|---|---|---|---|

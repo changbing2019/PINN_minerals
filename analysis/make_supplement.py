@@ -236,7 +236,8 @@ def main():
                    "minerals of a case; values in percent except ρ.",
               ["PINN", "Solute field NRMSE (%)", "Mineral field NRMSE (%)", "Error of ∫ΔP (%)", "ρ"],
               rows, [4.4, 3.2, 3.0, 2.6, 3.8],
-              note="The inert tracer C of the 2-D equilibrium cases is not included.")
+              note="The inert tracer C of the 2-D equilibrium cases is not scored for the PINN: it is a linear function of "
+                   "the mixing ratio, C = C_ambient + (C_plume − C_ambient) a, so its errors would repeat those of a.")
 
     # S3 -------------------------------------------------------------------
     blocks = [("Table S3a. Node checks of the 1-D equilibrium PINNs.", ["E1-1D", "E2-1D", "E3-1D"]),
@@ -385,7 +386,10 @@ def main():
                    "(quadrature in space and time; boundary fluxes by automatic differentiation). Units: mol L⁻¹ dm "
                    "(1-D) or mol L⁻¹ dm² (2-D). The last column is the difference between the mineral change implied "
                    "by the balance and the mineral change of the network (kinetic) or of the integrated rate "
-                   "(equilibrium), relative to the latter.",
+                   "(equilibrium), relative to the latter. Inflows are positive into the domain, outflow and wall flux "
+                   "positive out of it; mineral from balance = advective inflow + dispersive inflow − outflow − wall flux "
+                   "− storage change. A negative dispersive inflow is a dispersive flux out through the inlet, where "
+                   "dissolution raises the concentration downstream.",
               ["PINN", "Comp.", "Storage change", "Mineral change", "Advective inflow", "Dispersive inflow",
                "Outflow", "Wall flux", "Mineral from balance", "Difference (%)"],
               rows, [3.4, 0.9, 1.4, 1.4, 1.4, 1.4, 1.3, 1.1, 1.4, 1.3],
