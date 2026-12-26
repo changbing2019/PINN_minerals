@@ -1,0 +1,7 @@
+ref,file,snapshots,columns_compared,max_abs_diff
+E1_ref,OUTspx.out,61/61,I A+ B- C,0.0
+E1_ref,OUTmix.out,61/61,T(C) AB,0.0
+E2_ref,OUTspx.out,61/61,I A+ B-2 C,0.0
+E2_ref,OUTmix.out,61/61,T(C) A2B,0.0
+E3_ref,OUTspx.out,61/61,I A+ B- C+,0.0
+E3_ref,OUTmix.out,61/61,T(C) AB,0.0

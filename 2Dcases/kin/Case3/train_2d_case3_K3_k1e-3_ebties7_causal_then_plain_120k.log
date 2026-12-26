@@ -1,0 +1,66 @@
+<python-env>\lib\site-packages\torch\optim\lr_scheduler.py:240: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+  warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+[deck] K3_k1e-3: T=300 d  V=0.1  D_L=0.5  D_T=0.2  plume nodes y=(1.4, 2.6) (mass-equivalent step (1.3, 2.7))  AB: K=0.1 k=0.001/d, CB: K=0.01 k=0.002/d
+[deck]   initial {'A+': 0.2, 'B-': 0.5, 'C+': 0.02}  inflow [{'A+': 0.2, 'B-': 0.5, 'C+': 0.02}, {'A+': 0.5, 'B-': 0.2, 'C+': 0.05}]
+Seed: 7
+======================================================================
+Case 3 — 2D kinetic PINN (AB + CB)
+Domain: x=[0.0,10.0] y=[0.0,4.0] t=[0.0,300.0] days
+IC: A+=0.2, B-=0.5, C+=0.02, AB=0.9, CB=0.5
+Plume BC: A+=0.5, B-=0.2, C+=0.05 for y in [1.3,2.7]
+Inlet: instant switch at t = 0, weight 3.0
+Output: exact transport baseline + correction (scale 0.05, tied (s_AB, s_AB + s_CB, s_CB))
+Inputs: x, y, t + log(1+t/1)
+Extras: causal weighting off; batch resampled every epoch; no L-BFGS
+======================================================================
+IC: soft (loss term)
+  Building static tensors (col=6000, ic=2000, inlet=2000, out=1000, wall=1000)
+  Static tensors ready.
+Using device: cuda
+Omega_ic_ab=1.000, Omega_ic_cb=1.000
+Omega_plume_ab=1.000, Omega_plume_cb=1.000
+Loading init checkpoint: ./models_K3_k1e-3_ebties7_causal_80k/phase2_model.pth
+
+Training: full reactive system (40000 epochs)
+  P2 ep  1000/40000 | loss=1.166e-05 pde=1.117e-05 ic=1.565e-07 bc=3.366e-07 | ETA 594.5 min
+  P2 ep  2000/40000 | loss=1.767e-05 pde=1.696e-05 ic=3.805e-07 bc=3.217e-07 | ETA 494.3 min
+  P2 ep  3000/40000 | loss=1.362e-05 pde=1.310e-05 ic=2.016e-07 bc=3.223e-07 | ETA 443.9 min
+  P2 ep  4000/40000 | loss=3.417e-05 pde=3.358e-05 ic=2.363e-07 bc=3.527e-07 | ETA 445.1 min
+  P2 ep  5000/40000 | loss=1.956e-05 pde=1.897e-05 ic=2.856e-07 bc=3.109e-07 | ETA 440.4 min
+  P2 ep  6000/40000 | loss=2.374e-05 pde=2.322e-05 ic=1.782e-07 bc=3.458e-07 | ETA 424.1 min
+  P2 ep  7000/40000 | loss=2.397e-05 pde=2.324e-05 ic=3.412e-07 bc=3.884e-07 | ETA 397.1 min
+  P2 ep  8000/40000 | loss=1.687e-05 pde=1.629e-05 ic=2.354e-07 bc=3.449e-07 | ETA 372.6 min
+  P2 ep  9000/40000 | loss=3.157e-05 pde=3.083e-05 ic=3.960e-07 bc=3.417e-07 | ETA 351.8 min
+  P2 ep 10000/40000 | loss=1.734e-05 pde=1.683e-05 ic=1.942e-07 bc=3.177e-07 | ETA 337.0 min
+  P2 ep 11000/40000 | loss=1.120e-05 pde=1.065e-05 ic=2.502e-07 bc=2.964e-07 | ETA 326.2 min
+  P2 ep 12000/40000 | loss=9.080e-06 pde=8.622e-06 ic=1.594e-07 bc=2.984e-07 | ETA 315.4 min
+  P2 ep 13000/40000 | loss=1.836e-05 pde=1.781e-05 ic=1.770e-07 bc=3.678e-07 | ETA 299.3 min
+  P2 ep 14000/40000 | loss=1.827e-05 pde=1.771e-05 ic=2.043e-07 bc=3.478e-07 | ETA 281.1 min
+  P2 ep 15000/40000 | loss=4.249e-05 pde=4.198e-05 ic=1.777e-07 bc=3.323e-07 | ETA 264.4 min
+  P2 ep 16000/40000 | loss=1.724e-05 pde=1.673e-05 ic=1.463e-07 bc=3.614e-07 | ETA 248.9 min
+  P2 ep 17000/40000 | loss=2.382e-05 pde=2.316e-05 ic=3.485e-07 bc=3.081e-07 | ETA 234.3 min
+  P2 ep 18000/40000 | loss=1.080e-05 pde=1.024e-05 ic=2.652e-07 bc=2.986e-07 | ETA 220.6 min
+  P2 ep 19000/40000 | loss=1.031e-05 pde=9.802e-06 ic=1.710e-07 bc=3.349e-07 | ETA 207.5 min
+  P2 ep 20000/40000 | loss=5.887e-06 pde=5.456e-06 ic=1.344e-07 bc=2.971e-07 | ETA 195.0 min
+  P2 ep 21000/40000 | loss=2.892e-05 pde=2.847e-05 ic=1.731e-07 bc=2.779e-07 | ETA 183.0 min
+  P2 ep 22000/40000 | loss=9.110e-06 pde=8.672e-06 ic=1.504e-07 bc=2.873e-07 | ETA 171.5 min
+  P2 ep 23000/40000 | loss=7.671e-06 pde=7.221e-06 ic=1.354e-07 bc=3.145e-07 | ETA 160.3 min
+  P2 ep 24000/40000 | loss=3.290e-05 pde=3.248e-05 ic=1.478e-07 bc=2.675e-07 | ETA 149.4 min
+  P2 ep 25000/40000 | loss=1.399e-05 pde=1.353e-05 ic=1.454e-07 bc=3.137e-07 | ETA 138.8 min
+  P2 ep 26000/40000 | loss=1.071e-05 pde=1.027e-05 ic=1.294e-07 bc=3.145e-07 | ETA 128.5 min
+  P2 ep 27000/40000 | loss=1.383e-05 pde=1.340e-05 ic=1.574e-07 bc=2.719e-07 | ETA 118.4 min
+  P2 ep 28000/40000 | loss=7.483e-06 pde=7.082e-06 ic=1.291e-07 bc=2.720e-07 | ETA 108.5 min
+  P2 ep 29000/40000 | loss=7.866e-06 pde=7.500e-06 ic=1.074e-07 bc=2.580e-07 | ETA 98.8 min
+  P2 ep 30000/40000 | loss=1.561e-05 pde=1.519e-05 ic=1.321e-07 bc=2.869e-07 | ETA 89.2 min
+  P2 ep 31000/40000 | loss=1.056e-05 pde=1.020e-05 ic=1.135e-07 bc=2.457e-07 | ETA 79.8 min
+  P2 ep 32000/40000 | loss=7.192e-06 pde=6.841e-06 ic=1.051e-07 bc=2.460e-07 | ETA 70.6 min
+  P2 ep 33000/40000 | loss=4.463e-06 pde=4.051e-06 ic=1.089e-07 bc=3.031e-07 | ETA 61.4 min
+  P2 ep 34000/40000 | loss=2.839e-05 pde=2.798e-05 ic=1.166e-07 bc=3.010e-07 | ETA 52.4 min
+  P2 ep 35000/40000 | loss=5.457e-06 pde=5.061e-06 ic=9.994e-08 bc=2.959e-07 | ETA 43.4 min
+  P2 ep 36000/40000 | loss=4.727e-06 pde=4.340e-06 ic=1.049e-07 bc=2.824e-07 | ETA 34.6 min
+  P2 ep 37000/40000 | loss=6.802e-06 pde=6.440e-06 ic=9.994e-08 bc=2.629e-07 | ETA 25.8 min
+  P2 ep 38000/40000 | loss=2.026e-05 pde=1.990e-05 ic=1.011e-07 bc=2.558e-07 | ETA 17.2 min
+  P2 ep 39000/40000 | loss=6.571e-06 pde=6.214e-06 ic=1.012e-07 bc=2.556e-07 | ETA 8.5 min
+  P2 ep 40000/40000 | loss=4.766e-06 pde=4.408e-06 ic=9.565e-08 bc=2.627e-07 | ETA 0.0 min
+Training completed in 340.2 min
+Saved: ./case3_2d_K3_k1e-3_ebties7_ctp120k_breakthrough.png

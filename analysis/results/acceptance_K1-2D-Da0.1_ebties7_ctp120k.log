@@ -1,0 +1,4 @@
+K1-2D-Da0.1   ..\2Dcases\kin\Case1\models_K1_k1e-3_ebties7_causal_then_plain_120k\phase2_model.pth
+       case  checks  failed verdict
+K1-2D-Da0.1      31       0    PASS
+report: results\acceptance_K1-2D-Da0.1_ebties7_ctp120k.md

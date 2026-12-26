@@ -1,0 +1,4 @@
+K3-2D         2Dcases\kin\Case3\models_K3_k1e-3_lt1r025s7_causal_then_plain_120k\phase2_model.pth
+ case  checks  failed verdict
+K3-2D      51      13    FAIL
+report: analysis\results\acceptance_K3-2D_lt1r025s7_ctp120k.md

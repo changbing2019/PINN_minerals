@@ -1,0 +1,52 @@
+kind,model,train_h,start,end,core2d_cpu_s,source
+PINN training,1-D kinetic K1_k1e-3,1.4,2026-12-21 09:30,2026-12-21 10:53,,creation time of train_K1_k1e-3_causal_80k.log to last write of train_K1_k1e-3_ctp120k.log
+PINN training,1-D kinetic K1_k1e-2,1.4,2026-12-21 09:30,2026-12-21 10:53,,creation time of train_K1_k1e-2_causal_80k.log to last write of train_K1_k1e-2_ctp120k.log
+PINN training,1-D kinetic K1_k1e-1_w128f16,1.27,2026-12-21 10:56,2026-12-21 12:12,,creation time of train_K1_k1e-1_w128f16_causal_80k.log to last write of train_K1_k1e-1_w128f16_ctp120k.log
+PINN training,1-D kinetic K2_k1e-3,1.4,2026-12-21 09:30,2026-12-21 10:53,,creation time of train_K2_k1e-3_causal_80k.log to last write of train_K2_k1e-3_ctp120k.log
+PINN training,1-D kinetic K3_k1e-3,1.23,2026-12-19 16:41,2026-12-19 17:55,,creation time of train_K3_k1e-3_causal_80k.log to last write of train_K3_k1e-3_ctp120k.log
+PINN training,2-D kinetic K1_k1e-3 ebtie,4.85,2026-12-24 00:40,2026-12-24 05:31,,creation time of train_2d_case1_K1_k1e-3_ebtie_causal_80k.log to last write of train_2d_case1_K1_k1e-3_ebtie_causal_then_plain_120k.log
+PINN training,2-D kinetic K1_k1e-3 ebties7,5.27,2026-12-25 20:14,2026-12-26 01:31,,creation time of train_2d_case1_K1_k1e-3_ebties7_causal_80k.log to last write of train_2d_case1_K1_k1e-3_ebties7_causal_then_plain_120k.log
+PINN training,2-D kinetic K1_k1e-3 ebties13,5.26,2026-12-25 20:15,2026-12-26 01:31,,creation time of train_2d_case1_K1_k1e-3_ebties13_causal_80k.log to last write of train_2d_case1_K1_k1e-3_ebties13_causal_then_plain_120k.log
+PINN training,2-D kinetic K1_k1e-3 lt1r025,4.84,2026-12-21 18:41,2026-12-21 23:32,,creation time of train_2d_case1_K1_k1e-3_lt1r025_causal_80k.log to last write of train_2d_case1_K1_k1e-3_lt1r025_causal_then_plain_120k.log
+PINN training,2-D kinetic K1_k1e-3 lt1r025s7,9.06,2026-12-23 15:30,2026-12-24 00:34,,creation time of train_2d_case1_K1_k1e-3_lt1r025s7_causal_80k.log to last write of train_2d_case1_K1_k1e-3_lt1r025s7_causal_then_plain_120k.log
+PINN training,2-D kinetic K1_k1e-2 ebtie,8.46,2026-12-24 08:47,2026-12-24 17:15,,creation time of train_2d_case1_K1_k1e-2_ebtie_causal_80k.log to last write of train_2d_case1_K1_k1e-2_ebtie_causal_then_plain_120k.log
+PINN training,2-D kinetic K1_k1e-2 ebties7,12.22,2026-12-24 22:37,2026-12-25 10:51,,creation time of train_2d_case1_K1_k1e-2_ebties7_causal_80k.log to last write of train_2d_case1_K1_k1e-2_ebties7_causal_then_plain_120k.log
+PINN training,2-D kinetic K1_k1e-2 ebties13,9.4,2026-12-25 10:51,2026-12-25 20:14,,creation time of train_2d_case1_K1_k1e-2_ebties13_causal_80k.log to last write of train_2d_case1_K1_k1e-2_ebties13_causal_then_plain_120k.log
+PINN training,2-D kinetic K1_k1e-2 lt1r025,6.67,2026-12-21 23:33,2026-12-22 06:13,,creation time of train_2d_case1_K1_k1e-2_lt1r025_causal_80k.log to last write of train_2d_case1_K1_k1e-2_lt1r025_causal_then_plain_120k.log
+PINN training,2-D kinetic K1_k1e-2 lt1r025s7,9.14,2026-12-23 15:30,2026-12-24 00:39,,creation time of train_2d_case1_K1_k1e-2_lt1r025s7_causal_80k.log to last write of train_2d_case1_K1_k1e-2_lt1r025s7_causal_then_plain_120k.log
+PINN training,2-D kinetic K1_k1e-1 ebtie,8.47,2026-12-24 08:47,2026-12-24 17:15,,creation time of train_2d_case1_K1_k1e-1_ebtie_causal_80k.log to last write of train_2d_case1_K1_k1e-1_ebtie_causal_then_plain_120k.log
+PINN training,2-D kinetic K1_k1e-1 ebties7,12.23,2026-12-24 22:37,2026-12-25 10:51,,creation time of train_2d_case1_K1_k1e-1_ebties7_causal_80k.log to last write of train_2d_case1_K1_k1e-1_ebties7_causal_then_plain_120k.log
+PINN training,2-D kinetic K1_k1e-1 ebties13,12.22,2026-12-24 22:37,2026-12-25 10:51,,creation time of train_2d_case1_K1_k1e-1_ebties13_causal_80k.log to last write of train_2d_case1_K1_k1e-1_ebties13_causal_then_plain_120k.log
+PINN training,2-D kinetic K1_k1e-1 lt1r025,6.66,2026-12-21 23:33,2026-12-22 06:12,,creation time of train_2d_case1_K1_k1e-1_lt1r025_causal_80k.log to last write of train_2d_case1_K1_k1e-1_lt1r025_causal_then_plain_120k.log
+PINN training,2-D kinetic K1_k1e-1 lt1r025s7,3.36,2026-12-23 08:57,2026-12-23 12:19,,creation time of train_2d_case1_K1_k1e-1_lt1r025s7_causal_80k.log to last write of train_2d_case1_K1_k1e-1_lt1r025s7_causal_then_plain_120k.log
+PINN training,2-D kinetic K2_k1e-3 ebtie,8.49,2026-12-24 08:49,2026-12-24 17:19,,creation time of train_2d_case2_K2_k1e-3_ebtie_causal_80k.log to last write of train_2d_case2_K2_k1e-3_ebtie_causal_then_plain_120k.log
+PINN training,2-D kinetic K2_k1e-3 ebties7,9.41,2026-12-25 10:51,2026-12-25 20:15,,creation time of train_2d_case2_K2_k1e-3_ebties7_causal_80k.log to last write of train_2d_case2_K2_k1e-3_ebties7_causal_then_plain_120k.log
+PINN training,2-D kinetic K2_k1e-3 ebties13,9.41,2026-12-25 10:51,2026-12-25 20:16,,creation time of train_2d_case2_K2_k1e-3_ebties13_causal_80k.log to last write of train_2d_case2_K2_k1e-3_ebties13_causal_then_plain_120k.log
+PINN training,2-D kinetic K2_k1e-3 lt1r025,6.58,2026-12-21 23:35,2026-12-22 06:10,,creation time of train_2d_case2_K2_k1e-3_lt1r025_causal_80k.log to last write of train_2d_case2_K2_k1e-3_lt1r025_causal_then_plain_120k.log
+PINN training,2-D kinetic K2_k1e-3 lt1r025s7,8.97,2026-12-23 15:30,2026-12-24 00:28,,creation time of train_2d_case2_K2_k1e-3_lt1r025s7_causal_80k.log to last write of train_2d_case2_K2_k1e-3_lt1r025s7_causal_then_plain_120k.log
+PINN training,2-D kinetic K3_k1e-3 ebtie,9.49,2026-12-24 08:52,2026-12-24 18:21,,creation time of train_2d_case3_K3_k1e-3_ebtie_causal_80k.log to last write of train_2d_case3_K3_k1e-3_ebtie_causal_then_plain_120k.log
+PINN training,2-D kinetic K3_k1e-3 ebties7,16.38,2026-12-24 22:37,2026-12-25 15:00,,creation time of train_2d_case3_K3_k1e-3_ebties7_causal_80k.log to last write of train_2d_case3_K3_k1e-3_ebties7_causal_then_plain_120k.log
+PINN training,2-D kinetic K3_k1e-3 ebties13,16.37,2026-12-24 22:37,2026-12-25 14:59,,creation time of train_2d_case3_K3_k1e-3_ebties13_causal_80k.log to last write of train_2d_case3_K3_k1e-3_ebties13_causal_then_plain_120k.log
+PINN training,2-D kinetic K3_k1e-3 lt1r025,7.2,2026-12-21 23:35,2026-12-22 06:47,,creation time of train_2d_case3_K3_k1e-3_lt1r025_causal_80k.log to last write of train_2d_case3_K3_k1e-3_lt1r025_causal_then_plain_120k.log
+PINN training,2-D kinetic K3_k1e-3 lt1r025s7,4.16,2026-12-23 08:57,2026-12-23 13:07,,creation time of train_2d_case3_K3_k1e-3_lt1r025s7_causal_80k.log to last write of train_2d_case3_K3_k1e-3_lt1r025s7_causal_then_plain_120k.log
+PINN training,2-D equilibrium inletbc300_s2,3.82,2026-12-25 16:06,2026-12-25 19:55,,creation time of train_inletbc300_s2_causal80k.log to last write of train_inletbc300_s2_120k.log
+PINN training,2-D equilibrium inletbc300_s1,2.85,2026-12-25 22:13,2026-12-26 01:05,,creation time of train_inletbc300_s1_causal80k.log to last write of train_inletbc300_s1_120k.log
+PINN training,1-D equilibrium E1,0.0703,2026-12-14 17:47,2026-12-14 17:51,,creation to last write of train_t300_40k_cos.log
+PINN training,1-D equilibrium E2,0.0748,2026-12-14 17:52,2026-12-14 17:57,,creation to last write of train_t300_40k_cos.log
+PINN training,1-D equilibrium E3,0.0766,2026-12-14 17:57,2026-12-14 18:02,,creation to last write of train_t300_40k_cos.log
+CORE2D run,mineralreaction_kin/harmonized/K1_k1e-3,,,,1.69,CPU time printed by CORE2D (console.log)
+CORE2D run,mineralreaction_kin/harmonized/K1_k1e-2,,,,1.68,CPU time printed by CORE2D (console.log)
+CORE2D run,mineralreaction_kin/harmonized/K1_k1e-1,,,,1.69,CPU time printed by CORE2D (console.log)
+CORE2D run,mineralreaction_kin/harmonized/K2_k1e-3,,,,1.67,CPU time printed by CORE2D (console.log)
+CORE2D run,mineralreaction_kin/harmonized/K3_k1e-3,,,,1.76,CPU time printed by CORE2D (console.log)
+CORE2D run,2Dcases/harmonized/E1_ref,,,,8.86,CPU time printed by CORE2D (console.log)
+CORE2D run,2Dcases/harmonized/E2_ref,,,,8.91,CPU time printed by CORE2D (console.log)
+CORE2D run,2Dcases/harmonized/E3_ref,,,,14.26,CPU time printed by CORE2D (console.log)
+CORE2D run,2Dcases/harmonized/K1_k1e-3,,,,6.71,CPU time printed by CORE2D (console.log)
+CORE2D run,2Dcases/harmonized/K1_k1e-2,,,,7.03,CPU time printed by CORE2D (console.log)
+CORE2D run,2Dcases/harmonized/K1_k1e-1,,,,7.0,CPU time printed by CORE2D (console.log)
+CORE2D run,2Dcases/harmonized/K2_k1e-3,,,,6.87,CPU time printed by CORE2D (console.log)
+CORE2D run,2Dcases/harmonized/K3_k1e-3,,,,7.27,CPU time printed by CORE2D (console.log)
+CORE2D run,mineralreactions_equ/Case1/core2dv4_mineralEqu_run1,,,,2.71-2.74,"CPU time printed by CORE2D, two reruns on 2026-12-26 (outputs identical to the archived run)"
+CORE2D run,mineralreactions_equ/Case2/core2dv4_mineralEq_run2,,,,2.69-2.70,"CPU time printed by CORE2D, two reruns on 2026-12-26 (outputs identical to the archived run)"
+CORE2D run,mineralreactions_equ/Case3/core2dv4_mineralEq_run3,,,,3.13-3.19,"CPU time printed by CORE2D, two reruns on 2026-12-26 (outputs identical to the archived run)"

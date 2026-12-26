@@ -1,0 +1,21 @@
+case,check,quantity,where,value,threshold,sense,passed,note,ckpt
+E2-2D,node NRMSE,A+,"node 211 (x=2, y=0)",0.009353406873727689,0.05,<=,True,,2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,node NSE,A+,"node 211 (x=2, y=0)",0.7452198162222107,0.95,>=,False,,2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,t50 relative error,A+,"node 211 (x=2, y=0)",0.013275116274076407,0.1,<=,True,"t50 CORE2D 11.5 d, PINN 11.3 d",2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,node NRMSE,A+,"node 421 (x=4, y=0)",0.017979588042006143,0.05,<=,True,,2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,node NSE,A+,"node 421 (x=4, y=0)",0.7023261150142495,0.95,>=,False,,2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,t50 relative error,A+,"node 421 (x=4, y=0)",0.3088460151082106,0.1,<=,False,"t50 CORE2D 23.8 d, PINN 16.4 d",2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,node NRMSE,A+,"node 741 (x=7, y=1)",0.02048541404641719,0.05,<=,True,,2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,node NSE,A+,"node 741 (x=7, y=1)",0.789113720905738,0.95,>=,False,,2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,t50 relative error,A+,"node 741 (x=7, y=1)",0.38035227963725754,0.1,<=,False,"t50 CORE2D 43.0 d, PINN 26.6 d",2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,node NRMSE,B-2,"node 211 (x=2, y=0)",0.02054306030343696,0.05,<=,True,,2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,node NSE,B-2,"node 211 (x=2, y=0)",0.7877290325176558,0.95,>=,False,,2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,t50 relative error,B-2,"node 211 (x=2, y=0)",0.08650510839108304,0.1,<=,True,"t50 CORE2D 9.8 d, PINN 10.6 d",2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,node NRMSE,B-2,"node 421 (x=4, y=0)",0.03499962534861955,0.05,<=,True,,2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,node NSE,B-2,"node 421 (x=4, y=0)",0.7781703264871536,0.95,>=,False,,2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,t50 relative error,B-2,"node 421 (x=4, y=0)",0.2204730431797364,0.1,<=,False,"t50 CORE2D 19.5 d, PINN 15.2 d",2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,node NRMSE,B-2,"node 741 (x=7, y=1)",0.03976959944957828,0.05,<=,True,,2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,node NSE,B-2,"node 741 (x=7, y=1)",0.8446927942549318,0.95,>=,False,,2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,t50 relative error,B-2,"node 741 (x=7, y=1)",0.340219416173183,0.1,<=,False,"t50 CORE2D 37.5 d, PINN 24.7 d",2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,field NRMSE,A+,all snapshots,0.03824713544142096,0.05,<=,True,,2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth
+E2-2D,field NRMSE,B-2,all snapshots,0.05058003428485333,0.05,<=,False,,2Dcases\Equ\case2\model_backup_20261216\pinn_case2_final.pth

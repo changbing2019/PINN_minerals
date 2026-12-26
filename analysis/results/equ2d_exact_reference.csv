@@ -1,0 +1,127 @@
+case,check,quantity,where,value,threshold,sense,passed,note
+E1-2D exact,node NRMSE,A+,"node 211 (x=2, y=0)",0.0011940184834146345,0.05,<=,True,
+E1-2D exact,node NSE,A+,"node 211 (x=2, y=0)",0.9994994825825513,0.95,>=,True,
+E1-2D exact,t50 relative error,A+,"node 211 (x=2, y=0)",0.011848435154795216,0.1,<=,True,"t50 CORE2D 9.3 d, PINN 9.2 d"
+E1-2D exact,node NRMSE,A+,"node 421 (x=4, y=0)",0.0006002099043306657,0.05,<=,True,
+E1-2D exact,node NSE,A+,"node 421 (x=4, y=0)",0.9999524389006539,0.95,>=,True,
+E1-2D exact,t50 relative error,A+,"node 421 (x=4, y=0)",0.0050833630391918395,0.1,<=,True,"t50 CORE2D 18.3 d, PINN 18.2 d"
+E1-2D exact,node NRMSE,A+,"node 741 (x=7, y=1)",0.00017923151158083793,0.05,<=,True,
+E1-2D exact,node NSE,A+,"node 741 (x=7, y=1)",0.9999977080854372,0.95,>=,True,
+E1-2D exact,t50 relative error,A+,"node 741 (x=7, y=1)",0.0010185694600621192,0.1,<=,True,"t50 CORE2D 35.7 d, PINN 35.7 d"
+E1-2D exact,node NRMSE,B-,"node 211 (x=2, y=0)",0.0007295185605352683,0.05,<=,True,
+E1-2D exact,node NSE,B-,"node 211 (x=2, y=0)",0.9993620082030087,0.95,>=,True,
+E1-2D exact,t50 relative error,B-,"node 211 (x=2, y=0)",0.012514013776933636,0.1,<=,True,"t50 CORE2D 11.1 d, PINN 11.0 d"
+E1-2D exact,node NRMSE,B-,"node 421 (x=4, y=0)",0.00041127696787684255,0.05,<=,True,
+E1-2D exact,node NSE,B-,"node 421 (x=4, y=0)",0.9999339632348091,0.95,>=,True,
+E1-2D exact,t50 relative error,B-,"node 421 (x=4, y=0)",0.002823670535553995,0.1,<=,True,"t50 CORE2D 22.8 d, PINN 22.7 d"
+E1-2D exact,node NRMSE,B-,"node 741 (x=7, y=1)",0.0001358752813027618,0.05,<=,True,
+E1-2D exact,node NSE,B-,"node 741 (x=7, y=1)",0.9999960629685604,0.95,>=,True,
+E1-2D exact,t50 relative error,B-,"node 741 (x=7, y=1)",0.00244055125406741,0.1,<=,True,"t50 CORE2D 42.1 d, PINN 42.0 d"
+E1-2D exact,node NRMSE,C,"node 211 (x=2, y=0)",0.0009574169358259007,0.05,<=,True,
+E1-2D exact,node NSE,C,"node 211 (x=2, y=0)",0.999457304254011,0.95,>=,True,
+E1-2D exact,t50 relative error,C,"node 211 (x=2, y=0)",0.012221723739967744,0.1,<=,True,"t50 CORE2D 9.8 d, PINN 9.7 d"
+E1-2D exact,node NRMSE,C,"node 421 (x=4, y=0)",0.0004958339790281103,0.05,<=,True,
+E1-2D exact,node NSE,C,"node 421 (x=4, y=0)",0.9999480031446724,0.95,>=,True,
+E1-2D exact,t50 relative error,C,"node 421 (x=4, y=0)",0.004965854639060768,0.1,<=,True,"t50 CORE2D 19.7 d, PINN 19.6 d"
+E1-2D exact,node NRMSE,C,"node 741 (x=7, y=1)",0.0001264571445359885,0.05,<=,True,
+E1-2D exact,node NSE,C,"node 741 (x=7, y=1)",0.9999981654514044,0.95,>=,True,
+E1-2D exact,t50 relative error,C,"node 741 (x=7, y=1)",0.0012568309120650721,0.1,<=,True,"t50 CORE2D 37.9 d, PINN 37.8 d"
+E1-2D exact,node NRMSE,AB,"node 211 (x=2, y=0)",0.0005739734017769455,0.1,<=,True,
+E1-2D exact,node NRMSE,AB,"node 421 (x=4, y=0)",3.240417439122607e-05,0.1,<=,True,
+E1-2D exact,node NRMSE,AB,"node 741 (x=7, y=1)",4.111052915125874e-07,0.1,<=,True,
+E1-2D exact,field NRMSE,A+,snapshots t > 0,0.004103479032327182,0.05,<=,True,
+E1-2D exact,"field NRMSE (with t = 0, info)",A+,all snapshots,0.011109677206131489,inf,<=,True,
+E1-2D exact,field NRMSE,B-,snapshots t > 0,0.003940149720605416,0.05,<=,True,
+E1-2D exact,"field NRMSE (with t = 0, info)",B-,all snapshots,0.011031965955057399,inf,<=,True,
+E1-2D exact,field NRMSE,C,snapshots t > 0,0.0039469909707390526,0.05,<=,True,
+E1-2D exact,"field NRMSE (with t = 0, info)",C,all snapshots,0.011044976400029997,inf,<=,True,
+E1-2D exact,field NRMSE,AB,"snapshots t > 0, without the 21 inflow nodes",0.029078262665103702,0.1,<=,True,
+E1-2D exact,"field NRMSE (all nodes, info)",AB,snapshots t > 0,0.02879177033188279,inf,<=,True,
+E1-2D exact,"field NRMSE (with t = 0, info)",AB,"all snapshots, without inflow nodes",0.028838931330455335,inf,<=,True,
+E1-2D exact,∫ΔM relative error,AB,"t = 300 d, x ≥ x_1 (without inflow nodes)",0.02392091710656278,0.1,<=,True,"∫ΔM CORE2D 26.73, PINN 26.09"
+E1-2D exact,"∫ΔM relative error (all nodes, info)",AB,t = 300 d,0.06996656567520423,inf,<=,True,"∫ΔM CORE2D 30.7, PINN 32.85"
+E1-2D exact,ΔM sign agreement,AB,3192 significant points,1.0,1.0,>=,True,
+E2-2D exact,node NRMSE,A+,"node 211 (x=2, y=0)",0.0004927843155830568,0.05,<=,True,
+E2-2D exact,node NSE,A+,"node 211 (x=2, y=0)",0.9992928040798807,0.95,>=,True,
+E2-2D exact,t50 relative error,A+,"node 211 (x=2, y=0)",0.02094394360830131,0.1,<=,True,"t50 CORE2D 11.5 d, PINN 11.3 d"
+E2-2D exact,node NRMSE,A+,"node 421 (x=4, y=0)",0.0003550651960947937,0.05,<=,True,
+E2-2D exact,node NSE,A+,"node 421 (x=4, y=0)",0.9998839092890757,0.95,>=,True,
+E2-2D exact,t50 relative error,A+,"node 421 (x=4, y=0)",0.011189236876333686,0.1,<=,True,"t50 CORE2D 23.8 d, PINN 23.5 d"
+E2-2D exact,node NRMSE,A+,"node 741 (x=7, y=1)",0.00023203590860181104,0.05,<=,True,
+E2-2D exact,node NSE,A+,"node 741 (x=7, y=1)",0.9999729436486551,0.95,>=,True,
+E2-2D exact,t50 relative error,A+,"node 741 (x=7, y=1)",0.003428623334065412,0.1,<=,True,"t50 CORE2D 43.0 d, PINN 43.1 d"
+E2-2D exact,node NRMSE,B-2,"node 211 (x=2, y=0)",0.0010367907551351097,0.05,<=,True,
+E2-2D exact,node NSE,B-2,"node 211 (x=2, y=0)",0.9994593172060084,0.95,>=,True,
+E2-2D exact,t50 relative error,B-2,"node 211 (x=2, y=0)",0.010870951305736188,0.1,<=,True,"t50 CORE2D 9.8 d, PINN 9.6 d"
+E2-2D exact,node NRMSE,B-2,"node 421 (x=4, y=0)",0.0005392745964076503,0.05,<=,True,
+E2-2D exact,node NSE,B-2,"node 421 (x=4, y=0)",0.9999473361295232,0.95,>=,True,
+E2-2D exact,t50 relative error,B-2,"node 421 (x=4, y=0)",0.005000290032256649,0.1,<=,True,"t50 CORE2D 19.5 d, PINN 19.4 d"
+E2-2D exact,node NRMSE,B-2,"node 741 (x=7, y=1)",0.0001525891293543715,0.05,<=,True,
+E2-2D exact,node NSE,B-2,"node 741 (x=7, y=1)",0.9999977136834384,0.95,>=,True,
+E2-2D exact,t50 relative error,B-2,"node 741 (x=7, y=1)",0.0005718325012880615,0.1,<=,True,"t50 CORE2D 37.5 d, PINN 37.5 d"
+E2-2D exact,node NRMSE,C,"node 211 (x=2, y=0)",0.0009574169358259007,0.05,<=,True,
+E2-2D exact,node NSE,C,"node 211 (x=2, y=0)",0.999457304254011,0.95,>=,True,
+E2-2D exact,t50 relative error,C,"node 211 (x=2, y=0)",0.012221723739967744,0.1,<=,True,"t50 CORE2D 9.8 d, PINN 9.7 d"
+E2-2D exact,node NRMSE,C,"node 421 (x=4, y=0)",0.0004958339790281103,0.05,<=,True,
+E2-2D exact,node NSE,C,"node 421 (x=4, y=0)",0.9999480031446724,0.95,>=,True,
+E2-2D exact,t50 relative error,C,"node 421 (x=4, y=0)",0.004965854639060768,0.1,<=,True,"t50 CORE2D 19.7 d, PINN 19.6 d"
+E2-2D exact,node NRMSE,C,"node 741 (x=7, y=1)",0.0001264571445359885,0.05,<=,True,
+E2-2D exact,node NSE,C,"node 741 (x=7, y=1)",0.9999981654514044,0.95,>=,True,
+E2-2D exact,t50 relative error,C,"node 741 (x=7, y=1)",0.0012568309120650721,0.1,<=,True,"t50 CORE2D 37.9 d, PINN 37.8 d"
+E2-2D exact,node NRMSE,A2B,"node 211 (x=2, y=0)",0.0001499395114975204,0.1,<=,True,
+E2-2D exact,node NRMSE,A2B,"node 421 (x=4, y=0)",1.0395007095166908e-05,0.1,<=,True,
+E2-2D exact,node NRMSE,A2B,"node 741 (x=7, y=1)",1.510891124299294e-07,0.1,<=,True,
+E2-2D exact,field NRMSE,A+,snapshots t > 0,0.003631490604842117,0.05,<=,True,
+E2-2D exact,"field NRMSE (with t = 0, info)",A+,all snapshots,0.01089984478463935,inf,<=,True,
+E2-2D exact,field NRMSE,B-2,snapshots t > 0,0.004047128869084955,0.05,<=,True,
+E2-2D exact,"field NRMSE (with t = 0, info)",B-2,all snapshots,0.011085344036641236,inf,<=,True,
+E2-2D exact,field NRMSE,C,snapshots t > 0,0.0039469909707390526,0.05,<=,True,
+E2-2D exact,"field NRMSE (with t = 0, info)",C,all snapshots,0.011044976400029997,inf,<=,True,
+E2-2D exact,field NRMSE,A2B,"snapshots t > 0, without the 21 inflow nodes",0.02644192505172991,0.1,<=,True,
+E2-2D exact,"field NRMSE (all nodes, info)",A2B,snapshots t > 0,0.026181407121543744,inf,<=,True,
+E2-2D exact,"field NRMSE (with t = 0, info)",A2B,"all snapshots, without inflow nodes",0.026224292338036286,inf,<=,True,
+E2-2D exact,∫ΔM relative error,A2B,"t = 300 d, x ≥ x_1 (without inflow nodes)",0.050357603867324484,0.1,<=,True,"∫ΔM CORE2D 11.44, PINN 10.86"
+E2-2D exact,"∫ΔM relative error (all nodes, info)",A2B,t = 300 d,0.07332026028958336,inf,<=,True,"∫ΔM CORE2D 13.63, PINN 14.63"
+E2-2D exact,ΔM sign agreement,A2B,2236 significant points,1.0,1.0,>=,True,
+E3-2D exact,node NRMSE,A+,"node 211 (x=2, y=0)",0.0007379187663157295,0.05,<=,True,
+E3-2D exact,node NSE,A+,"node 211 (x=2, y=0)",0.999369383107065,0.95,>=,True,
+E3-2D exact,t50 relative error,A+,"node 211 (x=2, y=0)",0.013143884304967286,0.1,<=,True,"t50 CORE2D 11.1 d, PINN 11.0 d"
+E3-2D exact,node NRMSE,A+,"node 421 (x=4, y=0)",0.0004173971308929603,0.05,<=,True,
+E3-2D exact,node NSE,A+,"node 421 (x=4, y=0)",0.9999341346355518,0.95,>=,True,
+E3-2D exact,t50 relative error,A+,"node 421 (x=4, y=0)",0.005948371954444878,0.1,<=,True,"t50 CORE2D 22.8 d, PINN 22.6 d"
+E3-2D exact,node NRMSE,A+,"node 741 (x=7, y=1)",0.0001319474366129487,0.05,<=,True,
+E3-2D exact,node NSE,A+,"node 741 (x=7, y=1)",0.9999964058695258,0.95,>=,True,
+E3-2D exact,t50 relative error,A+,"node 741 (x=7, y=1)",0.0018026229572344714,0.1,<=,True,"t50 CORE2D 42.0 d, PINN 41.9 d"
+E3-2D exact,node NRMSE,B-,"node 211 (x=2, y=0)",0.0012094269953519426,0.05,<=,True,
+E3-2D exact,node NSE,B-,"node 211 (x=2, y=0)",0.9994990525236689,0.95,>=,True,
+E3-2D exact,t50 relative error,B-,"node 211 (x=2, y=0)",0.012495309007852526,0.1,<=,True,"t50 CORE2D 9.2 d, PINN 9.1 d"
+E3-2D exact,node NRMSE,B-,"node 421 (x=4, y=0)",0.0006150040122423021,0.05,<=,True,
+E3-2D exact,node NSE,B-,"node 421 (x=4, y=0)",0.9999510959428658,0.95,>=,True,
+E3-2D exact,t50 relative error,B-,"node 421 (x=4, y=0)",0.004989374464478519,0.1,<=,True,"t50 CORE2D 18.2 d, PINN 18.1 d"
+E3-2D exact,node NRMSE,B-,"node 741 (x=7, y=1)",0.0001875764916320789,0.05,<=,True,
+E3-2D exact,node NSE,B-,"node 741 (x=7, y=1)",0.9999975429596544,0.95,>=,True,
+E3-2D exact,t50 relative error,B-,"node 741 (x=7, y=1)",0.0018718368115407283,0.1,<=,True,"t50 CORE2D 35.6 d, PINN 35.5 d"
+E3-2D exact,node NRMSE,C+,"node 211 (x=2, y=0)",0.0007379187663156799,0.05,<=,True,
+E3-2D exact,node NSE,C+,"node 211 (x=2, y=0)",0.9993693831070651,0.95,>=,True,
+E3-2D exact,t50 relative error,C+,"node 211 (x=2, y=0)",0.013143884304966803,0.1,<=,True,"t50 CORE2D 11.1 d, PINN 11.0 d"
+E3-2D exact,node NRMSE,C+,"node 421 (x=4, y=0)",0.00041739713089292553,0.05,<=,True,
+E3-2D exact,node NSE,C+,"node 421 (x=4, y=0)",0.9999341346355518,0.95,>=,True,
+E3-2D exact,t50 relative error,C+,"node 421 (x=4, y=0)",0.005948371954442695,0.1,<=,True,"t50 CORE2D 22.8 d, PINN 22.6 d"
+E3-2D exact,node NRMSE,C+,"node 741 (x=7, y=1)",0.00013194743661292855,0.05,<=,True,
+E3-2D exact,node NSE,C+,"node 741 (x=7, y=1)",0.9999964058695258,0.95,>=,True,
+E3-2D exact,t50 relative error,C+,"node 741 (x=7, y=1)",0.0018026229572341323,0.1,<=,True,"t50 CORE2D 42.0 d, PINN 41.9 d"
+E3-2D exact,node NRMSE,AB,"node 211 (x=2, y=0)",0.000689595552463549,0.1,<=,True,
+E3-2D exact,node NRMSE,AB,"node 421 (x=4, y=0)",3.7902107295522914e-05,0.1,<=,True,
+E3-2D exact,node NRMSE,AB,"node 741 (x=7, y=1)",1.0346097753721151e-06,0.1,<=,True,
+E3-2D exact,field NRMSE,A+,snapshots t > 0,0.003944865847901962,0.05,<=,True,
+E3-2D exact,"field NRMSE (with t = 0, info)",A+,all snapshots,0.011034262649519318,inf,<=,True,
+E3-2D exact,field NRMSE,B-,snapshots t > 0,0.004106378005564603,0.05,<=,True,
+E3-2D exact,"field NRMSE (with t = 0, info)",B-,all snapshots,0.01111099657461592,inf,<=,True,
+E3-2D exact,field NRMSE,C+,snapshots t > 0,0.003944865847902049,0.05,<=,True,
+E3-2D exact,"field NRMSE (with t = 0, info)",C+,all snapshots,0.011034262649519346,inf,<=,True,
+E3-2D exact,field NRMSE,AB,"snapshots t > 0, without the 21 inflow nodes",0.032452116995008606,0.1,<=,True,
+E3-2D exact,"field NRMSE (all nodes, info)",AB,snapshots t > 0,0.032132383906999344,inf,<=,True,
+E3-2D exact,"field NRMSE (with t = 0, info)",AB,"all snapshots, without inflow nodes",0.03218501683974723,inf,<=,True,
+E3-2D exact,∫ΔM relative error,AB,"t = 300 d, x ≥ x_1 (without inflow nodes)",0.016634900997812736,0.1,<=,True,"∫ΔM CORE2D 25.37, PINN 24.95"
+E3-2D exact,"∫ΔM relative error (all nodes, info)",AB,t = 300 d,0.08051822001085132,inf,<=,True,"∫ΔM CORE2D 29.03, PINN 31.37"
+E3-2D exact,ΔM sign agreement,AB,3329 significant points,1.0,1.0,>=,True,

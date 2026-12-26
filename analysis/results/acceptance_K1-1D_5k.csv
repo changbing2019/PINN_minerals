@@ -1,0 +1,32 @@
+case,check,quantity,where,value,threshold,sense,passed,note
+K1-1D-Da0.1,node NRMSE,A+,node 21 (x=2),0.0638643723562626,0.05,<=,False,
+K1-1D-Da0.1,node NSE,A+,node 21 (x=2),0.8516972205157809,0.95,>=,False,
+K1-1D-Da0.1,t50 relative error,A+,node 21 (x=2),0.4803070733518757,0.1,<=,False,"t50 CORE2D 13.1 d, PINN 6.8 d"
+K1-1D-Da0.1,node NRMSE,A+,node 42 (x=4),0.11930444829161498,0.05,<=,False,
+K1-1D-Da0.1,node NSE,A+,node 42 (x=4),0.7236257830400301,0.95,>=,False,
+K1-1D-Da0.1,t50 relative error,A+,node 42 (x=4),0.6001133462081246,0.1,<=,False,"t50 CORE2D 30.8 d, PINN 12.3 d"
+K1-1D-Da0.1,node NRMSE,A+,node 71 (x=7),0.27821263850857403,0.05,<=,False,
+K1-1D-Da0.1,node NSE,A+,node 71 (x=7),-0.08541535602895434,0.95,>=,False,
+K1-1D-Da0.1,t50 relative error,A+,node 71 (x=7),0.7237332651209848,0.1,<=,False,"t50 CORE2D 58.8 d, PINN 16.2 d"
+K1-1D-Da0.1,node NRMSE,B-,node 21 (x=2),0.1473475121296792,0.05,<=,False,
+K1-1D-Da0.1,node NSE,B-,node 21 (x=2),0.05727391399275017,0.95,>=,False,
+K1-1D-Da0.1,t50 relative error,B-,node 21 (x=2),0.3873273309980159,0.1,<=,False,"t50 CORE2D 12.5 d, PINN 7.6 d"
+K1-1D-Da0.1,node NRMSE,B-,node 42 (x=4),0.29229847798568437,0.05,<=,False,
+K1-1D-Da0.1,node NSE,B-,node 42 (x=4),-1.3291858244014008,0.95,>=,False,
+K1-1D-Da0.1,t50 relative error,B-,node 42 (x=4),0.5342724911493609,0.1,<=,False,"t50 CORE2D 29.1 d, PINN 13.6 d"
+K1-1D-Da0.1,node NRMSE,B-,node 71 (x=7),0.5355610325670371,0.05,<=,False,
+K1-1D-Da0.1,node NSE,B-,node 71 (x=7),-6.435370125359573,0.95,>=,False,
+K1-1D-Da0.1,t50 relative error,B-,node 71 (x=7),0.6715688332233232,0.1,<=,False,"t50 CORE2D 54.8 d, PINN 18.0 d"
+K1-1D-Da0.1,node NRMSE,AB,node 21 (x=2),0.032086469680740394,0.1,<=,True,
+K1-1D-Da0.1,node NSE,AB,node 21 (x=2),0.9854911942688914,0.9,>=,True,
+K1-1D-Da0.1,node NRMSE,AB,node 42 (x=4),0.10811542569365643,0.1,<=,False,
+K1-1D-Da0.1,node NSE,AB,node 42 (x=4),0.7924349454050982,0.9,>=,False,
+K1-1D-Da0.1,node NRMSE,AB,node 71 (x=7),0.22995912893585357,0.1,<=,False,
+K1-1D-Da0.1,node NSE,AB,node 71 (x=7),-0.4225919541368157,0.9,>=,False,
+K1-1D-Da0.1,field NRMSE,A+,all snapshots,0.22732393670752243,0.05,<=,False,
+K1-1D-Da0.1,field NRMSE,B-,all snapshots,0.433407400979627,0.05,<=,False,
+K1-1D-Da0.1,field NRMSE,AB,all snapshots,0.19917073522831083,0.1,<=,False,
+K1-1D-Da0.1,∫ΔM relative error,AB,t = 300 d,0.357917750736553,0.1,<=,False,"∫ΔM CORE2D -1.473, PINN -2"
+K1-1D-Da0.1,ΔM sign agreement,AB,2462 significant points,1.0,1.0,>=,True,
+K1-1D-Da0.1,PINN RMSE / kinetic signal,A+,all snapshots,0.48957079907173356,0.3333333333333333,<=,False,"signal = RMSE(kinetic - equilibrium) = 0.0929, PINN RMSE 0.0455"
+K1-1D-Da0.1,PINN RMSE / kinetic signal,B-,all snapshots,0.4667074776143929,0.3333333333333333,<=,False,"signal = RMSE(kinetic - equilibrium) = 0.0929, PINN RMSE 0.0433"

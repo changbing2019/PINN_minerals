@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+figures/
+analysis/results/supplementary_material.docx
+
+# created when the analysis loads a training script
+**/figures*/

@@ -1,0 +1,11 @@
+K1_k1e-3 A+: PINN RMSE 0.0012 | kinetic-vs-nonreactive 0.00541 -> rho_nr 0.223 | kinetic-vs-equilibrium 0.0227 -> rho 0.053 | nonreactive model rho_nr 1.00
+K1_k1e-3 B-: PINN RMSE 0.00121 | kinetic-vs-nonreactive 0.00544 -> rho_nr 0.223 | kinetic-vs-equilibrium 0.0227 -> rho 0.054 | nonreactive model rho_nr 1.00
+K1_k1e-2 A+: PINN RMSE 0.00119 | kinetic-vs-nonreactive 0.019 -> rho_nr 0.063 | kinetic-vs-equilibrium 0.0112 -> rho 0.107 | nonreactive model rho_nr 1.00
+K1_k1e-2 B-: PINN RMSE 0.00119 | kinetic-vs-nonreactive 0.019 -> rho_nr 0.062 | kinetic-vs-equilibrium 0.0112 -> rho 0.106 | nonreactive model rho_nr 1.00
+K1_k1e-1 A+: PINN RMSE 0.00119 | kinetic-vs-nonreactive 0.0257 -> rho_nr 0.046 | kinetic-vs-equilibrium 0.00423 -> rho 0.282 | nonreactive model rho_nr 1.00
+K1_k1e-1 B-: PINN RMSE 0.00119 | kinetic-vs-nonreactive 0.0257 -> rho_nr 0.046 | kinetic-vs-equilibrium 0.00423 -> rho 0.281 | nonreactive model rho_nr 1.00
+K2_k1e-3 A+: PINN RMSE 0.000758 | kinetic-vs-nonreactive 0.012 -> rho_nr 0.063 | kinetic-vs-equilibrium 0.0109 -> rho 0.069 | nonreactive model rho_nr 1.00
+K2_k1e-3 B-2: PINN RMSE 0.0016 | kinetic-vs-nonreactive 0.00618 -> rho_nr 0.259 | kinetic-vs-equilibrium 0.00547 -> rho 0.292 | nonreactive model rho_nr 1.00
+K3_k1e-3 A+: PINN RMSE 0.00121 | kinetic-vs-nonreactive 0.00519 -> rho_nr 0.234 | kinetic-vs-equilibrium 0.0218 -> rho 0.056 | nonreactive model rho_nr 1.00
+K3_k1e-3 B-: PINN RMSE 0.00122 | kinetic-vs-nonreactive 0.00804 -> rho_nr 0.151 | kinetic-vs-equilibrium 0.0217 -> rho 0.056 | nonreactive model rho_nr 1.00
+K3_k1e-3 C+: PINN RMSE 0.00016 | kinetic-vs-nonreactive 0.00296 -> rho_nr 0.054 | kinetic-vs-equilibrium 0.000877 -> rho 0.182 | nonreactive model rho_nr 1.00

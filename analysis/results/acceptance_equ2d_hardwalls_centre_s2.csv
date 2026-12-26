@@ -1,0 +1,105 @@
+case,check,quantity,where,value,threshold,sense,passed,note,ckpt
+E1-2D,node NRMSE,A+,"node 221 (x=2, y=2)",0.015563016330942071,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,node NSE,A+,"node 221 (x=2, y=2)",0.9315170781044861,0.95,>=,False,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,t50 relative error,A+,"node 221 (x=2, y=2)",0.301400232730093,0.1,<=,False,"t50 CORE2D 3.5 d, PINN 4.6 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,node NRMSE,A+,"node 431 (x=4, y=2)",0.004027092363586022,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,node NSE,A+,"node 431 (x=4, y=2)",0.9979062686990238,0.95,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,t50 relative error,A+,"node 431 (x=4, y=2)",0.07373293301313784,0.1,<=,True,"t50 CORE2D 15.7 d, PINN 16.8 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,node NRMSE,A+,"node 746 (x=7, y=2)",0.006510840461553855,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,node NSE,A+,"node 746 (x=7, y=2)",0.9969772784164868,0.95,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,t50 relative error,A+,"node 746 (x=7, y=2)",0.021381659888006523,0.1,<=,True,"t50 CORE2D 35.6 d, PINN 34.8 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,node NRMSE,B-,"node 221 (x=2, y=2)",0.012164913239741492,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,node NSE,B-,"node 221 (x=2, y=2)",0.9145841493483994,0.95,>=,False,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,t50 relative error,B-,"node 221 (x=2, y=2)",0.22719566899233706,0.1,<=,False,"t50 CORE2D 5.1 d, PINN 6.3 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,node NRMSE,B-,"node 431 (x=4, y=2)",0.0023241916849936926,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,node NSE,B-,"node 431 (x=4, y=2)",0.9981182698072587,0.95,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,t50 relative error,B-,"node 431 (x=4, y=2)",0.06568823044283137,0.1,<=,True,"t50 CORE2D 20.3 d, PINN 21.7 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,node NRMSE,B-,"node 746 (x=7, y=2)",0.004536296753104891,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,node NSE,B-,"node 746 (x=7, y=2)",0.9956288896140176,0.95,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,t50 relative error,B-,"node 746 (x=7, y=2)",0.018219869266285982,0.1,<=,True,"t50 CORE2D 41.9 d, PINN 41.1 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,node NRMSE,AB,"node 221 (x=2, y=2)",0.004440208203054677,0.1,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,node NRMSE,AB,"node 431 (x=4, y=2)",0.00014114699441984124,0.1,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,node NRMSE,AB,"node 746 (x=7, y=2)",2.6491403203962857e-05,0.1,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,field NRMSE,A+,snapshots t > 0,0.025498506079269175,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,"field NRMSE (with t = 0, info)",A+,all snapshots,0.02532886203502048,inf,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,field NRMSE,B-,snapshots t > 0,0.024726127610620822,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,"field NRMSE (with t = 0, info)",B-,all snapshots,0.024530252499972184,inf,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,field NRMSE,AB,"snapshots t > 0, without the 21 inflow nodes",0.01694569391191458,0.1,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,"field NRMSE (all nodes, info)",AB,snapshots t > 0,0.01677873719091701,inf,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,"field NRMSE (with t = 0, info)",AB,"all snapshots, without inflow nodes",0.016806220808339236,inf,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,∫ΔM relative error,AB,"t = 300 d, x ≥ x_1 (without inflow nodes)",0.31152737895058047,0.1,<=,False,"∫ΔM CORE2D 26.73, PINN 18.4",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,"∫ΔM relative error (all nodes, info)",AB,t = 300 d,0.26371466384107134,inf,<=,True,"∫ΔM CORE2D 30.7, PINN 22.6",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E1-2D,ΔM sign agreement,AB,3192 significant points,1.0,1.0,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,node NRMSE,A+,"node 221 (x=2, y=2)",0.00869308196233957,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,node NSE,A+,"node 221 (x=2, y=2)",0.9077189032029873,0.95,>=,False,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,t50 relative error,A+,"node 221 (x=2, y=2)",0.2147667275944421,0.1,<=,False,"t50 CORE2D 5.5 d, PINN 6.7 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,node NRMSE,A+,"node 431 (x=4, y=2)",0.001537312479351904,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,node NSE,A+,"node 431 (x=4, y=2)",0.998100829005883,0.95,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,t50 relative error,A+,"node 431 (x=4, y=2)",0.06576150311229532,0.1,<=,True,"t50 CORE2D 21.2 d, PINN 22.6 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,node NRMSE,A+,"node 746 (x=7, y=2)",0.0030610759764219675,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,node NSE,A+,"node 746 (x=7, y=2)",0.9953124885226853,0.95,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,t50 relative error,A+,"node 746 (x=7, y=2)",0.022407638138190886,0.1,<=,True,"t50 CORE2D 43.3 d, PINN 42.3 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,node NRMSE,B-2,"node 221 (x=2, y=2)",0.0145998106754495,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,node NSE,B-2,"node 221 (x=2, y=2)",0.9264781112801345,0.95,>=,False,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,t50 relative error,B-2,"node 221 (x=2, y=2)",0.2736603581551846,0.1,<=,False,"t50 CORE2D 3.9 d, PINN 5.0 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,node NRMSE,B-2,"node 431 (x=4, y=2)",0.00340987239507732,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,node NSE,B-2,"node 431 (x=4, y=2)",0.9979984184580746,0.95,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,t50 relative error,B-2,"node 431 (x=4, y=2)",0.0715390171786127,0.1,<=,True,"t50 CORE2D 16.9 d, PINN 18.2 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,node NRMSE,B-2,"node 746 (x=7, y=2)",0.00589403977999433,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,node NSE,B-2,"node 746 (x=7, y=2)",0.996594254726508,0.95,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,t50 relative error,B-2,"node 746 (x=7, y=2)",0.020920551573210645,0.1,<=,True,"t50 CORE2D 37.4 d, PINN 36.6 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,node NRMSE,A2B,"node 221 (x=2, y=2)",0.002451441390923096,0.1,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,node NRMSE,A2B,"node 431 (x=4, y=2)",4.642373362774346e-05,0.1,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,node NRMSE,A2B,"node 746 (x=7, y=2)",6.648341276245507e-06,0.1,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,field NRMSE,A+,snapshots t > 0,0.030142013989050063,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,"field NRMSE (with t = 0, info)",A+,all snapshots,0.029896369924453253,inf,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,field NRMSE,B-2,snapshots t > 0,0.024002271644246124,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,"field NRMSE (with t = 0, info)",B-2,all snapshots,0.023830950974372447,inf,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,field NRMSE,A2B,"snapshots t > 0, without the 21 inflow nodes",0.018569792097448513,0.1,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,"field NRMSE (all nodes, info)",A2B,snapshots t > 0,0.018386834018876305,inf,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,"field NRMSE (with t = 0, info)",A2B,"all snapshots, without inflow nodes",0.01841695170330218,inf,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,∫ΔM relative error,A2B,"t = 300 d, x ≥ x_1 (without inflow nodes)",0.40901973728346913,0.1,<=,False,"∫ΔM CORE2D 11.44, PINN 6.758",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,"∫ΔM relative error (all nodes, info)",A2B,t = 300 d,0.3547857265384409,inf,<=,True,"∫ΔM CORE2D 13.63, PINN 8.794",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E2-2D,ΔM sign agreement,A2B,2236 significant points,1.0,1.0,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,A+,"node 221 (x=2, y=2)",0.012286854439836068,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,A+,"node 221 (x=2, y=2)",0.9149455222371048,0.95,>=,False,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,A+,"node 221 (x=2, y=2)",0.23143011676280084,0.1,<=,False,"t50 CORE2D 5.0 d, PINN 6.2 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,A+,"node 431 (x=4, y=2)",0.0023624266965304457,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,A+,"node 431 (x=4, y=2)",0.998114213969901,0.95,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,A+,"node 431 (x=4, y=2)",0.0659971973009141,0.1,<=,True,"t50 CORE2D 20.2 d, PINN 21.6 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,A+,"node 746 (x=7, y=2)",0.004600480651734076,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,A+,"node 746 (x=7, y=2)",0.9956468953042977,0.95,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,A+,"node 746 (x=7, y=2)",0.019412813657591947,0.1,<=,True,"t50 CORE2D 41.8 d, PINN 41.0 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,B-,"node 221 (x=2, y=2)",0.015624108137267289,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,B-,"node 221 (x=2, y=2)",0.9317597832598233,0.95,>=,False,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,B-,"node 221 (x=2, y=2)",0.30136863038921274,0.1,<=,False,"t50 CORE2D 3.5 d, PINN 4.5 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,B-,"node 431 (x=4, y=2)",0.0040753610940573925,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,B-,"node 431 (x=4, y=2)",0.997895407436469,0.95,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,B-,"node 431 (x=4, y=2)",0.07266472354969544,0.1,<=,True,"t50 CORE2D 15.6 d, PINN 16.7 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,B-,"node 746 (x=7, y=2)",0.0065479827503227865,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,B-,"node 746 (x=7, y=2)",0.997007116314955,0.95,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,B-,"node 746 (x=7, y=2)",0.021027708677970172,0.1,<=,True,"t50 CORE2D 35.4 d, PINN 34.7 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,C+,"node 221 (x=2, y=2)",0.012286854439836094,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,C+,"node 221 (x=2, y=2)",0.9149455222371043,0.95,>=,False,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,C+,"node 221 (x=2, y=2)",0.23143011676280023,0.1,<=,False,"t50 CORE2D 5.1 d, PINN 6.2 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,C+,"node 431 (x=4, y=2)",0.0023624266965304374,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,C+,"node 431 (x=4, y=2)",0.998114213969901,0.95,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,C+,"node 431 (x=4, y=2)",0.06599719730091316,0.1,<=,True,"t50 CORE2D 20.3 d, PINN 21.6 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,C+,"node 746 (x=7, y=2)",0.004600480651734035,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,C+,"node 746 (x=7, y=2)",0.9956468953042978,0.95,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,C+,"node 746 (x=7, y=2)",0.019412813657591434,0.1,<=,True,"t50 CORE2D 41.8 d, PINN 41.0 d",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,AB,"node 221 (x=2, y=2)",0.004948825267149771,0.1,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,AB,"node 431 (x=4, y=2)",0.000163313367187947,0.1,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,AB,"node 746 (x=7, y=2)",3.0038900186897052e-05,0.1,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,field NRMSE,A+,snapshots t > 0,0.024606327723280905,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,"field NRMSE (with t = 0, info)",A+,all snapshots,0.02441179096772227,inf,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,field NRMSE,B-,snapshots t > 0,0.025663679049923272,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,"field NRMSE (with t = 0, info)",B-,all snapshots,0.02549394629017199,inf,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,field NRMSE,C+,snapshots t > 0,0.024606327723281425,0.05,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,"field NRMSE (with t = 0, info)",C+,all snapshots,0.02441179096772279,inf,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,field NRMSE,AB,"snapshots t > 0, without the 21 inflow nodes",0.01670521321201904,0.1,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,"field NRMSE (all nodes, info)",AB,snapshots t > 0,0.016540625816782128,inf,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,"field NRMSE (with t = 0, info)",AB,"all snapshots, without inflow nodes",0.01656771940712209,inf,<=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,∫ΔM relative error,AB,"t = 300 d, x ≥ x_1 (without inflow nodes)",0.3047925490377553,0.1,<=,False,"∫ΔM CORE2D 25.37, PINN 17.64",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,"∫ΔM relative error (all nodes, info)",AB,t = 300 d,0.25470713304619186,inf,<=,True,"∫ΔM CORE2D 29.03, PINN 21.63",<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth
+E3-2D,ΔM sign agreement,AB,3329 significant points,1.0,1.0,>=,True,,<repo>\2Dcases\Equ\case1\model_hardwalls_s2_120k\pinn_desimoni_v4_final.pth

@@ -1,0 +1,21 @@
+case,check,quantity,where,value,threshold,sense,passed,note,ckpt
+E2-2D,node NRMSE,A+,"node 211 (x=2, y=0)",0.017220260336079478,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,node NSE,A+,"node 211 (x=2, y=0)",0.1364143462638634,0.95,>=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,t50 relative error,A+,"node 211 (x=2, y=0)",0.27943496907809634,0.1,<=,False,"t50 CORE2D 11.5 d, PINN 8.3 d",2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,node NRMSE,A+,"node 421 (x=4, y=0)",0.02364213713567918,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,node NSE,A+,"node 421 (x=4, y=0)",0.48529933859132235,0.95,>=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,t50 relative error,A+,"node 421 (x=4, y=0)",0.3612467078078295,0.1,<=,False,"t50 CORE2D 23.8 d, PINN 15.2 d",2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,node NRMSE,A+,"node 741 (x=7, y=1)",0.024463751057691697,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,node NSE,A+,"node 741 (x=7, y=1)",0.69925048953202,0.95,>=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,t50 relative error,A+,"node 741 (x=7, y=1)",0.19582633816877365,0.1,<=,False,"t50 CORE2D 43.0 d, PINN 34.6 d",2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,node NRMSE,B-2,"node 211 (x=2, y=0)",0.03736491423392785,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,node NSE,B-2,"node 211 (x=2, y=0)",0.2977555803826073,0.95,>=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,t50 relative error,B-2,"node 211 (x=2, y=0)",0.2302022607556492,0.1,<=,False,"t50 CORE2D 9.8 d, PINN 7.5 d",2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,node NRMSE,B-2,"node 421 (x=4, y=0)",0.04611699875435898,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,node NSE,B-2,"node 421 (x=4, y=0)",0.6148632854814464,0.95,>=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,t50 relative error,B-2,"node 421 (x=4, y=0)",0.3172775756673837,0.1,<=,False,"t50 CORE2D 19.5 d, PINN 13.3 d",2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,node NRMSE,B-2,"node 741 (x=7, y=1)",0.04697862927163282,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,node NSE,B-2,"node 741 (x=7, y=1)",0.7832845599370161,0.95,>=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,t50 relative error,B-2,"node 741 (x=7, y=1)",0.19749019154630315,0.1,<=,False,"t50 CORE2D 37.5 d, PINN 30.1 d",2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,field NRMSE,A+,all snapshots,0.038664077017139066,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E2-2D,field NRMSE,B-2,all snapshots,0.046399635086518815,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth

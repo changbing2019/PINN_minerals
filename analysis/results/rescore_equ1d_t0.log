@@ -1,0 +1,8 @@
+E1-1D 8 failed of 31
+E2-1D 3 failed of 31
+E3-1D 4 failed of 36
+ case  checks  failed verdict
+E1-1D      26       8    FAIL
+E2-1D      26       3    FAIL
+E3-1D      30       4    FAIL
+report: <repo>\analysis\results\acceptance_equ1d.md

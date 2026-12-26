@@ -1,0 +1,4 @@
+K1-2D-Da10    2Dcases\kin\Case1\models_K1_k1e-1_lt1r025s7_causal_then_plain_120k\phase2_model.pth
+      case  checks  failed verdict
+K1-2D-Da10      29       9    FAIL
+report: analysis\results\acceptance_K1-2D-Da10_lt1r025s7_ctp120k.md

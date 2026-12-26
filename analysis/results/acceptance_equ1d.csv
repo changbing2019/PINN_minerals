@@ -1,0 +1,99 @@
+case,check,quantity,where,value,threshold,sense,passed,note
+E1-1D,node NRMSE,A+,node 21 (x=2),0.013288235344810679,0.05,<=,True,
+E1-1D,node NSE,A+,node 21 (x=2),0.952406856201813,0.95,>=,True,
+E1-1D,t50 relative error,A+,node 21 (x=2),0.34991628256511803,0.1,<=,False,"t50 CORE2D 13.2 d, PINN 17.9 d"
+E1-1D,node NRMSE,A+,node 42 (x=4),0.009353287991457768,0.05,<=,True,
+E1-1D,node NSE,A+,node 42 (x=4),0.9889959606764833,0.95,>=,True,
+E1-1D,t50 relative error,A+,node 42 (x=4),0.12226580030672654,0.1,<=,False,"t50 CORE2D 31.6 d, PINN 35.5 d"
+E1-1D,node NRMSE,A+,node 71 (x=7),0.0074846165611430855,0.05,<=,True,
+E1-1D,node NSE,A+,node 71 (x=7),0.99577417576358,0.95,>=,True,
+E1-1D,t50 relative error,A+,node 71 (x=7),0.06056984236998424,0.1,<=,True,"t50 CORE2D 60.5 d, PINN 64.1 d"
+E1-1D,node NRMSE,B-,node 21 (x=2),0.00902564350271436,0.05,<=,True,
+E1-1D,node NSE,B-,node 21 (x=2),0.9584408108131507,0.95,>=,True,
+E1-1D,t50 relative error,B-,node 21 (x=2),0.31614943374197724,0.1,<=,False,"t50 CORE2D 14.4 d, PINN 18.9 d"
+E1-1D,node NRMSE,B-,node 42 (x=4),0.0063184309048507515,0.05,<=,True,
+E1-1D,node NSE,B-,node 42 (x=4),0.9902840731166996,0.95,>=,True,
+E1-1D,t50 relative error,B-,node 42 (x=4),0.11245306881698933,0.1,<=,False,"t50 CORE2D 33.6 d, PINN 37.4 d"
+E1-1D,node NRMSE,B-,node 71 (x=7),0.005131085379535091,0.05,<=,True,
+E1-1D,node NSE,B-,node 71 (x=7),0.9960846260125013,0.95,>=,True,
+E1-1D,t50 relative error,B-,node 71 (x=7),0.05794103864117712,0.1,<=,True,"t50 CORE2D 63.4 d, PINN 67.0 d"
+E1-1D,node NRMSE,AB,node 21 (x=2),1.0457662041899592e-06,0.1,<=,True,
+E1-1D,node NRMSE,AB,node 42 (x=4),3.357581174159728e-07,0.1,<=,True,
+E1-1D,node NRMSE,AB,node 71 (x=7),3.345366110969336e-07,0.1,<=,True,
+E1-1D,field NRMSE,A+,snapshots t > 0,0.0931265347560574,0.05,<=,False,
+E1-1D,"field NRMSE (with t = 0, info)",A+,all snapshots,0.09236422912822631,inf,<=,True,
+E1-1D,field NRMSE,B-,snapshots t > 0,0.1401572900821504,0.05,<=,False,
+E1-1D,"field NRMSE (with t = 0, info)",B-,all snapshots,0.1390047652340946,inf,<=,True,
+E1-1D,field NRMSE,AB,"snapshots t > 0, without the 1 inflow node",0.08535817269997034,0.1,<=,True,
+E1-1D,"field NRMSE (all nodes, info)",AB,snapshots t > 0,0.08451718509370697,inf,<=,True,
+E1-1D,"field NRMSE (with t = 0, info)",AB,"all snapshots, without inflow nodes",0.08465562435206145,inf,<=,True,
+E1-1D,∫ΔM relative error,AB,"t = 300 d, x ≥ x_1 (without inflow nodes)",1.0007440419292002,0.1,<=,False,"∫ΔM CORE2D -10.93, PINN 0.00813"
+E1-1D,"∫ΔM relative error (all nodes, info)",AB,t = 300 d,1.000461083078276,inf,<=,True,"∫ΔM CORE2D -18.69, PINN 0.008616"
+E1-1D,ΔM sign agreement,AB,98 significant points,0.0,1.0,>=,False,
+E2-1D,node NRMSE,A+,node 21 (x=2),0.005423560280065589,0.05,<=,True,
+E2-1D,node NSE,A+,node 21 (x=2),0.9993660943343156,0.95,>=,True,
+E2-1D,t50 relative error,A+,node 21 (x=2),0.0415265190458768,0.1,<=,True,"t50 CORE2D 21.6 d, PINN 22.5 d"
+E2-1D,node NRMSE,A+,node 42 (x=4),0.0037895923633026606,0.05,<=,True,
+E2-1D,node NSE,A+,node 42 (x=4),0.9998354830941242,0.95,>=,True,
+E2-1D,t50 relative error,A+,node 42 (x=4),0.015807070744841067,0.1,<=,True,"t50 CORE2D 45.5 d, PINN 46.2 d"
+E2-1D,node NRMSE,A+,node 71 (x=7),0.005791308460073139,0.05,<=,True,
+E2-1D,node NSE,A+,node 71 (x=7),0.9997430145489125,0.95,>=,True,
+E2-1D,t50 relative error,A+,node 71 (x=7),0.009996199956854662,0.1,<=,True,"t50 CORE2D 79.9 d, PINN 80.7 d"
+E2-1D,node NRMSE,B-2,node 21 (x=2),0.006630079711836461,0.05,<=,True,
+E2-1D,node NSE,B-2,node 21 (x=2),0.9982245672224093,0.95,>=,True,
+E2-1D,t50 relative error,B-2,node 21 (x=2),0.05580665649864684,0.1,<=,True,"t50 CORE2D 12.9 d, PINN 13.6 d"
+E2-1D,node NRMSE,B-2,node 42 (x=4),0.0043595805573169895,0.05,<=,True,
+E2-1D,node NSE,B-2,node 42 (x=4),0.9996450569233958,0.95,>=,True,
+E2-1D,t50 relative error,B-2,node 42 (x=4),0.019602123360199654,0.1,<=,True,"t50 CORE2D 31.0 d, PINN 31.6 d"
+E2-1D,node NRMSE,B-2,node 71 (x=7),0.004259535617006563,0.05,<=,True,
+E2-1D,node NSE,B-2,node 71 (x=7),0.9997982255888792,0.95,>=,True,
+E2-1D,t50 relative error,B-2,node 71 (x=7),0.012245902606492998,0.1,<=,True,"t50 CORE2D 59.6 d, PINN 60.3 d"
+E2-1D,node NRMSE,A2B,node 21 (x=2),4.303696198315439e-06,0.1,<=,True,
+E2-1D,node NRMSE,A2B,node 42 (x=4),2.2532817194562585e-06,0.1,<=,True,
+E2-1D,node NRMSE,A2B,node 71 (x=7),1.3852634364510471e-05,0.1,<=,True,
+E2-1D,field NRMSE,A+,snapshots t > 0,0.14145386727589962,0.05,<=,False,
+E2-1D,"field NRMSE (with t = 0, info)",A+,all snapshots,0.14030850772346345,inf,<=,True,
+E2-1D,field NRMSE,B-2,snapshots t > 0,0.01900263422216281,0.05,<=,True,
+E2-1D,"field NRMSE (with t = 0, info)",B-2,all snapshots,0.019349365377691243,inf,<=,True,
+E2-1D,field NRMSE,A2B,"snapshots t > 0, without the 1 inflow node",0.08544453133657955,0.1,<=,True,
+E2-1D,"field NRMSE (all nodes, info)",A2B,snapshots t > 0,0.08460479711684123,inf,<=,True,
+E2-1D,"field NRMSE (with t = 0, info)",A2B,"all snapshots, without inflow nodes",0.08474127220591185,inf,<=,True,
+E2-1D,∫ΔM relative error,A2B,"t = 300 d, x ≥ x_1 (without inflow nodes)",1.0317912291870264,0.1,<=,False,"∫ΔM CORE2D -3.496, PINN 0.1112"
+E2-1D,"∫ΔM relative error (all nodes, info)",A2B,t = 300 d,1.0213272180006974,inf,<=,True,"∫ΔM CORE2D -6.044, PINN 0.1289"
+E2-1D,ΔM sign agreement,A2B,98 significant points,0.0,1.0,>=,False,
+E3-1D,node NRMSE,A+,node 21 (x=2),0.005111814088863096,0.05,<=,True,
+E3-1D,node NSE,A+,node 21 (x=2),0.9993401080859979,0.95,>=,True,
+E3-1D,t50 relative error,A+,node 21 (x=2),0.03507616167372411,0.1,<=,True,"t50 CORE2D 17.0 d, PINN 17.6 d"
+E3-1D,node NRMSE,A+,node 42 (x=4),0.003605069778725215,0.05,<=,True,
+E3-1D,node NSE,A+,node 42 (x=4),0.9998372522839296,0.95,>=,True,
+E3-1D,t50 relative error,A+,node 42 (x=4),0.012528939663646994,0.1,<=,True,"t50 CORE2D 38.2 d, PINN 38.6 d"
+E3-1D,node NRMSE,A+,node 71 (x=7),0.004491283015270856,0.05,<=,True,
+E3-1D,node NSE,A+,node 71 (x=7),0.999840275700769,0.95,>=,True,
+E3-1D,t50 relative error,A+,node 71 (x=7),0.00888178976203069,0.1,<=,True,"t50 CORE2D 69.8 d, PINN 70.5 d"
+E3-1D,node NRMSE,B-,node 21 (x=2),0.010046367590844587,0.05,<=,True,
+E3-1D,node NSE,B-,node 21 (x=2),0.9949753294251028,0.95,>=,True,
+E3-1D,t50 relative error,B-,node 21 (x=2),0.11002970214195473,0.1,<=,False,"t50 CORE2D 7.5 d, PINN 8.3 d"
+E3-1D,node NRMSE,B-,node 42 (x=4),0.0060970407544416886,0.05,<=,True,
+E3-1D,node NSE,B-,node 42 (x=4),0.9992637567867386,0.95,>=,True,
+E3-1D,t50 relative error,B-,node 42 (x=4),0.024559817853792323,0.1,<=,True,"t50 CORE2D 20.5 d, PINN 21.0 d"
+E3-1D,node NRMSE,B-,node 71 (x=7),0.004940471689154182,0.05,<=,True,
+E3-1D,node NSE,B-,node 71 (x=7),0.9997452924953131,0.95,>=,True,
+E3-1D,t50 relative error,B-,node 71 (x=7),0.0146416613880747,0.1,<=,True,"t50 CORE2D 43.2 d, PINN 43.8 d"
+E3-1D,node NRMSE,C+,node 21 (x=2),0.0005054436583784026,0.05,<=,True,
+E3-1D,node NRMSE,C+,node 42 (x=4),0.00035646047097803485,0.05,<=,True,
+E3-1D,node NRMSE,C+,node 71 (x=7),0.0004440870654895396,0.05,<=,True,
+E3-1D,node NRMSE,AB+CB,node 21 (x=2),0.00020625791675134533,0.1,<=,True,
+E3-1D,node NRMSE,AB+CB,node 42 (x=4),0.00012732586053496153,0.1,<=,True,
+E3-1D,node NRMSE,AB+CB,node 71 (x=7),0.0001592677713245458,0.1,<=,True,
+E3-1D,field NRMSE,A+,snapshots t > 0,0.12649145565641473,0.05,<=,False,
+E3-1D,"field NRMSE (with t = 0, info)",A+,all snapshots,0.12547495020935234,inf,<=,True,
+E3-1D,field NRMSE,B-,snapshots t > 0,0.012114558938590671,0.05,<=,True,
+E3-1D,"field NRMSE (with t = 0, info)",B-,all snapshots,0.015190791121477658,inf,<=,True,
+E3-1D,field NRMSE,C+,snapshots t > 0,0.1261804189654405,0.05,<=,False,
+E3-1D,"field NRMSE (with t = 0, info)",C+,all snapshots,0.1251421204058295,inf,<=,True,
+E3-1D,field NRMSE,AB+CB,"snapshots t > 0, without the 1 inflow node",0.0818642113793708,0.1,<=,True,
+E3-1D,"field NRMSE (all nodes, info)",AB+CB,snapshots t > 0,0.08123448270873043,inf,<=,True,
+E3-1D,"field NRMSE (with t = 0, info)",AB+CB,"all snapshots, without inflow nodes",0.08119042040378843,inf,<=,True,
+E3-1D,∫ΔM relative error,AB+CB,"t = 300 d, x ≥ x_1 (without inflow nodes)",0.49782686257198094,0.1,<=,False,"∫ΔM CORE2D 2.328, PINN 1.169"
+E3-1D,"∫ΔM relative error (all nodes, info)",AB+CB,t = 300 d,0.6132936321671444,inf,<=,True,"∫ΔM CORE2D 3.198, PINN 1.237"
+E3-1D,ΔM sign agreement,AB+CB,149 significant points,1.0,1.0,>=,True,

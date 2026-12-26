@@ -1,0 +1,14 @@
+{
+ "base": "K1_k1e-1",
+ "variant": "disc_t",
+ "dx_multiplier": 1,
+ "dy_multiplier": 1,
+ "dt_divisor": 2,
+ "richardson_factor": 2.0,
+ "mesh": [
+  51,
+  2
+ ],
+ "elements": 100,
+ "inlet_mix_fraction": null
+}

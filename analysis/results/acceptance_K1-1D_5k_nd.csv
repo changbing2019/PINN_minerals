@@ -1,0 +1,41 @@
+case,check,quantity,where,value,threshold,sense,passed,note
+K1-1D-Da0.1,CORE2D discretization NRMSE (info),A+,K1_k1e-3_disc_t,0.00048341174726097353,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K1-1D-Da0.1,CORE2D discretization NRMSE (info),B-,K1_k1e-3_disc_t,0.0006053442480363359,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K1-1D-Da0.1,CORE2D discretization NRMSE (info),AB,K1_k1e-3_disc_t,8.43303104507652e-05,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K1-1D-Da0.1,CORE2D discretization NRMSE (info),A+,K1_k1e-3_disc_x,0.0003387537429470881,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K1-1D-Da0.1,CORE2D discretization NRMSE (info),B-,K1_k1e-3_disc_x,0.0004376965508803175,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K1-1D-Da0.1,CORE2D discretization NRMSE (info),AB,K1_k1e-3_disc_x,7.056898288744613e-05,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K1-1D-Da0.1,CORE2D discretization NRMSE (info),A+,sum = estimate,0.0008221654902080616,inf,<=,True,thresholds relaxed to 3x this where larger
+K1-1D-Da0.1,CORE2D discretization NRMSE (info),B-,sum = estimate,0.0010430407989166534,inf,<=,True,thresholds relaxed to 3x this where larger
+K1-1D-Da0.1,CORE2D discretization NRMSE (info),AB,sum = estimate,0.00015489929333821131,inf,<=,True,thresholds relaxed to 3x this where larger
+K1-1D-Da0.1,node NRMSE,A+,node 21 (x=2),0.030793479485928726,0.05,<=,True,
+K1-1D-Da0.1,node NSE,A+,node 21 (x=2),0.9655214079605419,0.95,>=,True,
+K1-1D-Da0.1,t50 relative error,A+,node 21 (x=2),0.26788911089463074,0.1,<=,False,"t50 CORE2D 13.1 d, PINN 16.5 d"
+K1-1D-Da0.1,node NRMSE,A+,node 42 (x=4),0.020937002862101126,0.05,<=,True,
+K1-1D-Da0.1,node NSE,A+,node 42 (x=4),0.9914883594192013,0.95,>=,True,
+K1-1D-Da0.1,t50 relative error,A+,node 42 (x=4),0.11789440450428496,0.1,<=,False,"t50 CORE2D 30.8 d, PINN 34.5 d"
+K1-1D-Da0.1,node NRMSE,A+,node 71 (x=7),0.014393546475230754,0.05,<=,True,
+K1-1D-Da0.1,node NSE,A+,node 71 (x=7),0.9970947876590168,0.95,>=,True,
+K1-1D-Da0.1,t50 relative error,A+,node 71 (x=7),0.05255558262501582,0.1,<=,True,"t50 CORE2D 58.8 d, PINN 61.8 d"
+K1-1D-Da0.1,node NRMSE,B-,node 21 (x=2),0.03575558944390714,0.05,<=,True,
+K1-1D-Da0.1,node NSE,B-,node 21 (x=2),0.9444878825306626,0.95,>=,False,
+K1-1D-Da0.1,t50 relative error,B-,node 21 (x=2),0.3565959417559497,0.1,<=,False,"t50 CORE2D 12.5 d, PINN 16.9 d"
+K1-1D-Da0.1,node NRMSE,B-,node 42 (x=4),0.02518067073508193,0.05,<=,True,
+K1-1D-Da0.1,node NSE,B-,node 42 (x=4),0.9827143538378047,0.95,>=,True,
+K1-1D-Da0.1,t50 relative error,B-,node 42 (x=4),0.1795337539248437,0.1,<=,False,"t50 CORE2D 29.1 d, PINN 34.4 d"
+K1-1D-Da0.1,node NRMSE,B-,node 71 (x=7),0.017928681588179306,0.05,<=,True,
+K1-1D-Da0.1,node NSE,B-,node 71 (x=7),0.9916673841543027,0.95,>=,True,
+K1-1D-Da0.1,t50 relative error,B-,node 71 (x=7),0.11747838121307236,0.1,<=,False,"t50 CORE2D 54.8 d, PINN 61.2 d"
+K1-1D-Da0.1,node NRMSE,AB,node 21 (x=2),0.011685060925968757,0.1,<=,True,
+K1-1D-Da0.1,node NSE,AB,node 21 (x=2),0.9980758020166283,0.9,>=,True,
+K1-1D-Da0.1,node NRMSE,AB,node 42 (x=4),0.00978138666456504,0.1,<=,True,
+K1-1D-Da0.1,node NSE,AB,node 42 (x=4),0.9983010532496039,0.9,>=,True,
+K1-1D-Da0.1,node NRMSE,AB,node 71 (x=7),0.009231057076635279,0.1,<=,True,
+K1-1D-Da0.1,node NSE,AB,node 71 (x=7),0.9977076448081691,0.9,>=,True,
+K1-1D-Da0.1,field NRMSE,A+,all snapshots,0.02828455818432737,0.05,<=,True,
+K1-1D-Da0.1,field NRMSE,B-,all snapshots,0.03205075934606635,0.05,<=,True,
+K1-1D-Da0.1,field NRMSE,AB,all snapshots,0.08255936346630979,0.1,<=,True,
+K1-1D-Da0.1,∫ΔM relative error,AB,t = 300 d,0.0032158925241158828,0.1,<=,True,"∫ΔM CORE2D -1.473, PINN -1.468"
+K1-1D-Da0.1,ΔM sign agreement,AB,2462 significant points,1.0,1.0,>=,True,
+K1-1D-Da0.1,PINN RMSE / kinetic signal,A+,all snapshots,0.060914367190060485,0.3333333333333333,<=,True,"signal = RMSE(kinetic - equilibrium) = 0.0929, PINN RMSE 0.00566"
+K1-1D-Da0.1,PINN RMSE / kinetic signal,B-,all snapshots,0.034513321683520795,0.3333333333333333,<=,True,"signal = RMSE(kinetic - equilibrium) = 0.0929, PINN RMSE 0.00321"

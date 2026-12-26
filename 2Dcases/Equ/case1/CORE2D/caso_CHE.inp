@@ -1,0 +1,84 @@
+'Title of the problem: mineral dissolution
+'-----------------------------------------------------------------------------'
+'DEFINITION OF THE GEOCHEMICAL SYSTEM'
+25.0                                       !initial temp. of the system
+'PRIMARY AQUEOUS SPECIES'
+'linea'
+0
+'linea'
+'A+'      0.  0.  0. 
+'B-'     0.  0.  0. 
+'C'     0.  0.  0.  
+'*'
+'AQUEOUS COMPLEXES'                                                          
+'*'                            
+' The diffusion coefficient for species'
+' material zone 1' 
+  1
+  0   0.00000e-00   0.00000e-00  0.   .10 0.   
+'USER DEFINED AQUEOUS KINETICS REACTIONS' 
+    0   0.0      0    0.0                                       
+'MINERALS' 
+'AB'    0
+'*'          0           
+'GASES'
+'*'
+'SURFACE COMPLEXES'
+'*'
+'EXCHANGEABLE CATIONS'
+'                 master     convention     ex. coef.'
+'*'                 0            0            0.0     0.  0.  0.  
+'----------------------------------------------------------------------------'
+'For H+'
+0
+'For  O2'
+0
+'----------------------------------------------------------------------------'
+'INITIAL AND BOUDARY WATER TYPES'
+1   2   0   !niwtype, nbwtype, nrwtype= number of ini, bound, rech waters
+1     25.0     0                         !iwtype initial, temp ( C)
+'       icon        guess         ctot          constrain'     
+'A+'    1         5.000e-01     5.000e-01          ' '       0
+'B-'    1         2.000e-01     2.000e-01         ' '       0
+'C'     1         1.000e-02     1.000e-02          ' '       0
+'*'        0        0.0           0.0                ' '       0
+1     25.0     0                         !iwtype initial, temp ( C)
+'       icon        guess         ctot          constrain'     
+'A+'    1         5.000e-01     5.000e-01          ' '       0
+'B-'    1         2.000e-01     2.000e-01         ' '       0
+'C'     1         1.000e-02     1.000e-02          ' '       0
+'*'        0        0.0           0.0                ' '       0
+2     25.0     0                         !iwtype initial, temp ( C)
+'       icon        guess         ctot          constrain'     
+'A+'    1         2.000e-01     2.000e-01          ' '       0
+'B-'    1         5.000e-01     5.000e-01          ' '       0
+'C'     1         1.000e-00     1.000e-00          ' '       0
+'*'        0        0.0           0.0                ' '       0
+'----------------------------------------------------------------------------'
+'INITIAL MINERAL ZONES'
+1        !nmtype= number of mineral zones
+1        !imtype              
+'mineral         vol(k)       sup. react(dm2 min/dm3 water)'  
+'AB'        0.900 1
+'*'               0.0                0.0
+'----------------------------------------------------------------------------'
+'Parameters of kinetic adsorption processes'
+1.00        !scheme factor for resolve the kionetic rate equation (0.0(e)-1.0(m))
+'Adsorbed species Distribution coefficient (L/kg)  Rate constant (1/time_unit)'
+'*'                       0.0                                0.0                                                                                                                                                                                              
+'----------------------------------------------------------------------------'
+'INITIAL GAS ZONE' 
+0
+0
+'LABEL'
+'*'  0
+'----------------------------------------------------------------------------'
+'INITIAL SURFACE ADSORPTION ZONES'
+0                                          !ndtype= number of sorption zones
+'zone       ad.surf.(m2/kg)  total ad.sites (mol/l)'
+'----------------------------------------------------------------------------'
+'INITIAL ZONES OF CATION EXCHANGE'
+0                                          !nxtype= number of exchange zones
+'zone            ex. capacity'
+'----------------------------------------------------------------------------'
+'end'

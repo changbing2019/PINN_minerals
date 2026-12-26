@@ -1,0 +1,44 @@
+case,check,quantity,where,value,threshold,sense,passed,note
+K1-2D-Da0.1,CORE2D discretization NRMSE (info),A+,K1_k1e-3_disc_t,0.0001234457537331152,inf,<=,True,"2 x difference from base run on 65331 shared points (Richardson, first order)"
+K1-2D-Da0.1,CORE2D discretization NRMSE (info),B-,K1_k1e-3_disc_t,0.00011750053222394395,inf,<=,True,"2 x difference from base run on 65331 shared points (Richardson, first order)"
+K1-2D-Da0.1,CORE2D discretization NRMSE (info),AB,K1_k1e-3_disc_t,0.00010364298153139398,inf,<=,True,"2 x difference from base run on 65331 shared points (Richardson, first order)"
+K1-2D-Da0.1,CORE2D discretization NRMSE (info),A+,K1_k1e-3_disc_x,0.0010031331982892737,inf,<=,True,"1 x difference from base run on 33306 shared points (Richardson, first order)"
+K1-2D-Da0.1,CORE2D discretization NRMSE (info),B-,K1_k1e-3_disc_x,0.001002924402553643,inf,<=,True,"1 x difference from base run on 33306 shared points (Richardson, first order)"
+K1-2D-Da0.1,CORE2D discretization NRMSE (info),AB,K1_k1e-3_disc_x,0.0007855192320946255,inf,<=,True,"1 x difference from base run on 33306 shared points (Richardson, first order)"
+K1-2D-Da0.1,CORE2D discretization NRMSE (info),A+,K1_k1e-3_disc_y,0.015649438005076677,inf,<=,True,"1 x difference from base run on 34221 shared points (Richardson, first order)"
+K1-2D-Da0.1,CORE2D discretization NRMSE (info),B-,K1_k1e-3_disc_y,0.015648818993473174,inf,<=,True,"1 x difference from base run on 34221 shared points (Richardson, first order)"
+K1-2D-Da0.1,CORE2D discretization NRMSE (info),AB,K1_k1e-3_disc_y,0.005848516572310968,inf,<=,True,"1 x difference from base run on 34221 shared points (Richardson, first order)"
+K1-2D-Da0.1,CORE2D discretization NRMSE (info),A+,sum = estimate,0.016776016957099064,inf,<=,True,thresholds relaxed to 3x this where larger
+K1-2D-Da0.1,CORE2D discretization NRMSE (info),B-,sum = estimate,0.01676924392825076,inf,<=,True,thresholds relaxed to 3x this where larger
+K1-2D-Da0.1,CORE2D discretization NRMSE (info),AB,sum = estimate,0.006737678785936988,inf,<=,True,thresholds relaxed to 3x this where larger
+K1-2D-Da0.1,node NRMSE,A+,"node 221 (x=2, y=2)",0.01763033055134297,0.05032805087129719,<=,True,
+K1-2D-Da0.1,node NSE,A+,"node 221 (x=2, y=2)",0.8863356231318362,0.95,>=,False,
+K1-2D-Da0.1,t50 relative error,A+,"node 221 (x=2, y=2)",1.0089404801812007,0.1,<=,False,"t50 CORE2D 4.1 d, PINN 8.3 d"
+K1-2D-Da0.1,node NRMSE,A+,"node 431 (x=4, y=2)",0.017221467071982934,0.05032805087129719,<=,True,
+K1-2D-Da0.1,node NSE,A+,"node 431 (x=4, y=2)",0.9474449119244459,0.95,>=,False,
+K1-2D-Da0.1,t50 relative error,A+,"node 431 (x=4, y=2)",0.20050919457634714,0.1,<=,False,"t50 CORE2D 18.0 d, PINN 14.4 d"
+K1-2D-Da0.1,node NRMSE,A+,"node 746 (x=7, y=2)",0.02329395823039605,0.05032805087129719,<=,True,
+K1-2D-Da0.1,node NSE,A+,"node 746 (x=7, y=2)",0.9470468947604163,0.95,>=,False,
+K1-2D-Da0.1,t50 relative error,A+,"node 746 (x=7, y=2)",0.22459399467111868,0.1,<=,False,"t50 CORE2D 38.7 d, PINN 30.0 d"
+K1-2D-Da0.1,node NRMSE,B-,"node 221 (x=2, y=2)",0.017364035278569584,0.050307731784752285,<=,True,
+K1-2D-Da0.1,node NSE,B-,"node 221 (x=2, y=2)",0.8724370482227175,0.95,>=,False,
+K1-2D-Da0.1,t50 relative error,B-,"node 221 (x=2, y=2)",1.2699716900649063,0.1,<=,False,"t50 CORE2D 3.9 d, PINN 8.9 d"
+K1-2D-Da0.1,node NRMSE,B-,"node 431 (x=4, y=2)",0.011263364387680663,0.050307731784752285,<=,True,
+K1-2D-Da0.1,node NSE,B-,"node 431 (x=4, y=2)",0.9711781936889068,0.95,>=,True,
+K1-2D-Da0.1,t50 relative error,B-,"node 431 (x=4, y=2)",0.11649943262037496,0.1,<=,False,"t50 CORE2D 16.4 d, PINN 14.5 d"
+K1-2D-Da0.1,node NRMSE,B-,"node 746 (x=7, y=2)",0.01695595903713225,0.050307731784752285,<=,True,
+K1-2D-Da0.1,node NSE,B-,"node 746 (x=7, y=2)",0.9608394535653433,0.95,>=,True,
+K1-2D-Da0.1,t50 relative error,B-,"node 746 (x=7, y=2)",0.2860826481830202,0.1,<=,False,"t50 CORE2D 36.6 d, PINN 26.1 d"
+K1-2D-Da0.1,node NRMSE,AB,"node 221 (x=2, y=2)",0.0435005873877823,0.1,<=,True,
+K1-2D-Da0.1,node NSE,AB,"node 221 (x=2, y=2)",0.9742647596759361,0.9,>=,True,
+K1-2D-Da0.1,node NRMSE,AB,"node 431 (x=4, y=2)",0.04106535239238446,0.1,<=,True,
+K1-2D-Da0.1,node NSE,AB,"node 431 (x=4, y=2)",0.9672998984445484,0.9,>=,True,
+K1-2D-Da0.1,node NRMSE,AB,"node 746 (x=7, y=2)",0.036364608050335506,0.1,<=,True,
+K1-2D-Da0.1,node NSE,AB,"node 746 (x=7, y=2)",0.9646401994945756,0.9,>=,True,
+K1-2D-Da0.1,field NRMSE,A+,all snapshots,0.033335847922952085,0.05032805087129719,<=,True,
+K1-2D-Da0.1,field NRMSE,B-,all snapshots,0.03193850381428259,0.050307731784752285,<=,True,
+K1-2D-Da0.1,field NRMSE,AB,all snapshots,0.062313344791323895,0.1,<=,True,
+K1-2D-Da0.1,∫ΔM relative error,AB,t = 300 d,0.10244267197158513,0.1,<=,False,"∫ΔM CORE2D 1.753, PINN 1.932"
+K1-2D-Da0.1,ΔM sign agreement,AB,54958 significant points,0.9994359328942102,1.0,>=,False,
+K1-2D-Da0.1,PINN RMSE / kinetic signal,A+,all snapshots,0.4443947768237603,0.3333333333333333,<=,False,"signal = RMSE(kinetic - equilibrium) = 0.0225, PINN RMSE 0.01"
+K1-2D-Da0.1,PINN RMSE / kinetic signal,B-,all snapshots,0.425767013438065,0.3333333333333333,<=,False,"signal = RMSE(kinetic - equilibrium) = 0.0225, PINN RMSE 0.00958"

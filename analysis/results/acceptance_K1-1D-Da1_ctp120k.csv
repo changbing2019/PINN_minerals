@@ -1,0 +1,39 @@
+case,check,quantity,where,value,threshold,sense,passed,note
+K1-1D-Da1,CORE2D discretization NRMSE (info),A+,K1_k1e-2_disc_t,0.0003621429841700761,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K1-1D-Da1,CORE2D discretization NRMSE (info),B-,K1_k1e-2_disc_t,0.00032853719501604205,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K1-1D-Da1,CORE2D discretization NRMSE (info),AB,K1_k1e-2_disc_t,2.9788958589414237e-05,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K1-1D-Da1,CORE2D discretization NRMSE (info),A+,K1_k1e-2_disc_x,0.0003890992986677313,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K1-1D-Da1,CORE2D discretization NRMSE (info),B-,K1_k1e-2_disc_x,0.0005717272944713988,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K1-1D-Da1,CORE2D discretization NRMSE (info),AB,K1_k1e-2_disc_x,0.0001808511074593349,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K1-1D-Da1,CORE2D discretization NRMSE (info),A+,sum = estimate,0.0007512422828378074,inf,<=,True,thresholds relaxed to 3x this where larger
+K1-1D-Da1,CORE2D discretization NRMSE (info),B-,sum = estimate,0.0009002644894874408,inf,<=,True,thresholds relaxed to 3x this where larger
+K1-1D-Da1,CORE2D discretization NRMSE (info),AB,sum = estimate,0.00021064006604874915,inf,<=,True,thresholds relaxed to 3x this where larger
+K1-1D-Da1,node NRMSE,A+,node 21 (x=2),0.0035569530354180286,0.05,<=,True,
+K1-1D-Da1,node NSE,A+,node 21 (x=2),0.9988192468190019,0.95,>=,True,
+K1-1D-Da1,t50 relative error,A+,node 21 (x=2),0.0397749159704514,0.1,<=,True,"t50 CORE2D 10.9 d, PINN 11.3 d"
+K1-1D-Da1,node NRMSE,A+,node 42 (x=4),0.0018592573439521407,0.05,<=,True,
+K1-1D-Da1,node NSE,A+,node 42 (x=4),0.9997360510540897,0.95,>=,True,
+K1-1D-Da1,t50 relative error,A+,node 42 (x=4),0.014586550698542082,0.1,<=,True,"t50 CORE2D 27.7 d, PINN 28.1 d"
+K1-1D-Da1,node NRMSE,A+,node 71 (x=7),0.0015040755875099544,0.05,<=,True,
+K1-1D-Da1,node NSE,A+,node 71 (x=7),0.999851837026055,0.95,>=,True,
+K1-1D-Da1,t50 relative error,A+,node 71 (x=7),0.008135078849942188,0.1,<=,True,"t50 CORE2D 58.1 d, PINN 58.6 d"
+K1-1D-Da1,node NRMSE,B-,node 21 (x=2),0.0020353924664903555,0.05,<=,True,
+K1-1D-Da1,node NSE,B-,node 21 (x=2),0.9946685029836153,0.95,>=,True,
+K1-1D-Da1,t50 relative error,B-,node 21 (x=2),0.10210990108785116,0.1,<=,False,"t50 CORE2D 6.4 d, PINN 7.1 d"
+K1-1D-Da1,node NRMSE,B-,node 42 (x=4),0.0005739280512074228,0.05,<=,True,
+K1-1D-Da1,node NSE,B-,node 42 (x=4),0.9996503948015754,0.95,>=,True,
+K1-1D-Da1,node NRMSE,B-,node 71 (x=7),0.0007407943195255436,0.05,<=,True,
+K1-1D-Da1,node NSE,B-,node 71 (x=7),0.9998904781250956,0.95,>=,True,
+K1-1D-Da1,t50 relative error,B-,node 71 (x=7),0.0061093509770770845,0.1,<=,True,"t50 CORE2D 70.4 d, PINN 70.8 d"
+K1-1D-Da1,node NRMSE,AB,node 21 (x=2),0.0010203097877284908,0.1,<=,True,
+K1-1D-Da1,node NSE,AB,node 21 (x=2),0.9999549086472622,0.9,>=,True,
+K1-1D-Da1,node NRMSE,AB,node 42 (x=4),0.0005112279735449437,0.1,<=,True,
+K1-1D-Da1,node NSE,AB,node 42 (x=4),0.999939501528423,0.9,>=,True,
+K1-1D-Da1,node NRMSE,AB,node 71 (x=7),0.00019627820139781803,0.1,<=,True,
+K1-1D-Da1,field NRMSE,A+,all snapshots,0.005241895542341137,0.05,<=,True,
+K1-1D-Da1,field NRMSE,B-,all snapshots,0.0033380462059974035,0.05,<=,True,
+K1-1D-Da1,field NRMSE,AB,all snapshots,0.08641338263788739,0.1,<=,True,
+K1-1D-Da1,∫ΔM relative error,AB,t = 300 d,0.038003097300433775,0.1,<=,True,"∫ΔM CORE2D -5.028, PINN -5.219"
+K1-1D-Da1,ΔM sign agreement,AB,1428 significant points,1.0,1.0,>=,True,
+K1-1D-Da1,PINN RMSE / kinetic signal,A+,all snapshots,0.024761154737315112,0.3333333333333333,<=,True,"signal = RMSE(kinetic - equilibrium) = 0.0423, PINN RMSE 0.00105"
+K1-1D-Da1,PINN RMSE / kinetic signal,B-,all snapshots,0.01021756415819804,0.3333333333333333,<=,True,"signal = RMSE(kinetic - equilibrium) = 0.0423, PINN RMSE 0.000433"

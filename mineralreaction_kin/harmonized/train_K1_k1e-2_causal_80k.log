@@ -1,0 +1,93 @@
+Using device: cuda
+[deck] K1_k1e-3: T=300 d  V=0.1  D_L=0.1  AB: K=0.1 k=0.001/d
+[deck]   initial {'A+': 0.5, 'B-': 0.2, 'C': 0.01}  inflow [{'A+': 0.3, 'B-': 0.1, 'C': 1.0}]
+Reaction timescale t_rxn = 1000.000 days
+Damkohler number   Da    = 0.1  (transport-dominated when Da << 1)
+Initial Omega = C1*C2/Keq = 1.0000  (1.0 = equilibrium)
+[deck] K1_k1e-2: T=300 d  V=0.1  D_L=0.1  AB: K=0.1 k=0.01/d
+[deck]   initial {'A+': 0.5, 'B-': 0.2, 'C': 0.01}  inflow [{'A+': 0.3, 'B-': 0.1, 'C': 1.0}]
+--k-react 0.01: deck K1_k1e-2  t_rxn=100 d  Da=1  M_ic=2.63
+CORE2D reference: <repo>\mineralreaction_kin\harmonized\K1_k1e-2\OUTspt.out
+
+=================================================================
+DIAGNOSTIC: Case 1 — AB(s) -> A+ + B-
+=================================================================
+
+1. PROBLEM PARAMETERS
+   t_rxn = 1/k_react = 100.000 days
+   T_total = 300 days  (T/t_rxn = 3)
+   Damkohler Da = 1  (full-domain training, no windowing)
+
+2. SATURATION CHECK
+   IC Omega = C1*C2/Keq = 1.0000  (1.0 = equilibrium)
+   BC Omega = C1*C2/Keq = 0.3000  (<1 = dissolution)
+   R at IC water = 0.0000 mol/L/day
+   R at BC water = -0.0070 mol/L/day
+
+FIXES APPLIED IN THIS FILE:
+   Single-phase training: full reactive system from the start (phase 1 removed 2026-12-14)
+   FIX 2: Full-domain training — no temporal windowing
+   FIX 3: Early-time and near-inlet collocation oversampling
+   FIX 4: Smooth sigmoid mineral mask (no hard boolean)
+   FIX 5: Mineral/reaction loss weighted by 1/k_react^2
+   FIX 6: Cosine LR annealing (no StepLR loss spikes)
+   FIX 7: Monotonicity penalty on dm/dt to prevent precipitation drift
+Training IC targets: C1=0.500000, C2=0.200000, M=2.625000, ic_anchor_weight=0.000
+Training BC targets: C1=0.300000, C2=0.100000
+
+=================================================================
+Case 1: AB(s) -> A+ + B-  — Training (full domain)
+=================================================================
+IC: soft (loss term)
+Recipe: inlet ramp 1.0 d, causal eps 1.0 (32 bins), batches col/ic/bc 6000/2000/2000 (0 = full)
+
+Training: full reactive system  (80000 epochs)
+  P2 ep  2000 | loss=9.994e-03 pde=4.379e-03 ic=4.247e-03 bc=4.562e-04 wpde=1.00 wic=1.00 wbc=3.00 wmin=0.87
+  P2 ep  4000 | loss=4.244e-03 pde=1.769e-03 ic=1.601e-03 bc=2.915e-04 wpde=1.00 wic=1.00 wbc=3.00 wmin=0.95
+  P2 ep  6000 | loss=1.975e-03 pde=7.539e-04 ic=7.367e-04 bc=1.615e-04 wpde=1.00 wic=1.00 wbc=3.00 wmin=0.98
+  P2 ep  8000 | loss=1.571e-03 pde=8.124e-04 ic=4.134e-04 bc=1.151e-04 wpde=1.00 wic=1.00 wbc=3.00 wmin=0.98
+  P2 ep 10000 | loss=8.223e-04 pde=3.806e-04 ic=2.168e-04 bc=7.498e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=0.99
+  P2 ep 12000 | loss=8.003e-04 pde=3.640e-04 ic=2.936e-04 bc=4.760e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=0.99
+  P2 ep 14000 | loss=1.190e-03 pde=8.042e-04 ic=2.302e-04 bc=5.183e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=0.97
+  P2 ep 16000 | loss=7.869e-04 pde=5.161e-04 ic=6.861e-05 bc=6.738e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=0.98
+  P2 ep 18000 | loss=7.048e-04 pde=4.832e-04 ic=7.791e-05 bc=4.792e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=0.99
+  P2 ep 20000 | loss=1.049e-03 pde=3.871e-04 ic=4.578e-04 bc=6.807e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=0.99
+  P2 ep 22000 | loss=2.865e-04 pde=9.938e-05 ic=1.207e-04 bc=2.214e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 24000 | loss=6.148e-04 pde=1.808e-04 ic=1.803e-04 bc=8.458e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=0.99
+  P2 ep 26000 | loss=1.715e-04 pde=2.136e-05 ic=7.838e-05 bc=2.393e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 28000 | loss=1.552e-04 pde=2.410e-05 ic=3.205e-05 bc=3.302e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 30000 | loss=3.300e-04 pde=1.961e-04 ic=2.640e-05 bc=3.586e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=0.99
+  P2 ep 32000 | loss=2.507e-04 pde=1.631e-04 ic=4.245e-05 bc=1.507e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=0.99
+  P2 ep 34000 | loss=1.098e-04 pde=3.877e-05 ic=2.983e-05 bc=1.373e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 36000 | loss=1.979e-04 pde=6.287e-05 ic=4.443e-05 bc=3.021e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 38000 | loss=2.882e-04 pde=2.067e-04 ic=2.683e-05 bc=1.821e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=0.99
+  P2 ep 40000 | loss=1.107e-04 pde=1.179e-05 ic=1.694e-05 bc=2.733e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 42000 | loss=7.475e-05 pde=2.332e-05 ic=2.721e-05 bc=8.073e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 44000 | loss=1.201e-04 pde=6.383e-05 ic=2.112e-05 bc=1.173e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 46000 | loss=1.341e-03 pde=8.221e-04 ic=3.615e-04 bc=5.235e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=0.97
+  P2 ep 48000 | loss=1.011e-04 pde=3.701e-05 ic=2.193e-05 bc=1.404e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 50000 | loss=8.568e-05 pde=4.183e-05 ic=8.196e-06 bc=1.188e-05 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 52000 | loss=8.189e-05 pde=4.163e-05 ic=1.846e-05 bc=7.269e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 54000 | loss=4.894e-05 pde=1.132e-05 ic=7.833e-06 bc=9.928e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 56000 | loss=5.813e-05 pde=2.188e-05 ic=9.043e-06 bc=9.068e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 58000 | loss=5.015e-05 pde=2.004e-05 ic=6.776e-06 bc=7.778e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 60000 | loss=3.478e-05 pde=6.492e-06 ic=1.093e-05 bc=5.785e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 62000 | loss=5.788e-05 pde=2.384e-05 ic=5.667e-06 bc=9.460e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 64000 | loss=4.448e-05 pde=2.968e-05 ic=7.946e-06 bc=2.283e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 66000 | loss=2.409e-05 pde=6.056e-06 ic=7.238e-06 bc=3.599e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 68000 | loss=3.684e-05 pde=6.638e-06 ic=6.206e-06 bc=7.999e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 70000 | loss=4.919e-05 pde=2.615e-05 ic=6.131e-06 bc=5.638e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 72000 | loss=5.027e-05 pde=2.081e-05 ic=1.434e-05 bc=5.042e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 74000 | loss=2.505e-05 pde=4.777e-06 ic=6.922e-06 bc=4.452e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 76000 | loss=2.284e-05 pde=4.992e-06 ic=6.106e-06 bc=3.913e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 78000 | loss=2.286e-05 pde=3.320e-06 ic=5.391e-06 bc=4.716e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 80000 | loss=2.752e-05 pde=8.285e-06 ic=7.540e-06 bc=3.899e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  L-BFGS skipped.
+  Saved -> ./models_K1_k1e-2_causal_80k\model_final.pt
+
+Model saved to ./models_K1_k1e-2_causal_80k/model_final.pt
+Skipping PINN-vs-CORE2D plotting (--no-plot).
+
+Done.
+
+Done.

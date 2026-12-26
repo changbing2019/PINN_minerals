@@ -1,0 +1,36 @@
+E1-2D: exact mineral on 51 x 21 nodes x 2100 times ...
+E1-2D: PINN mineral ...
+E2-2D: exact mineral on 51 x 21 nodes x 2100 times ...
+E2-2D: PINN mineral ...
+E3-2D: exact mineral on 51 x 21 nodes x 2100 times ...
+E3-2D: PINN mineral ...
+
+Reference vs CORE2D:
+       case  checks  failed verdict
+E1-2D exact      36       0    PASS
+E2-2D exact      36       0    PASS
+E3-2D exact      36       0    PASS
+
+PINN vs CORE2D (with mineral):
+ case  checks  failed verdict
+E1-2D      26       1    FAIL
+E2-2D      26       1    FAIL
+E3-2D      36       1    FAIL
+
+Three-way:
+ case           quantity                nodes  core2d_vs_exact  pinn_vs_exact  pinn_vs_core2d    core2d     exact      pinn
+E1-2D                 A+                  all         0.011110       0.021527        0.020368       NaN       NaN       NaN
+E1-2D                 B-                  all         0.011032       0.018299        0.016673       NaN       NaN       NaN
+E1-2D                  C                  all         0.011045            NaN             NaN       NaN       NaN       NaN
+E1-2D                 AB without inflow nodes         0.028839       0.013328        0.018790       NaN       NaN       NaN
+E1-2D  int dM AB (t_end) without inflow nodes              NaN            NaN             NaN 26.728700 26.089325 22.739362
+E2-2D                 A+                  all         0.010900       0.018933        0.017525       NaN       NaN       NaN
+E2-2D                B-2                  all         0.011085       0.020131        0.018760       NaN       NaN       NaN
+E2-2D                  C                  all         0.011045            NaN             NaN       NaN       NaN       NaN
+E2-2D                A2B without inflow nodes         0.026224       0.015023        0.015742       NaN       NaN       NaN
+E2-2D int dM A2B (t_end) without inflow nodes              NaN            NaN             NaN 11.435676 10.859802  8.892161
+E3-2D                 A+                  all         0.011034       0.018348        0.016725       NaN       NaN       NaN
+E3-2D                 B-                  all         0.011111       0.021620        0.020478       NaN       NaN       NaN
+E3-2D                 C+                  all         0.011034       0.018348        0.016725       NaN       NaN       NaN
+E3-2D                 AB without inflow nodes         0.032185       0.013985        0.021091       NaN       NaN       NaN
+E3-2D  int dM AB (t_end) without inflow nodes              NaN            NaN             NaN 25.367838 24.945846 21.765532

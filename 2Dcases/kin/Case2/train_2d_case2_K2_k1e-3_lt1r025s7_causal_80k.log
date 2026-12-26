@@ -1,0 +1,111 @@
+Using device: cuda
+[deck] K2_k1e-3: T=300 d  V=0.1  D_L=0.5  D_T=0.2  plume nodes y=(1.4, 2.6) (mass-equivalent step (1.3, 2.7))  A2B: K=0.005 k=0.001/d
+[deck]   initial {'A+': 0.1, 'B-2': 0.5, 'C': 0.01}  inflow [{'A+': 0.1, 'B-2': 0.5, 'C': 0.01}, {'A+': 0.2236, 'B-2': 0.1, 'C': 1.0}]
+Omega_IC    = 1.000  (IC saturation index, should be 1.0)
+Omega_outer = 1.000  (outer BC, at equilibrium)
+Omega_plume = 1.000  (plume BC; mixing with outer water -> Omega > 1, precipitation)
+Seed: 7
+=================================================================
+Case 2 — 2D PINN  (A2B kinetic dissolution: A2B->2A+B2-)
+  Domain : x=[0,10.0] dm, y=[0,4.0] dm, t=[0,300.0] days
+  Plume  : y in [1.3,2.7] dm  CA=0.2236, CB=0.1
+  Outer  : CA=0.1, CB=0.5  (= IC everywhere)
+  Keq=0.00499999995007974  k_react=0.001  Vx=0.09999999999999999  Dxx=0.49999999999999994  Dyy=0.19999999999999998
+=================================================================
+  Inlet  : linear ramp from the initial water over 0.25 d, weight 3.0
+  Extras : causal eps = 1.0; no L-BFGS
+  Inputs : x, y, t + log(1+t/1)
+  IC     : soft (loss term)
+torch.compile(eager) enabled
+
+Training: full reactive system  (80000 epochs)
+  P2 ep  1000/80000 | loss=1.096e-01  pde=2.190e-02  ic=2.385e-03  bc=8.536e-02 | ETA 311.7 min | causal w_min=0.33
+  P2 ep  2000/80000 | loss=7.235e-02  pde=9.402e-03  ic=8.238e-04  bc=6.212e-02 | ETA 1829.4 min | causal w_min=0.71
+  P2 ep  3000/80000 | loss=7.461e-02  pde=6.462e-03  ic=1.046e-03  bc=6.710e-02 | ETA 1312.9 min | causal w_min=0.80
+  P2 ep  4000/80000 | loss=6.671e-02  pde=9.047e-03  ic=1.094e-03  bc=5.657e-02 | ETA 1058.6 min | causal w_min=0.72
+  P2 ep  5000/80000 | loss=8.510e-02  pde=1.776e-02  ic=7.824e-04  bc=6.655e-02 | ETA 898.5 min | causal w_min=0.45
+  P2 ep  6000/80000 | loss=7.197e-02  pde=4.846e-03  ic=7.015e-04  bc=6.643e-02 | ETA 790.4 min | causal w_min=0.85
+  P2 ep  7000/80000 | loss=6.783e-02  pde=8.467e-03  ic=6.370e-04  bc=5.873e-02 | ETA 711.9 min | causal w_min=0.74
+  P2 ep  8000/80000 | loss=8.209e-02  pde=2.901e-02  ic=9.035e-04  bc=5.218e-02 | ETA 652.0 min | causal w_min=0.11
+  P2 ep  9000/80000 | loss=6.286e-02  pde=1.268e-02  ic=7.658e-04  bc=4.941e-02 | ETA 604.5 min | causal w_min=0.62
+  P2 ep 10000/80000 | loss=5.104e-02  pde=4.445e-03  ic=7.254e-04  bc=4.587e-02 | ETA 565.6 min | causal w_min=0.86
+  P2 ep 11000/80000 | loss=5.924e-02  pde=1.108e-02  ic=6.982e-04  bc=4.747e-02 | ETA 533.1 min | causal w_min=0.66
+  P2 ep 12000/80000 | loss=3.829e-02  pde=4.292e-03  ic=8.671e-04  bc=3.313e-02 | ETA 505.3 min | causal w_min=0.87
+  P2 ep 13000/80000 | loss=5.463e-02  pde=1.047e-02  ic=5.597e-04  bc=4.360e-02 | ETA 481.1 min | causal w_min=0.68
+  P2 ep 14000/80000 | loss=3.386e-02  pde=3.135e-03  ic=9.154e-04  bc=2.981e-02 | ETA 459.7 min | causal w_min=0.90
+  P2 ep 15000/80000 | loss=4.027e-02  pde=5.577e-03  ic=7.354e-04  bc=3.396e-02 | ETA 440.7 min | causal w_min=0.83
+  P2 ep 16000/80000 | loss=2.618e-02  pde=3.684e-03  ic=9.201e-04  bc=2.157e-02 | ETA 423.5 min | causal w_min=0.89
+  P2 ep 17000/80000 | loss=4.017e-02  pde=1.385e-02  ic=6.470e-04  bc=2.567e-02 | ETA 407.9 min | causal w_min=0.57
+  P2 ep 18000/80000 | loss=2.358e-02  pde=4.719e-03  ic=7.221e-04  bc=1.814e-02 | ETA 393.5 min | causal w_min=0.85
+  P2 ep 19000/80000 | loss=2.647e-02  pde=4.059e-03  ic=8.361e-04  bc=2.158e-02 | ETA 380.2 min | causal w_min=0.87
+  P2 ep 20000/80000 | loss=2.283e-02  pde=4.387e-03  ic=6.024e-04  bc=1.784e-02 | ETA 367.8 min | causal w_min=0.86
+  P2 ep 21000/80000 | loss=2.711e-02  pde=8.807e-03  ic=5.165e-04  bc=1.779e-02 | ETA 356.2 min | causal w_min=0.73
+  P2 ep 22000/80000 | loss=1.716e-02  pde=2.031e-03  ic=5.075e-04  bc=1.462e-02 | ETA 345.3 min | causal w_min=0.94
+  P2 ep 23000/80000 | loss=2.649e-02  pde=9.006e-03  ic=5.680e-04  bc=1.692e-02 | ETA 334.9 min | causal w_min=0.72
+  P2 ep 24000/80000 | loss=1.925e-02  pde=2.777e-03  ic=4.913e-04  bc=1.598e-02 | ETA 325.1 min | causal w_min=0.91
+  P2 ep 25000/80000 | loss=2.031e-02  pde=5.072e-03  ic=5.892e-04  bc=1.465e-02 | ETA 315.7 min | causal w_min=0.84
+  P2 ep 26000/80000 | loss=2.282e-02  pde=7.058e-03  ic=5.197e-04  bc=1.525e-02 | ETA 306.7 min | causal w_min=0.78
+  P2 ep 27000/80000 | loss=1.579e-02  pde=2.023e-03  ic=5.263e-04  bc=1.324e-02 | ETA 298.1 min | causal w_min=0.94
+  P2 ep 28000/80000 | loss=2.005e-02  pde=5.920e-03  ic=4.730e-04  bc=1.366e-02 | ETA 289.8 min | causal w_min=0.81
+  P2 ep 29000/80000 | loss=2.915e-02  pde=1.401e-02  ic=4.881e-04  bc=1.465e-02 | ETA 281.8 min | causal w_min=0.56
+  P2 ep 30000/80000 | loss=2.346e-02  pde=8.417e-03  ic=3.748e-04  bc=1.467e-02 | ETA 274.0 min | causal w_min=0.74
+  P2 ep 31000/80000 | loss=1.546e-02  pde=2.626e-03  ic=3.317e-04  bc=1.250e-02 | ETA 266.5 min | causal w_min=0.92
+  P2 ep 32000/80000 | loss=2.124e-02  pde=8.958e-03  ic=4.303e-04  bc=1.186e-02 | ETA 259.2 min | causal w_min=0.72
+  P2 ep 33000/80000 | loss=1.639e-02  pde=4.654e-03  ic=4.369e-04  bc=1.129e-02 | ETA 252.0 min | causal w_min=0.87
+  P2 ep 34000/80000 | loss=1.656e-02  pde=4.508e-03  ic=3.265e-04  bc=1.172e-02 | ETA 245.1 min | causal w_min=0.86
+  P2 ep 35000/80000 | loss=1.549e-02  pde=3.166e-03  ic=3.661e-04  bc=1.196e-02 | ETA 238.3 min | causal w_min=0.90
+  P2 ep 36000/80000 | loss=1.868e-02  pde=5.976e-03  ic=4.042e-04  bc=1.230e-02 | ETA 231.6 min | causal w_min=0.81
+  P2 ep 37000/80000 | loss=1.631e-02  pde=4.647e-03  ic=4.656e-04  bc=1.120e-02 | ETA 225.1 min | causal w_min=0.86
+  P2 ep 38000/80000 | loss=1.537e-02  pde=3.683e-03  ic=3.316e-04  bc=1.135e-02 | ETA 218.7 min | causal w_min=0.88
+  P2 ep 39000/80000 | loss=1.333e-02  pde=2.362e-03  ic=3.376e-04  bc=1.063e-02 | ETA 212.4 min | causal w_min=0.93
+  P2 ep 40000/80000 | loss=1.535e-02  pde=3.794e-03  ic=3.631e-04  bc=1.119e-02 | ETA 206.3 min | causal w_min=0.88
+  P2 ep 41000/80000 | loss=2.195e-02  pde=1.003e-02  ic=3.803e-04  bc=1.155e-02 | ETA 200.2 min | causal w_min=0.69
+  P2 ep 42000/80000 | loss=1.426e-02  pde=3.406e-03  ic=3.826e-04  bc=1.047e-02 | ETA 194.2 min | causal w_min=0.90
+  P2 ep 43000/80000 | loss=1.418e-02  pde=3.787e-03  ic=3.068e-04  bc=1.009e-02 | ETA 188.3 min | causal w_min=0.88
+  P2 ep 44000/80000 | loss=1.258e-02  pde=1.943e-03  ic=3.472e-04  bc=1.029e-02 | ETA 182.4 min | causal w_min=0.94
+  P2 ep 45000/80000 | loss=1.145e-02  pde=1.738e-03  ic=4.710e-04  bc=9.239e-03 | ETA 176.7 min | causal w_min=0.95
+  P2 ep 46000/80000 | loss=1.198e-02  pde=1.935e-03  ic=2.397e-04  bc=9.802e-03 | ETA 171.0 min | causal w_min=0.94
+  P2 ep 47000/80000 | loss=1.314e-02  pde=2.874e-03  ic=3.454e-04  bc=9.919e-03 | ETA 165.4 min | causal w_min=0.91
+  P2 ep 48000/80000 | loss=1.414e-02  pde=3.795e-03  ic=3.476e-04  bc=9.995e-03 | ETA 159.8 min | causal w_min=0.88
+  P2 ep 49000/80000 | loss=1.163e-02  pde=1.949e-03  ic=3.229e-04  bc=9.360e-03 | ETA 154.3 min | causal w_min=0.94
+  P2 ep 50000/80000 | loss=1.330e-02  pde=3.516e-03  ic=2.987e-04  bc=9.486e-03 | ETA 148.9 min | causal w_min=0.89
+  P2 ep 51000/80000 | loss=1.365e-02  pde=4.164e-03  ic=3.214e-04  bc=9.160e-03 | ETA 143.5 min | causal w_min=0.87
+  P2 ep 52000/80000 | loss=1.300e-02  pde=4.090e-03  ic=3.009e-04  bc=8.610e-03 | ETA 138.1 min | causal w_min=0.87
+  P2 ep 53000/80000 | loss=1.169e-02  pde=3.100e-03  ic=3.046e-04  bc=8.285e-03 | ETA 132.8 min | causal w_min=0.91
+  P2 ep 54000/80000 | loss=1.093e-02  pde=2.211e-03  ic=2.709e-04  bc=8.444e-03 | ETA 127.5 min | causal w_min=0.93
+  P2 ep 55000/80000 | loss=9.932e-03  pde=1.539e-03  ic=2.370e-04  bc=8.157e-03 | ETA 122.3 min | causal w_min=0.95
+  P2 ep 56000/80000 | loss=1.013e-02  pde=2.156e-03  ic=3.461e-04  bc=7.633e-03 | ETA 117.1 min | causal w_min=0.94
+  P2 ep 57000/80000 | loss=1.213e-02  pde=4.316e-03  ic=2.205e-04  bc=7.596e-03 | ETA 111.9 min | causal w_min=0.86
+  P2 ep 58000/80000 | loss=9.705e-03  pde=1.787e-03  ic=3.083e-04  bc=7.609e-03 | ETA 106.8 min | causal w_min=0.94
+  P2 ep 59000/80000 | loss=9.099e-03  pde=1.176e-03  ic=2.572e-04  bc=7.666e-03 | ETA 101.7 min | causal w_min=0.96
+  P2 ep 60000/80000 | loss=1.147e-02  pde=4.069e-03  ic=2.144e-04  bc=7.186e-03 | ETA 96.6 min | causal w_min=0.87
+  P2 ep 61000/80000 | loss=1.065e-02  pde=2.711e-03  ic=1.709e-04  bc=7.771e-03 | ETA 91.6 min | causal w_min=0.92
+  P2 ep 62000/80000 | loss=8.192e-03  pde=9.377e-04  ic=2.072e-04  bc=7.047e-03 | ETA 86.6 min | causal w_min=0.97
+  P2 ep 63000/80000 | loss=8.406e-03  pde=1.342e-03  ic=2.051e-04  bc=6.860e-03 | ETA 81.6 min | causal w_min=0.96
+  P2 ep 64000/80000 | loss=8.890e-03  pde=1.400e-03  ic=2.641e-04  bc=7.226e-03 | ETA 76.7 min | causal w_min=0.96
+  P2 ep 65000/80000 | loss=8.309e-03  pde=9.589e-04  ic=2.429e-04  bc=7.108e-03 | ETA 71.7 min | causal w_min=0.97
+  P2 ep 66000/80000 | loss=7.281e-03  pde=6.346e-04  ic=2.123e-04  bc=6.434e-03 | ETA 66.8 min | causal w_min=0.98
+  P2 ep 67000/80000 | loss=7.713e-03  pde=5.555e-04  ic=2.507e-04  bc=6.906e-03 | ETA 61.9 min | causal w_min=0.98
+  P2 ep 68000/80000 | loss=7.959e-03  pde=8.798e-04  ic=2.409e-04  bc=6.838e-03 | ETA 57.1 min | causal w_min=0.97
+  P2 ep 69000/80000 | loss=7.492e-03  pde=8.020e-04  ic=2.313e-04  bc=6.459e-03 | ETA 52.2 min | causal w_min=0.97
+  P2 ep 70000/80000 | loss=7.495e-03  pde=9.815e-04  ic=2.632e-04  bc=6.251e-03 | ETA 47.4 min | causal w_min=0.97
+  P2 ep 71000/80000 | loss=7.084e-03  pde=5.390e-04  ic=2.395e-04  bc=6.305e-03 | ETA 42.6 min | causal w_min=0.98
+  P2 ep 72000/80000 | loss=6.995e-03  pde=5.836e-04  ic=2.197e-04  bc=6.192e-03 | ETA 37.8 min | causal w_min=0.98
+  P2 ep 73000/80000 | loss=6.604e-03  pde=4.924e-04  ic=2.099e-04  bc=5.901e-03 | ETA 33.0 min | causal w_min=0.98
+  P2 ep 74000/80000 | loss=6.708e-03  pde=3.776e-04  ic=1.888e-04  bc=6.141e-03 | ETA 28.3 min | causal w_min=0.99
+  P2 ep 75000/80000 | loss=7.009e-03  pde=4.000e-04  ic=1.927e-04  bc=6.416e-03 | ETA 23.5 min | causal w_min=0.99
+  P2 ep 76000/80000 | loss=6.315e-03  pde=4.436e-04  ic=1.664e-04  bc=5.705e-03 | ETA 18.8 min | causal w_min=0.99
+  P2 ep 77000/80000 | loss=6.617e-03  pde=4.699e-04  ic=1.689e-04  bc=5.978e-03 | ETA 14.1 min | causal w_min=0.99
+  P2 ep 78000/80000 | loss=7.182e-03  pde=6.269e-04  ic=2.239e-04  bc=6.331e-03 | ETA 9.4 min | causal w_min=0.98
+  P2 ep 79000/80000 | loss=6.686e-03  pde=3.017e-04  ic=1.919e-04  bc=6.193e-03 | ETA 4.7 min | causal w_min=0.99
+  P2 ep 80000/80000 | loss=6.207e-03  pde=4.365e-04  ic=2.173e-04  bc=5.553e-03 | ETA 0.0 min | causal w_min=0.99
+  P2 done in 373.6 min  (280.2 ms/epoch)
+  Saved -> ./models_K2_k1e-3_lt1r025s7_causal_80k\phase2_model.pth
+
+Total training time: 373.6 min
+Saved: ./case2_2d_K2_k1e-3_lt1r025s7_causal_80k_snapshots.png
+  CORE2D nodes: {221: {'x': 2.0, 'y': 2.0}, 431: {'x': 4.0, 'y': 2.0}, 746: {'x': 7.0, 'y': 2.0}}
+Saved: ./case2_2d_K2_k1e-3_lt1r025s7_causal_80k_breakthrough.png
+Saved: ./case2_2d_K2_k1e-3_lt1r025s7_causal_80k_transverse.png
+
+Done.

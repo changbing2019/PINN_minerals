@@ -1,0 +1,82 @@
+<python-env>\lib\site-packages\torch\optim\lr_scheduler.py:240: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+  warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+Using device: cuda
+[deck] K1_k1e-3: T=300 d  V=0.1  D_L=0.5  D_T=0.2  plume nodes y=(1.4, 2.6) (mass-equivalent step (1.3, 2.7))  AB: K=0.1 k=0.001/d
+[deck]   initial {'A+': 0.5, 'B-': 0.2, 'C': 0.01}  inflow [{'A+': 0.5, 'B-': 0.2, 'C': 0.01}, {'A+': 0.2, 'B-': 0.5, 'C': 1.0}]
+Omega_IC    = 1.000  (at equilibrium)
+Omega_outer = 1.000  (outer BC)
+Omega_plume = 1.000  (plume BC; mixing with outer water -> Omega > 1, precipitation)
+Seed: 42
+[deck] K1_k1e-2: T=300 d  V=0.1  D_L=0.5  D_T=0.2  plume nodes y=(1.4, 2.6) (mass-equivalent step (1.3, 2.7))  AB: K=0.1 k=0.01/d
+[deck]   initial {'A+': 0.5, 'B-': 0.2, 'C': 0.01}  inflow [{'A+': 0.5, 'B-': 0.2, 'C': 0.01}, {'A+': 0.2, 'B-': 0.5, 'C': 1.0}]
+=================================================================
+Case 1 — 2D PINN  (kinetic mineral dissolution)
+  Domain : x=[0,10.0] dm, y=[0,4.0] dm, t=[0,300.0] days
+  Plume  : y in [1.3,2.7] dm  CA=0.2, CB=0.5
+  Outer  : CA=0.5, CB=0.2  (= IC everywhere)
+  Keq=0.1  k_react=0.01  Vx=0.09999999999999999  Dxx=0.49999999999999994  Dyy=0.19999999999999998
+  Extras : causal weighting off; RAR-D off
+  Inputs : x, y, t + log(1+t/1)
+  Output : exact transport baseline + correction (scale 0.05, tied A/B)
+  Inlet  : instant switch at t = 0
+  Inlet BC: soft (loss term)
+  IC     : soft (loss term)
+=================================================================
+Initialised from ./models_K1_k1e-2_ebtie_causal_80k/phase2_model.pth
+torch.compile(eager) enabled
+
+Training: full reactive system  (40000 epochs)
+  warm-up: lr rises from 2.0e-06 to 2.0e-04 over 2000 epochs, then cosine
+  P2 ep  1000/40000 | loss=1.198e-05  pde=1.121e-05  ic=4.322e-07  bc=3.376e-07 | 4.2 ep/s  ETA 153.1 min
+  P2 ep  2000/40000 | loss=8.500e-06  pde=8.037e-06  ic=1.643e-07  bc=2.993e-07 | 4.3 ep/s  ETA 147.0 min
+  P2 ep  3000/40000 | loss=1.316e-05  pde=1.273e-05  ic=1.949e-07  bc=2.324e-07 | 4.3 ep/s  ETA 144.1 min
+  P2 ep  4000/40000 | loss=7.790e-06  pde=7.054e-06  ic=3.930e-07  bc=3.431e-07 | 4.3 ep/s  ETA 140.5 min
+  P2 ep  5000/40000 | loss=1.247e-05  pde=1.161e-05  ic=4.581e-07  bc=4.008e-07 | 4.3 ep/s  ETA 136.8 min
+  P2 ep  6000/40000 | loss=1.800e-05  pde=1.735e-05  ic=3.435e-07  bc=3.053e-07 | 4.2 ep/s  ETA 134.8 min
+  P2 ep  7000/40000 | loss=1.013e-05  pde=9.500e-06  ic=2.721e-07  bc=3.533e-07 | 4.1 ep/s  ETA 132.7 min
+  P2 ep  8000/40000 | loss=5.483e-06  pde=5.000e-06  ic=1.206e-07  bc=3.619e-07 | 4.1 ep/s  ETA 130.0 min
+  P2 ep  9000/40000 | loss=1.253e-05  pde=1.203e-05  ic=1.855e-07  bc=3.112e-07 | 4.1 ep/s  ETA 126.6 min
+  P2 ep 10000/40000 | loss=7.951e-06  pde=7.509e-06  ic=1.624e-07  bc=2.800e-07 | 4.1 ep/s  ETA 122.8 min
+  P2 ep 11000/40000 | loss=4.615e-06  pde=4.227e-06  ic=1.015e-07  bc=2.865e-07 | 4.1 ep/s  ETA 118.7 min
+  P2 ep 12000/40000 | loss=1.335e-05  pde=1.269e-05  ic=3.462e-07  bc=3.134e-07 | 4.0 ep/s  ETA 115.4 min
+  P2 ep 13000/40000 | loss=6.909e-06  pde=6.377e-06  ic=1.905e-07  bc=3.415e-07 | 4.0 ep/s  ETA 111.3 min
+  P2 ep 14000/40000 | loss=5.981e-06  pde=5.515e-06  ic=1.538e-07  bc=3.114e-07 | 4.0 ep/s  ETA 107.7 min
+  P2 ep 15000/40000 | loss=7.471e-06  pde=7.023e-06  ic=1.393e-07  bc=3.083e-07 | 4.0 ep/s  ETA 104.0 min
+  P2 ep 16000/40000 | loss=8.931e-06  pde=8.367e-06  ic=2.892e-07  bc=2.748e-07 | 4.0 ep/s  ETA 100.0 min
+  P2 ep 17000/40000 | loss=4.417e-06  pde=3.987e-06  ic=1.409e-07  bc=2.891e-07 | 4.0 ep/s  ETA 96.2 min
+  P2 ep 18000/40000 | loss=4.459e-06  pde=4.043e-06  ic=8.648e-08  bc=3.292e-07 | 4.0 ep/s  ETA 92.6 min
+  P2 ep 19000/40000 | loss=9.594e-06  pde=9.146e-06  ic=1.218e-07  bc=3.266e-07 | 3.9 ep/s  ETA 88.7 min
+  P2 ep 20000/40000 | loss=4.421e-06  pde=4.027e-06  ic=8.539e-08  bc=3.086e-07 | 3.9 ep/s  ETA 84.7 min
+  P2 ep 21000/40000 | loss=1.293e-05  pde=1.246e-05  ic=2.022e-07  bc=2.657e-07 | 3.9 ep/s  ETA 80.6 min
+  P2 ep 22000/40000 | loss=3.876e-06  pde=3.502e-06  ic=1.218e-07  bc=2.514e-07 | 3.9 ep/s  ETA 76.5 min
+  P2 ep 23000/40000 | loss=6.944e-06  pde=6.556e-06  ic=1.307e-07  bc=2.573e-07 | 3.9 ep/s  ETA 72.3 min
+  P2 ep 24000/40000 | loss=4.485e-06  pde=4.069e-06  ic=1.225e-07  bc=2.940e-07 | 3.9 ep/s  ETA 68.1 min
+  P2 ep 25000/40000 | loss=3.687e-06  pde=3.246e-06  ic=1.143e-07  bc=3.261e-07 | 3.9 ep/s  ETA 63.9 min
+  P2 ep 26000/40000 | loss=3.284e-06  pde=2.832e-06  ic=1.659e-07  bc=2.861e-07 | 3.9 ep/s  ETA 59.7 min
+  P2 ep 27000/40000 | loss=1.793e-05  pde=1.757e-05  ic=4.445e-08  bc=3.134e-07 | 3.9 ep/s  ETA 55.5 min
+  P2 ep 28000/40000 | loss=6.756e-06  pde=6.402e-06  ic=5.398e-08  bc=2.995e-07 | 3.9 ep/s  ETA 51.3 min
+  P2 ep 29000/40000 | loss=2.018e-06  pde=1.644e-06  ic=6.157e-08  bc=3.123e-07 | 3.9 ep/s  ETA 47.0 min
+  P2 ep 30000/40000 | loss=5.235e-06  pde=4.904e-06  ic=8.905e-08  bc=2.424e-07 | 3.9 ep/s  ETA 42.8 min
+  P2 ep 31000/40000 | loss=3.453e-06  pde=3.044e-06  ic=7.387e-08  bc=3.358e-07 | 3.9 ep/s  ETA 38.6 min
+  P2 ep 32000/40000 | loss=2.002e-06  pde=1.658e-06  ic=4.886e-08  bc=2.954e-07 | 3.9 ep/s  ETA 34.3 min
+  P2 ep 33000/40000 | loss=3.478e-06  pde=3.124e-06  ic=6.987e-08  bc=2.839e-07 | 3.9 ep/s  ETA 30.1 min
+  P2 ep 34000/40000 | loss=2.523e-06  pde=2.209e-06  ic=4.118e-08  bc=2.732e-07 | 3.9 ep/s  ETA 25.8 min
+  P2 ep 35000/40000 | loss=3.578e-06  pde=3.257e-06  ic=4.696e-08  bc=2.744e-07 | 3.9 ep/s  ETA 21.5 min
+  P2 ep 36000/40000 | loss=2.876e-06  pde=2.545e-06  ic=4.258e-08  bc=2.887e-07 | 3.9 ep/s  ETA 17.2 min
+  P2 ep 37000/40000 | loss=1.677e-06  pde=1.298e-06  ic=4.468e-08  bc=3.343e-07 | 3.9 ep/s  ETA 12.9 min
+  P2 ep 38000/40000 | loss=1.353e-06  pde=9.906e-07  ic=4.616e-08  bc=3.167e-07 | 3.9 ep/s  ETA 8.6 min
+  P2 ep 39000/40000 | loss=2.235e-06  pde=1.878e-06  ic=5.075e-08  bc=3.067e-07 | 3.9 ep/s  ETA 4.3 min
+  P2 ep 40000/40000 | loss=2.504e-06  pde=2.196e-06  ic=3.645e-08  bc=2.720e-07 | 3.9 ep/s  ETA 0.0 min
+  P2 Adam done in 172.6 min  (258.9 ms/epoch)
+  Saved -> ./models_K1_k1e-2_ebtie_causal_then_plain_120k\phase2_model.pth
+
+Total training time: 172.7 min
+Saved: ./K1_k1e-2_ebtie_ctp120k_snapshots.png
+  CORE2D nodes loaded: {221: {'x': 2.0, 'y': 2.0}, 431: {'x': 4.0, 'y': 2.0}, 746: {'x': 7.0, 'y': 2.0}}
+Saved: ./K1_k1e-2_ebtie_ctp120k_breakthrough.png
+Saved: ./K1_k1e-2_ebtie_ctp120k_transverse.png
+Saved: ./K1_k1e-2_ebtie_ctp120k_spatial_compare_t50.png
+Saved: ./K1_k1e-2_ebtie_ctp120k_spatial_compare_t150.png
+Saved: ./K1_k1e-2_ebtie_ctp120k_spatial_compare_t300.png
+
+Done.

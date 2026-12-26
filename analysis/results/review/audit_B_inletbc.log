@@ -1,0 +1,161 @@
+{'x': 0.2, 't': 100.0, 'pinn_int_ay2': 1.9578, 'pinn_int_ax2': 0.6854, 'pinn_int_rate': 0.1927, 'pinn_int_rate_T': 0.1072, 'pinn_width_lo': 0.5385, 'pinn_width_hi': 0.5398, 'pinn_f_centre': 0.8714, 'pinn_f_wall': 0.0491, 'exact_int_ay2': 2.3011, 'exact_int_ax2': 0.8074, 'exact_int_rate': 0.2245, 'exact_int_rate_T': 0.1255, 'exact_width_lo': 0.5206, 'exact_width_hi': 0.5206, 'exact_f_centre': 0.907, 'exact_f_wall': 0.032, 'ratio_int_ay2': 0.8508, 'ratio_int_ax2': 0.8489, 'ratio_int_rate': 0.8584, 'ratio_width_lo': 1.0345, 'ratio_width_hi': 1.037, 'ratio_f_centre': 0.9607}
+{'x': 0.4, 't': 100.0, 'pinn_int_ay2': 0.9967, 'pinn_int_ax2': 0.3388, 'pinn_int_rate': 0.0986, 'pinn_int_rate_T': 0.0548, 'pinn_width_lo': 0.7725, 'pinn_width_hi': 0.7736, 'pinn_f_centre': 0.7873, 'pinn_f_wall': 0.0798, 'exact_int_ay2': 1.147, 'exact_int_ax2': 0.3904, 'exact_int_rate': 0.1127, 'exact_int_rate_T': 0.0629, 'exact_width_lo': 0.7603, 'exact_width_hi': 0.7603, 'exact_f_centre': 0.8176, 'exact_f_wall': 0.0643, 'ratio_int_ay2': 0.8689, 'ratio_int_ax2': 0.8679, 'ratio_int_rate': 0.8751, 'ratio_width_lo': 1.016, 'ratio_width_hi': 1.0175, 'ratio_f_centre': 0.9629}
+{'x': 1.0, 't': 100.0, 'pinn_int_ay2': 0.2561, 'pinn_int_ax2': 0.0847, 'pinn_int_rate': 0.0257, 'pinn_int_rate_T': 0.0142, 'pinn_width_lo': 1.0624, 'pinn_width_hi': 1.0626, 'pinn_f_centre': 0.5911, 'pinn_f_wall': 0.1637, 'exact_int_ay2': 0.2909, 'exact_int_ax2': 0.0963, 'exact_int_rate': 0.0291, 'exact_int_rate_T': 0.0161, 'exact_width_lo': 1.0586, 'exact_width_hi': 1.0586, 'exact_f_centre': 0.6091, 'exact_f_wall': 0.1538, 'ratio_int_ay2': 0.8802, 'ratio_int_ax2': 0.88, 'ratio_int_rate': 0.8821, 'ratio_width_lo': 1.0035, 'ratio_width_hi': 1.0037, 'ratio_f_centre': 0.9704}
+{'x': 2.0, 't': 100.0, 'pinn_int_ay2': 0.039, 'pinn_int_ax2': 0.0129, 'pinn_int_rate': 0.0039, 'pinn_int_rate_T': 0.0021, 'pinn_width_lo': 1.166, 'pinn_width_hi': 1.1638, 'pinn_f_centre': 0.4312, 'pinn_f_wall': 0.2557, 'exact_int_ay2': 0.044, 'exact_int_ax2': 0.0145, 'exact_int_rate': 0.0044, 'exact_int_rate_T': 0.0024, 'exact_width_lo': 1.164, 'exact_width_hi': 1.164, 'exact_f_centre': 0.4406, 'exact_f_wall': 0.2535, 'ratio_int_ay2': 0.8865, 'ratio_int_ax2': 0.8898, 'ratio_int_rate': 0.8877, 'ratio_width_lo': 1.0017, 'ratio_width_hi': 0.9998, 'ratio_f_centre': 0.9787}
+{'x': 0.2, 't': 300.0, 'pinn_int_ay2': 1.956, 'pinn_int_ax2': 0.6832, 'pinn_int_rate': 0.192, 'pinn_int_rate_T': 0.107, 'pinn_width_lo': 0.5464, 'pinn_width_hi': 0.5538, 'pinn_f_centre': 0.8799, 'pinn_f_wall': 0.0496, 'exact_int_ay2': 2.3011, 'exact_int_ax2': 0.8073, 'exact_int_rate': 0.2245, 'exact_int_rate_T': 0.1255, 'exact_width_lo': 0.5206, 'exact_width_hi': 0.5206, 'exact_f_centre': 0.9078, 'exact_f_wall': 0.0328, 'ratio_int_ay2': 0.85, 'ratio_int_ax2': 0.8463, 'ratio_int_rate': 0.8552, 'ratio_width_lo': 1.0497, 'ratio_width_hi': 1.0639, 'ratio_f_centre': 0.9693}
+{'x': 0.4, 't': 300.0, 'pinn_int_ay2': 1.0063, 'pinn_int_ax2': 0.3415, 'pinn_int_rate': 0.0993, 'pinn_int_rate_T': 0.0554, 'pinn_width_lo': 0.7754, 'pinn_width_hi': 0.781, 'pinn_f_centre': 0.7948, 'pinn_f_wall': 0.0812, 'exact_int_ay2': 1.147, 'exact_int_ax2': 0.3904, 'exact_int_rate': 0.1126, 'exact_int_rate_T': 0.0629, 'exact_width_lo': 0.7603, 'exact_width_hi': 0.7603, 'exact_f_centre': 0.8191, 'exact_f_wall': 0.0658, 'ratio_int_ay2': 0.8773, 'ratio_int_ax2': 0.875, 'ratio_int_rate': 0.8818, 'ratio_width_lo': 1.0199, 'ratio_width_hi': 1.0272, 'ratio_f_centre': 0.9704}
+{'x': 1.0, 't': 300.0, 'pinn_int_ay2': 0.2599, 'pinn_int_ax2': 0.0855, 'pinn_int_rate': 0.026, 'pinn_int_rate_T': 0.0144, 'pinn_width_lo': 1.0636, 'pinn_width_hi': 1.0642, 'pinn_f_centre': 0.5991, 'pinn_f_wall': 0.1678, 'exact_int_ay2': 0.2909, 'exact_int_ax2': 0.0962, 'exact_int_rate': 0.0291, 'exact_int_rate_T': 0.0161, 'exact_width_lo': 1.0586, 'exact_width_hi': 1.0586, 'exact_f_centre': 0.6131, 'exact_f_wall': 0.1577, 'ratio_int_ay2': 0.8934, 'ratio_int_ax2': 0.8889, 'ratio_int_rate': 0.8933, 'ratio_width_lo': 1.0047, 'ratio_width_hi': 1.0053, 'ratio_f_centre': 0.9771}
+{'x': 2.0, 't': 300.0, 'pinn_int_ay2': 0.0398, 'pinn_int_ax2': 0.0129, 'pinn_int_rate': 0.004, 'pinn_int_rate_T': 0.0022, 'pinn_width_lo': 1.1702, 'pinn_width_hi': 1.1674, 'pinn_f_centre': 0.4434, 'pinn_f_wall': 0.2639, 'exact_int_ay2': 0.044, 'exact_int_ax2': 0.0144, 'exact_int_rate': 0.0044, 'exact_int_rate_T': 0.0024, 'exact_width_lo': 1.164, 'exact_width_hi': 1.164, 'exact_f_centre': 0.4492, 'exact_f_wall': 0.2621, 'ratio_int_ay2': 0.9062, 'ratio_int_ax2': 0.8954, 'ratio_int_rate': 0.9016, 'ratio_width_lo': 1.0053, 'ratio_width_hi': 1.0029, 'ratio_f_centre': 0.987}
+fine {
+ "P_rate_pinn_300": 42.868850578527045,
+ "P_rate_exact_300": 51.21313368684953,
+ "P_rate_pinn_100": 13.823483666605044,
+ "P_rate_exact_100": 17.37356406241637,
+ "rate_domain_pinn": {
+  "100.0": 0.14366516911353672,
+  "300.0": 0.1425135883882108
+ },
+ "rate_domain_exact": {
+  "100.0": 0.1693237884278277,
+  "300.0": 0.1691815413397333
+ },
+ "balance_pinn": {
+  "A+": {
+   "storage": -5.183870269887256,
+   "in_adv": 46.704063062116944,
+   "in_disp": 37.17821220288469,
+   "outflow": 46.40682344692684,
+   "walls": -1.9782743776612938e-15,
+   "net_in": 37.47545181807478,
+   "mineral_implied": 42.65932208796204
+  },
+  "B-": {
+   "storage": 2.8874387428833623,
+   "in_adv": 35.89118187320678,
+   "in_disp": 41.2714321747012,
+   "outflow": 31.24727233901739,
+   "walls": 1.153141051051147e-15,
+   "net_in": 45.915341708890594,
+   "mineral_implied": 43.02790296600723
+  }
+ },
+ "balance_exact": {
+  "A+": {
+   "storage": -5.3671323062135965,
+   "in_adv": 47.13172938001874,
+   "in_disp": 45.377528495726885,
+   "outflow": 46.68191075851015,
+   "walls": 4.547443617910692e-06,
+   "net_in": 45.82734256979185,
+   "mineral_implied": 51.19447487600545
+  },
+  "B-": {
+   "storage": 3.029360171601224,
+   "in_adv": 36.33083015029257,
+   "in_disp": 49.00785389929773,
+   "outflow": 31.115971686199213,
+   "walls": -2.1376566705109794e-06,
+   "net_in": 54.222714501047754,
+   "mineral_implied": 51.19335432944653
+  }
+ }
+}
+check {
+ "P_rate_pinn_300": 42.86885057696202,
+ "P_rate_exact_300": 51.21306612444179,
+ "P_rate_pinn_100": 13.823483670699897,
+ "P_rate_exact_100": 17.373496403659047,
+ "rate_domain_pinn": {
+  "100.0": 0.14366516912928176,
+  "300.0": 0.1425135881808809
+ },
+ "rate_domain_exact": {
+  "100.0": 0.16932378866696254,
+  "300.0": 0.1691815417634226
+ },
+ "balance_pinn": {
+  "A+": {
+   "storage": -5.1838702700387715,
+   "in_adv": 46.7040630611164,
+   "in_disp": 37.17821221158738,
+   "outflow": 46.406823422226765,
+   "walls": -1.9782745265978477e-15,
+   "net_in": 37.475451850477015,
+   "mineral_implied": 42.65932212051579
+  },
+  "B-": {
+   "storage": 2.8874387430120185,
+   "in_adv": 35.89118187437199,
+   "in_disp": 41.27143216156505,
+   "outflow": 31.247272326496937,
+   "walls": 1.153141128022686e-15,
+   "net_in": 45.9153417094401,
+   "mineral_implied": 43.02790296642808
+  }
+ },
+ "balance_exact": {
+  "A+": {
+   "storage": -5.367139771892652,
+   "in_adv": 47.131729380018754,
+   "in_disp": 45.377599625285505,
+   "outflow": 46.68191075666205,
+   "walls": 4.547443626510487e-06,
+   "net_in": 45.827413701198594,
+   "mineral_implied": 51.19455347309125
+  },
+  "B-": {
+   "storage": 3.0293633984138877,
+   "in_adv": 36.33083015029257,
+   "in_disp": 49.00769245395409,
+   "outflow": 31.11597168686741,
+   "walls": -2.1376566740107794e-06,
+   "net_in": 54.222553055035924,
+   "mineral_implied": 51.19318965662204
+  }
+ }
+}
+{
+ "A": {
+  "scale": 0.01,
+  "storage": -5.363600000000002,
+  "mineral": 30.701051942800035,
+  "inflow": 47.4,
+  "outflow": 46.686899999999994,
+  "walls": 0.0,
+  "storage_snap": -5.363614135588403,
+  "outflow_snap_trapz5d": 46.684220772554994,
+  "net_in": 0.7131000000000043,
+  "imbalance": 24.62435194280003,
+  "imb_rel_mineral": 0.8020686714148534,
+  "imb_rel_inflow": 0.5195010958396631,
+  "mineral_implied": 6.076700000000006
+ },
+ "B": {
+  "scale": 0.01,
+  "storage": 3.0327999999999995,
+  "mineral": 30.701051942800035,
+  "inflow": 36.6,
+  "outflow": 31.1128,
+  "walls": 0.0,
+  "storage_snap": 3.0328520092351994,
+  "outflow_snap_trapz5d": 31.1142729305485,
+  "net_in": 5.487200000000001,
+  "imbalance": 28.246651942800035,
+  "imb_rel_mineral": 0.920054856603192,
+  "imb_rel_inflow": 0.7717664465245911,
+  "mineral_implied": 2.454400000000002
+ }
+} {
+ "core": {
+  "100.0": 9.279503155499999,
+  "300.0": 26.7286999428
+ },
+ "exact": {
+  "100.0": 8.931734977431166,
+  "300.0": 26.089324927102105
+ },
+ "pinn": {
+  "100.0": 7.611476205957794,
+  "300.0": 22.739362180081084
+ }
+}

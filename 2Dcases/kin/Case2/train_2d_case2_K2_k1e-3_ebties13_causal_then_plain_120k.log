@@ -1,0 +1,75 @@
+<python-env>\lib\site-packages\torch\optim\lr_scheduler.py:240: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+  warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+Using device: cuda
+[deck] K2_k1e-3: T=300 d  V=0.1  D_L=0.5  D_T=0.2  plume nodes y=(1.4, 2.6) (mass-equivalent step (1.3, 2.7))  A2B: K=0.005 k=0.001/d
+[deck]   initial {'A+': 0.1, 'B-2': 0.5, 'C': 0.01}  inflow [{'A+': 0.1, 'B-2': 0.5, 'C': 0.01}, {'A+': 0.2236, 'B-2': 0.1, 'C': 1.0}]
+Omega_IC    = 1.000  (IC saturation index, should be 1.0)
+Omega_outer = 1.000  (outer BC, at equilibrium)
+Omega_plume = 1.000  (plume BC; mixing with outer water -> Omega > 1, precipitation)
+Seed: 13
+=================================================================
+Case 2 — 2D PINN  (A2B kinetic dissolution: A2B->2A+B2-)
+  Domain : x=[0,10.0] dm, y=[0,4.0] dm, t=[0,300.0] days
+  Plume  : y in [1.3,2.7] dm  CA=0.2236, CB=0.1
+  Outer  : CA=0.1, CB=0.5  (= IC everywhere)
+  Keq=0.00499999995007974  k_react=0.001  Vx=0.09999999999999999  Dxx=0.49999999999999994  Dyy=0.19999999999999998
+=================================================================
+  Inlet  : instant switch at t = 0, weight 3.0
+  Extras : causal weighting off; no L-BFGS
+  Inputs : x, y, t + log(1+t/1)
+  Output : exact transport baseline + correction (scale 0.05, tied (2s, s))
+  IC     : soft (loss term)
+  Initialised from ./models_K2_k1e-3_ebties13_causal_80k/phase2_model.pth
+torch.compile(eager) enabled
+
+Training: full reactive system  (40000 epochs)
+  P2 ep  1000/40000 | loss=1.490e-05  pde=1.432e-05  ic=1.555e-07  bc=4.204e-07 | ETA 182.1 min
+  P2 ep  2000/40000 | loss=2.382e-05  pde=2.310e-05  ic=2.564e-07  bc=4.625e-07 | ETA 176.8 min
+  P2 ep  3000/40000 | loss=3.056e-05  pde=2.970e-05  ic=3.754e-07  bc=4.863e-07 | ETA 171.9 min
+  P2 ep  4000/40000 | loss=2.292e-05  pde=2.217e-05  ic=2.808e-07  bc=4.721e-07 | ETA 167.1 min
+  P2 ep  5000/40000 | loss=2.002e-05  pde=1.926e-05  ic=2.190e-07  bc=5.394e-07 | ETA 162.4 min
+  P2 ep  6000/40000 | loss=2.098e-05  pde=2.023e-05  ic=2.782e-07  bc=4.654e-07 | ETA 157.7 min
+  P2 ep  7000/40000 | loss=1.612e-05  pde=1.538e-05  ic=2.657e-07  bc=4.709e-07 | ETA 153.1 min
+  P2 ep  8000/40000 | loss=2.184e-05  pde=2.115e-05  ic=2.060e-07  bc=4.853e-07 | ETA 148.4 min
+  P2 ep  9000/40000 | loss=3.705e-05  pde=3.618e-05  ic=3.031e-07  bc=5.633e-07 | ETA 143.8 min
+  P2 ep 10000/40000 | loss=2.172e-05  pde=2.094e-05  ic=2.713e-07  bc=5.082e-07 | ETA 139.1 min
+  P2 ep 11000/40000 | loss=2.910e-05  pde=2.831e-05  ic=3.041e-07  bc=4.847e-07 | ETA 134.5 min
+  P2 ep 12000/40000 | loss=1.573e-05  pde=1.497e-05  ic=2.728e-07  bc=4.847e-07 | ETA 129.9 min
+  P2 ep 13000/40000 | loss=2.288e-05  pde=2.216e-05  ic=2.426e-07  bc=4.739e-07 | ETA 125.2 min
+  P2 ep 14000/40000 | loss=3.265e-05  pde=3.190e-05  ic=2.532e-07  bc=4.914e-07 | ETA 120.6 min
+  P2 ep 15000/40000 | loss=1.336e-05  pde=1.269e-05  ic=2.157e-07  bc=4.546e-07 | ETA 116.0 min
+  P2 ep 16000/40000 | loss=4.159e-05  pde=4.088e-05  ic=2.456e-07  bc=4.662e-07 | ETA 111.3 min
+  P2 ep 17000/40000 | loss=1.925e-05  pde=1.854e-05  ic=2.175e-07  bc=4.884e-07 | ETA 106.6 min
+  P2 ep 18000/40000 | loss=1.369e-05  pde=1.301e-05  ic=2.381e-07  bc=4.362e-07 | ETA 102.1 min
+  P2 ep 19000/40000 | loss=2.075e-05  pde=2.008e-05  ic=1.893e-07  bc=4.734e-07 | ETA 97.5 min
+  P2 ep 20000/40000 | loss=2.164e-05  pde=2.084e-05  ic=2.947e-07  bc=5.054e-07 | ETA 93.0 min
+  P2 ep 21000/40000 | loss=1.897e-05  pde=1.838e-05  ic=1.770e-07  bc=4.146e-07 | ETA 88.4 min
+  P2 ep 22000/40000 | loss=1.719e-05  pde=1.653e-05  ic=2.378e-07  bc=4.202e-07 | ETA 83.8 min
+  P2 ep 23000/40000 | loss=2.080e-05  pde=2.018e-05  ic=1.952e-07  bc=4.258e-07 | ETA 79.2 min
+  P2 ep 24000/40000 | loss=8.598e-05  pde=8.534e-05  ic=2.085e-07  bc=4.276e-07 | ETA 74.6 min
+  P2 ep 25000/40000 | loss=9.359e-06  pde=8.735e-06  ic=1.841e-07  bc=4.393e-07 | ETA 69.9 min
+  P2 ep 26000/40000 | loss=1.055e-05  pde=9.922e-06  ic=1.951e-07  bc=4.358e-07 | ETA 65.3 min
+  P2 ep 27000/40000 | loss=3.425e-05  pde=3.371e-05  ic=1.578e-07  bc=3.842e-07 | ETA 60.7 min
+  P2 ep 28000/40000 | loss=6.797e-06  pde=6.252e-06  ic=1.560e-07  bc=3.898e-07 | ETA 56.0 min
+  P2 ep 29000/40000 | loss=6.987e-06  pde=6.452e-06  ic=1.517e-07  bc=3.828e-07 | ETA 51.4 min
+  P2 ep 30000/40000 | loss=8.937e-06  pde=8.355e-06  ic=1.523e-07  bc=4.292e-07 | ETA 46.7 min
+  P2 ep 31000/40000 | loss=5.494e-06  pde=4.873e-06  ic=1.506e-07  bc=4.704e-07 | ETA 42.1 min
+  P2 ep 32000/40000 | loss=3.805e-06  pde=3.274e-06  ic=1.537e-07  bc=3.779e-07 | ETA 37.4 min
+  P2 ep 33000/40000 | loss=5.537e-06  pde=4.918e-06  ic=1.386e-07  bc=4.810e-07 | ETA 32.7 min
+  P2 ep 34000/40000 | loss=8.249e-06  pde=7.669e-06  ic=1.455e-07  bc=4.348e-07 | ETA 27.9 min
+  P2 ep 35000/40000 | loss=6.647e-05  pde=6.587e-05  ic=1.331e-07  bc=4.765e-07 | ETA 23.0 min
+  P2 ep 36000/40000 | loss=4.128e-06  pde=3.597e-06  ic=1.453e-07  bc=3.863e-07 | ETA 18.3 min
+  P2 ep 37000/40000 | loss=1.531e-05  pde=1.475e-05  ic=1.382e-07  bc=4.215e-07 | ETA 13.6 min
+  P2 ep 38000/40000 | loss=5.320e-06  pde=4.725e-06  ic=1.355e-07  bc=4.598e-07 | ETA 9.0 min
+  P2 ep 39000/40000 | loss=3.475e-06  pde=2.906e-06  ic=1.416e-07  bc=4.277e-07 | ETA 4.5 min
+  P2 ep 40000/40000 | loss=4.796e-06  pde=4.297e-06  ic=1.280e-07  bc=3.710e-07 | ETA 0.0 min
+  P2 done in 176.4 min  (264.6 ms/epoch)
+  Saved -> ./models_K2_k1e-3_ebties13_causal_then_plain_120k\phase2_model.pth
+
+Total training time: 176.5 min
+Saved: ./case2_2d_K2_k1e-3_ebties13_ctp120k_snapshots.png
+  CORE2D nodes: {221: {'x': 2.0, 'y': 2.0}, 431: {'x': 4.0, 'y': 2.0}, 746: {'x': 7.0, 'y': 2.0}}
+Saved: ./case2_2d_K2_k1e-3_ebties13_ctp120k_breakthrough.png
+Saved: ./case2_2d_K2_k1e-3_ebties13_ctp120k_transverse.png
+
+Done.

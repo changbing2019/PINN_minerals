@@ -1,0 +1,96 @@
+Using device: cuda
+[deck] K1_k1e-3: T=300 d  V=0.1  D_L=0.1  AB: K=0.1 k=0.001/d
+[deck]   initial {'A+': 0.5, 'B-': 0.2, 'C': 0.01}  inflow [{'A+': 0.3, 'B-': 0.1, 'C': 1.0}]
+Reaction timescale t_rxn = 1000.000 days
+Damkohler number   Da    = 0.1  (transport-dominated when Da << 1)
+Initial Omega = C1*C2/Keq = 1.0000  (1.0 = equilibrium)
+[deck] K1_k1e-3: T=300 d  V=0.1  D_L=0.1  AB: K=0.1 k=0.001/d
+[deck]   initial {'A+': 0.5, 'B-': 0.2, 'C': 0.01}  inflow [{'A+': 0.3, 'B-': 0.1, 'C': 1.0}]
+--k-react 0.001: deck K1_k1e-3  t_rxn=1e+03 d  Da=0.1  M_ic=2
+CORE2D reference: <repo>\mineralreaction_kin\harmonized\K1_k1e-3\OUTspt.out
+
+=================================================================
+DIAGNOSTIC: Case 1 — AB(s) -> A+ + B-
+=================================================================
+
+1. PROBLEM PARAMETERS
+   t_rxn = 1/k_react = 1000.000 days
+   T_total = 300 days  (T/t_rxn = 0)
+   Damkohler Da = 0.1  (full-domain training, no windowing)
+
+2. SATURATION CHECK
+   IC Omega = C1*C2/Keq = 1.0000  (1.0 = equilibrium)
+   BC Omega = C1*C2/Keq = 0.3000  (<1 = dissolution)
+   R at IC water = 0.0000 mol/L/day
+   R at BC water = -0.0007 mol/L/day
+
+FIXES APPLIED IN THIS FILE:
+   Single-phase training: full reactive system from the start (phase 1 removed 2026-12-14)
+   FIX 2: Full-domain training — no temporal windowing
+   FIX 3: Early-time and near-inlet collocation oversampling
+   FIX 4: Smooth sigmoid mineral mask (no hard boolean)
+   FIX 5: Mineral/reaction loss weighted by 1/k_react^2
+   FIX 6: Cosine LR annealing (no StepLR loss spikes)
+   FIX 7: Monotonicity penalty on dm/dt to prevent precipitation drift
+Training IC targets: C1=0.500000, C2=0.200000, M=2.000000, ic_anchor_weight=0.000
+Training BC targets: C1=0.300000, C2=0.100000
+
+=================================================================
+Case 1: AB(s) -> A+ + B-  — Training (full domain)
+=================================================================
+IC: soft (loss term)
+<repo>\mineralreaction_kin\Case1_pinn_mineralKin.py:739: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  sd = torch.load(init_ckpt, map_location=device)
+Initialised from ./models_K1_k1e-3_causal_80k/model_final.pt
+Recipe: inlet ramp 1.0 d, causal eps 0.0 (32 bins), batches col/ic/bc 6000/2000/2000 (0 = full)
+
+Training: full reactive system  (40000 epochs)
+<python-env>\lib\site-packages\torch\optim\lr_scheduler.py:240: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+  warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+  P2 ep  2000 | loss=7.751e-05 pde=5.804e-05 ic=6.048e-06 bc=4.474e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep  4000 | loss=7.773e-05 pde=5.306e-05 ic=6.255e-06 bc=6.140e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep  6000 | loss=6.976e-05 pde=4.741e-05 ic=8.215e-06 bc=4.713e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep  8000 | loss=3.928e-05 pde=1.137e-05 ic=9.604e-06 bc=6.104e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 10000 | loss=8.670e-05 pde=3.905e-05 ic=2.675e-05 bc=6.967e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 12000 | loss=2.525e-05 pde=1.007e-05 ic=4.591e-06 bc=3.529e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 14000 | loss=1.850e-05 pde=5.721e-06 ic=3.521e-06 bc=3.087e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 16000 | loss=4.003e-05 pde=1.451e-05 ic=2.526e-06 bc=7.663e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 18000 | loss=1.922e-05 pde=2.997e-06 ic=4.819e-06 bc=3.800e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 20000 | loss=1.896e-05 pde=7.070e-06 ic=2.473e-06 bc=3.140e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 22000 | loss=1.966e-05 pde=5.200e-06 ic=4.939e-06 bc=3.175e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 24000 | loss=2.349e-05 pde=7.574e-06 ic=3.666e-06 bc=4.083e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 26000 | loss=1.942e-05 pde=3.432e-06 ic=5.011e-06 bc=3.658e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 28000 | loss=2.139e-05 pde=4.370e-06 ic=1.833e-06 bc=5.063e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 30000 | loss=1.726e-05 pde=5.218e-06 ic=2.556e-06 bc=3.163e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 32000 | loss=1.455e-05 pde=4.371e-06 ic=3.665e-06 bc=2.171e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 34000 | loss=1.314e-05 pde=3.739e-06 ic=2.342e-06 bc=2.352e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 36000 | loss=2.053e-05 pde=2.424e-06 ic=2.665e-06 bc=5.147e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 38000 | loss=1.450e-05 pde=2.013e-06 ic=2.467e-06 bc=3.340e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  P2 ep 40000 | loss=2.025e-05 pde=3.912e-06 ic=2.683e-06 bc=4.553e-06 wpde=1.00 wic=1.00 wbc=3.00 wmin=1.00
+  L-BFGS skipped.
+  Saved -> ./models_K1_k1e-3_causal_then_plain_120k\model_final.pt
+
+Model saved to ./models_K1_k1e-3_causal_then_plain_120k/model_final.pt
+<repo>\mineralreaction_kin\Case1_pinn_mineralKin.py:933: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model_tmp.load_state_dict(torch.load(ckpt, map_location=device))
+<repo>\mineralreaction_kin\Case1_pinn_mineralKin.py:933: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model_tmp.load_state_dict(torch.load(ckpt, map_location=device))
+<repo>\mineralreaction_kin\Case1_pinn_mineralKin.py:933: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model_tmp.load_state_dict(torch.load(ckpt, map_location=device))
+<repo>\mineralreaction_kin\Case1_pinn_mineralKin.py:933: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model_tmp.load_state_dict(torch.load(ckpt, map_location=device))
+<repo>\mineralreaction_kin\Case1_pinn_mineralKin.py:933: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model_tmp.load_state_dict(torch.load(ckpt, map_location=device))
+<repo>\mineralreaction_kin\Case1_pinn_mineralKin.py:933: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model_tmp.load_state_dict(torch.load(ckpt, map_location=device))
+<repo>\mineralreaction_kin\Case1_pinn_mineralKin.py:933: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model_tmp.load_state_dict(torch.load(ckpt, map_location=device))
+<repo>\mineralreaction_kin\Case1_pinn_mineralKin.py:933: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model_tmp.load_state_dict(torch.load(ckpt, map_location=device))
+<repo>\mineralreaction_kin\Case1_pinn_mineralKin.py:933: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model_tmp.load_state_dict(torch.load(ckpt, map_location=device))
+  Saved: ./harmonized/K1_k1e-3_ctp120k_comparison.png
+
+Done.
+
+Done.

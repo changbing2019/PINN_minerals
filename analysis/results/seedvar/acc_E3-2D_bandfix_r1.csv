@@ -1,0 +1,31 @@
+case,check,quantity,where,value,threshold,sense,passed,note,ckpt
+E3-2D,node NRMSE,A+,"node 211 (x=2, y=0)",0.026742840672666874,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,A+,"node 211 (x=2, y=0)",0.1717459582490204,0.95,>=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,A+,"node 211 (x=2, y=0)",0.26511992406926105,0.1,<=,False,"t50 CORE2D 11.1 d, PINN 8.2 d",2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,A+,"node 421 (x=4, y=0)",0.035646361135011996,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,A+,"node 421 (x=4, y=0)",0.5196159430655591,0.95,>=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,A+,"node 421 (x=4, y=0)",0.347380941191877,0.1,<=,False,"t50 CORE2D 22.8 d, PINN 14.8 d",2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,A+,"node 741 (x=7, y=1)",0.03671525172774137,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,A+,"node 741 (x=7, y=1)",0.7217181100134329,0.95,>=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,A+,"node 741 (x=7, y=1)",0.19730483502806098,0.1,<=,False,"t50 CORE2D 42.0 d, PINN 33.7 d",2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,B-,"node 211 (x=2, y=0)",0.04338407472763237,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,B-,"node 211 (x=2, y=0)",0.35539516947303407,0.95,>=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,B-,"node 211 (x=2, y=0)",0.21499211545600402,0.1,<=,False,"t50 CORE2D 9.2 d, PINN 7.2 d",2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,B-,"node 421 (x=4, y=0)",0.05130195078247917,0.05,<=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,B-,"node 421 (x=4, y=0)",0.659704072758623,0.95,>=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,B-,"node 421 (x=4, y=0)",0.30157832922126304,0.1,<=,False,"t50 CORE2D 18.2 d, PINN 12.7 d",2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,B-,"node 741 (x=7, y=1)",0.05196845224075842,0.05,<=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,B-,"node 741 (x=7, y=1)",0.81140288908586,0.95,>=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,B-,"node 741 (x=7, y=1)",0.19644857162264545,0.1,<=,False,"t50 CORE2D 35.6 d, PINN 28.6 d",2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,C+,"node 211 (x=2, y=0)",0.026742840672666905,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,C+,"node 211 (x=2, y=0)",0.17174595824901873,0.95,>=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,C+,"node 211 (x=2, y=0)",0.26511992406926116,0.1,<=,False,"t50 CORE2D 11.1 d, PINN 8.2 d",2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,C+,"node 421 (x=4, y=0)",0.035646361135012024,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,C+,"node 421 (x=4, y=0)",0.5196159430655585,0.95,>=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,C+,"node 421 (x=4, y=0)",0.34738094119187707,0.1,<=,False,"t50 CORE2D 22.8 d, PINN 14.8 d",2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NRMSE,C+,"node 741 (x=7, y=1)",0.03671525172774139,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,node NSE,C+,"node 741 (x=7, y=1)",0.7217181100134324,0.95,>=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,t50 relative error,C+,"node 741 (x=7, y=1)",0.19730483502806073,0.1,<=,False,"t50 CORE2D 42.0 d, PINN 33.7 d",2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,field NRMSE,A+,all snapshots,0.04063990386402571,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,field NRMSE,B-,all snapshots,0.05045998352103678,0.05,<=,False,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
+E3-2D,field NRMSE,C+,all snapshots,0.04063990386402533,0.05,<=,True,,2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth

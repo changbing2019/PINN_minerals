@@ -1,0 +1,63 @@
+<python-env>\lib\site-packages\torch\optim\lr_scheduler.py:240: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+  warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+Using device: cuda
+Options: seed=2, inlet ramp=1.0 d, causal eps=0.0, batch col/bc/ic/neu/out=6000/6000/2000/1000/1000, init=./model_inletbc300_s2_causal80k/pinn_desimoni_v4_final.pth, model_dir=./model_inletbc300_s2_120k, fig_dir=./figures_inletbc300_s2_120k
+Hard BCs: walls=True, inlet=False (blend 0.5 dm)
+Inlet: bc weight=300.0, ic weight=150.0, inlet col=0, hi-freq features=0 (sigma 10.0), x stretch=0.0 dm
+============================================================
+De Simoni 2-D reactive-transport PINN  –  V4
+  Domain   : [0,10.0] x [0,4.0] dm  x  [0,300.0d]
+  Plume    : y ∈ [1.3,2.7] dm  (end-member 2, a=0)
+  Outer    : y < 1.3 and y > 2.7  (end-member 1, a=1)
+  End-mbr 1: CA=0.5, CB=0.2  (outer bands + IC)
+  End-mbr 2: CA=0.2, CB=0.5  (plume inlet)
+  IC       : a=1 everywhere  (domain = end-member 1 at t=0)
+  K_eq     : 0.1  (CA·CB = K at equilibrium)
+============================================================
+  Initialised from ./model_inletbc300_s2_causal80k/pinn_desimoni_v4_final.pth
+Epoch     0 | Loss 7.5736e-01 | PDE 1.908e-01 | BC 1.687e-03 | IC 8.635e-06 | Neu 5.480e-17 | LR 2.10e-06
+Epoch  1000 | Loss 1.7144e+00 | PDE 6.377e-01 | BC 2.889e-03 | IC 1.329e-05 | Neu 5.886e-17 | LR 1.01e-04
+Epoch  2000 | Loss 5.9361e+00 | PDE 2.349e+00 | BC 9.358e-03 | IC 8.589e-06 | Neu 5.981e-17 | LR 2.00e-04
+Epoch  3000 | Loss 6.5691e+00 | PDE 2.510e+00 | BC 1.074e-02 | IC 3.861e-05 | Neu 5.689e-17 | LR 2.00e-04
+Epoch  4000 | Loss 6.9174e+00 | PDE 3.077e+00 | BC 9.374e-03 | IC 3.955e-05 | Neu 5.612e-17 | LR 1.99e-04
+Epoch  5000 | Loss 4.8570e+00 | PDE 1.823e+00 | BC 8.106e-03 | IC 6.246e-07 | Neu 6.520e-17 | LR 1.97e-04
+Epoch  6000 | Loss 7.5816e+00 | PDE 3.864e+00 | BC 8.094e-03 | IC 5.679e-05 | Neu 5.049e-17 | LR 1.95e-04
+Epoch  7000 | Loss 1.1763e+01 | PDE 6.372e+00 | BC 1.087e-02 | IC 5.995e-05 | Neu 6.205e-17 | LR 1.92e-04
+Epoch  8000 | Loss 4.2250e+00 | PDE 1.443e+00 | BC 7.653e-03 | IC 5.017e-05 | Neu 5.369e-17 | LR 1.88e-04
+Epoch  9000 | Loss 3.5789e+00 | PDE 8.508e-01 | BC 8.145e-03 | IC 2.545e-05 | Neu 4.960e-17 | LR 1.84e-04
+Epoch 10000 | Loss 5.7412e+00 | PDE 2.115e+00 | BC 9.740e-03 | IC 2.877e-05 | Neu 5.338e-17 | LR 1.79e-04
+Epoch 11000 | Loss 4.5493e+00 | PDE 8.344e-01 | BC 1.146e-02 | IC 1.787e-05 | Neu 5.806e-17 | LR 1.74e-04
+Epoch 12000 | Loss 4.9729e+00 | PDE 2.021e+00 | BC 7.587e-03 | IC 3.347e-05 | Neu 5.697e-17 | LR 1.68e-04
+Epoch 13000 | Loss 2.6942e+00 | PDE 6.246e-01 | BC 6.187e-03 | IC 5.168e-05 | Neu 4.819e-17 | LR 1.62e-04
+Epoch 14000 | Loss 3.9535e+00 | PDE 1.197e+00 | BC 7.852e-03 | IC 3.515e-05 | Neu 5.538e-17 | LR 1.55e-04
+Epoch 15000 | Loss 4.1781e+00 | PDE 1.593e+00 | BC 6.851e-03 | IC 1.177e-05 | Neu 5.048e-17 | LR 1.48e-04
+Epoch 16000 | Loss 8.6464e+00 | PDE 5.195e+00 | BC 5.728e-03 | IC 3.081e-05 | Neu 4.961e-17 | LR 1.41e-04
+Epoch 17000 | Loss 4.2989e+00 | PDE 1.950e+00 | BC 5.649e-03 | IC 4.035e-05 | Neu 5.064e-17 | LR 1.33e-04
+Epoch 18000 | Loss 3.9784e+00 | PDE 1.556e+00 | BC 6.350e-03 | IC 1.384e-05 | Neu 5.047e-17 | LR 1.25e-04
+Epoch 19000 | Loss 4.3659e+00 | PDE 1.346e+00 | BC 8.560e-03 | IC 4.349e-05 | Neu 4.811e-17 | LR 1.17e-04
+Epoch 20000 | Loss 4.4640e+00 | PDE 2.085e+00 | BC 5.612e-03 | IC 1.809e-05 | Neu 5.701e-17 | LR 1.09e-04
+Epoch 21000 | Loss 3.4179e+00 | PDE 1.468e+00 | BC 4.866e-03 | IC 1.755e-05 | Neu 5.417e-17 | LR 1.01e-04
+Epoch 22000 | Loss 2.6803e+00 | PDE 9.527e-01 | BC 4.701e-03 | IC 1.848e-05 | Neu 4.345e-17 | LR 9.28e-05
+Epoch 23000 | Loss 1.8775e+00 | PDE 4.367e-01 | BC 4.319e-03 | IC 1.105e-05 | Neu 5.607e-17 | LR 8.47e-05
+Epoch 24000 | Loss 2.9422e+00 | PDE 1.363e+00 | BC 3.747e-03 | IC 2.004e-05 | Neu 4.908e-17 | LR 7.67e-05
+Epoch 25000 | Loss 3.7254e+00 | PDE 1.939e+00 | BC 3.786e-03 | IC 4.449e-05 | Neu 5.364e-17 | LR 6.88e-05
+Epoch 26000 | Loss 2.9637e+00 | PDE 1.342e+00 | BC 3.910e-03 | IC 1.960e-05 | Neu 5.325e-17 | LR 6.12e-05
+Epoch 27000 | Loss 2.0640e+00 | PDE 8.619e-01 | BC 3.056e-03 | IC 8.752e-08 | Neu 5.590e-17 | LR 5.39e-05
+Epoch 28000 | Loss 3.0564e+00 | PDE 1.660e+00 | BC 2.812e-03 | IC 1.262e-05 | Neu 5.087e-17 | LR 4.68e-05
+Epoch 29000 | Loss 1.2227e+00 | PDE 4.363e-01 | BC 2.131e-03 | IC 2.271e-05 | Neu 5.391e-17 | LR 4.02e-05
+Epoch 30000 | Loss 1.2124e+00 | PDE 4.427e-01 | BC 2.066e-03 | IC 2.740e-05 | Neu 5.299e-17 | LR 3.39e-05
+Epoch 31000 | Loss 1.1206e+00 | PDE 2.942e-01 | BC 2.425e-03 | IC 1.697e-05 | Neu 5.402e-17 | LR 2.82e-05
+Epoch 32000 | Loss 1.4322e+00 | PDE 6.514e-01 | BC 1.876e-03 | IC 1.634e-05 | Neu 5.718e-17 | LR 2.29e-05
+Epoch 33000 | Loss 6.0292e-01 | PDE 9.557e-02 | BC 1.583e-03 | IC 1.461e-05 | Neu 5.536e-17 | LR 1.81e-05
+Epoch 34000 | Loss 6.5902e-01 | PDE 1.318e-01 | BC 1.610e-03 | IC 1.219e-05 | Neu 5.511e-17 | LR 1.39e-05
+Epoch 35000 | Loss 6.9793e-01 | PDE 1.938e-01 | BC 1.467e-03 | IC 5.214e-06 | Neu 5.147e-17 | LR 1.03e-05
+Epoch 36000 | Loss 5.8094e-01 | PDE 1.086e-01 | BC 1.452e-03 | IC 1.507e-05 | Neu 4.740e-17 | LR 7.36e-06
+Epoch 37000 | Loss 6.0684e-01 | PDE 1.363e-01 | BC 1.415e-03 | IC 1.495e-05 | Neu 5.649e-17 | LR 5.03e-06
+Epoch 38000 | Loss 5.9358e-01 | PDE 1.116e-01 | BC 1.482e-03 | IC 1.293e-05 | Neu 6.417e-17 | LR 3.35e-06
+Epoch 39000 | Loss 5.3944e-01 | PDE 9.109e-02 | BC 1.389e-03 | IC 2.032e-05 | Neu 5.929e-17 | LR 2.34e-06
+Saved loss_history_v4.png
+Saved 2d_snapshots_v4.png
+Saved transverse_profiles_v4.png
+Saved breakthrough_v4.png
+
+Done. Figures saved in ././figures_inletbc300_s2_120k/

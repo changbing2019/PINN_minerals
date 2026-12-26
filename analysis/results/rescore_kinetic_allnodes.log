@@ -1,0 +1,22 @@
+K1-1D-Da0.1   mineralreaction_kin\models_K1_k1e-3_causal_then_plain_120k\model_final.pt
+K1-1D-Da1     mineralreaction_kin\models_K1_k1e-2_causal_then_plain_120k\model_final.pt
+K1-1D-Da10    mineralreaction_kin\models_K1_k1e-1_w128f16_causal_then_plain_120k\model_final.pt
+K2-1D         mineralreaction_kin\models_K2_k1e-3_causal_then_plain_120k\model_final.pt
+K3-1D         mineralreaction_kin\models_K3_k1e-3_causal_then_plain_120k\model_final.pt
+K1-2D-Da0.1   2Dcases\kin\Case1\models_K1_k1e-3_lt1r025_causal_then_plain_120k\phase2_model.pth
+K1-2D-Da1     2Dcases\kin\Case1\models_K1_k1e-2_lt1r025_causal_then_plain_120k\phase2_model.pth
+K1-2D-Da10    2Dcases\kin\Case1\models_K1_k1e-1_lt1r025_causal_then_plain_120k\phase2_model.pth
+K2-2D         2Dcases\kin\Case2\models_K2_k1e-3_lt1r025_causal_then_plain_120k\phase2_model.pth
+K3-2D         2Dcases\kin\Case3\models_K3_k1e-3_lt1r025_causal_then_plain_120k\phase2_model.pth
+       case  checks  failed verdict
+K1-1D-Da0.1      31       0    PASS
+  K1-1D-Da1      29       1    FAIL
+ K1-1D-Da10      28       2    FAIL
+K1-2D-Da0.1      31       6    FAIL
+  K1-2D-Da1      31       5    FAIL
+ K1-2D-Da10      29       7    FAIL
+      K2-1D      31       0    PASS
+      K2-2D      31       8    FAIL
+      K3-1D      50       0    PASS
+      K3-2D      51      13    FAIL
+report: analysis\results\acceptance_kinetic_allnodes.md

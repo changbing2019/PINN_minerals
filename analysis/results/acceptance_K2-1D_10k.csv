@@ -1,0 +1,41 @@
+case,check,quantity,where,value,threshold,sense,passed,note
+K2-1D,CORE2D discretization NRMSE (info),A+,K2_k1e-3_disc_t,0.000805229836881703,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K2-1D,CORE2D discretization NRMSE (info),B-2,K2_k1e-3_disc_t,0.0004466022300801528,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K2-1D,CORE2D discretization NRMSE (info),A2B,K2_k1e-3_disc_t,9.688935093238325e-05,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K2-1D,CORE2D discretization NRMSE (info),A+,K2_k1e-3_disc_x,0.0005715040942698631,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K2-1D,CORE2D discretization NRMSE (info),B-2,K2_k1e-3_disc_x,0.0003014749982037435,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K2-1D,CORE2D discretization NRMSE (info),A2B,K2_k1e-3_disc_x,8.963407620840271e-05,inf,<=,True,"2 x difference from base run on 3111 shared points (Richardson, first order)"
+K2-1D,CORE2D discretization NRMSE (info),A+,sum = estimate,0.0013767339311515662,inf,<=,True,thresholds relaxed to 3x this where larger
+K2-1D,CORE2D discretization NRMSE (info),B-2,sum = estimate,0.0007480772282838963,inf,<=,True,thresholds relaxed to 3x this where larger
+K2-1D,CORE2D discretization NRMSE (info),A2B,sum = estimate,0.00018652342714078597,inf,<=,True,thresholds relaxed to 3x this where larger
+K2-1D,node NRMSE,A+,node 21 (x=2),0.01752111455002312,0.05,<=,True,
+K2-1D,node NSE,A+,node 21 (x=2),0.9561432565015959,0.95,>=,True,
+K2-1D,t50 relative error,A+,node 21 (x=2),0.29007757294081005,0.1,<=,False,"t50 CORE2D 27.6 d, PINN 19.6 d"
+K2-1D,node NRMSE,A+,node 42 (x=4),0.0123901516796547,0.05,<=,True,
+K2-1D,node NSE,A+,node 42 (x=4),0.9955885792642691,0.95,>=,True,
+K2-1D,t50 relative error,A+,node 42 (x=4),0.05014855176117169,0.1,<=,True,"t50 CORE2D 48.2 d, PINN 45.8 d"
+K2-1D,node NRMSE,A+,node 71 (x=7),0.013201023122987774,0.05,<=,True,
+K2-1D,node NSE,A+,node 71 (x=7),0.9982715049775068,0.95,>=,True,
+K2-1D,t50 relative error,A+,node 71 (x=7),0.009678657728280547,0.1,<=,True,"t50 CORE2D 79.6 d, PINN 80.4 d"
+K2-1D,node NRMSE,B-2,node 21 (x=2),0.02005456192218994,0.05,<=,True,
+K2-1D,node NSE,B-2,node 21 (x=2),0.9865461814370672,0.95,>=,True,
+K2-1D,t50 relative error,B-2,node 21 (x=2),0.13846423773938513,0.1,<=,False,"t50 CORE2D 13.3 d, PINN 15.1 d"
+K2-1D,node NRMSE,B-2,node 42 (x=4),0.012552722479243317,0.05,<=,True,
+K2-1D,node NSE,B-2,node 42 (x=4),0.997400902330384,0.95,>=,True,
+K2-1D,t50 relative error,B-2,node 42 (x=4),0.05423417552842429,0.1,<=,True,"t50 CORE2D 31.5 d, PINN 33.3 d"
+K2-1D,node NRMSE,B-2,node 71 (x=7),0.009585518151123676,0.05,<=,True,
+K2-1D,node NSE,B-2,node 71 (x=7),0.9990430524659057,0.95,>=,True,
+K2-1D,t50 relative error,B-2,node 71 (x=7),0.017402120121528964,0.1,<=,True,"t50 CORE2D 60.1 d, PINN 61.1 d"
+K2-1D,node NRMSE,A2B,node 21 (x=2),0.012031314137409013,0.1,<=,True,
+K2-1D,node NSE,A2B,node 21 (x=2),0.9973445370734114,0.9,>=,True,
+K2-1D,node NRMSE,A2B,node 42 (x=4),0.004338966139845951,0.1,<=,True,
+K2-1D,node NSE,A2B,node 42 (x=4),0.9993295880932489,0.9,>=,True,
+K2-1D,node NRMSE,A2B,node 71 (x=7),0.0032843218318576724,0.1,<=,True,
+K2-1D,node NSE,A2B,node 71 (x=7),0.9986116380887619,0.9,>=,True,
+K2-1D,field NRMSE,A+,all snapshots,0.02056371880677103,0.05,<=,True,
+K2-1D,field NRMSE,B-2,all snapshots,0.020734985400303763,0.05,<=,True,
+K2-1D,field NRMSE,A2B,all snapshots,0.08396532668753891,0.1,<=,True,
+K2-1D,∫ΔM relative error,A2B,t = 300 d,0.008091315738798153,0.1,<=,True,"∫ΔM CORE2D -1.118, PINN -1.127"
+K2-1D,ΔM sign agreement,A2B,2183 significant points,1.0,1.0,>=,True,
+K2-1D,PINN RMSE / kinetic signal,A+,all snapshots,0.03732736905719045,0.3333333333333333,<=,True,"signal = RMSE(kinetic - equilibrium) = 0.0402, PINN RMSE 0.0015"
+K2-1D,PINN RMSE / kinetic signal,B-2,all snapshots,0.4128999800502422,0.3333333333333333,<=,False,"signal = RMSE(kinetic - equilibrium) = 0.0201, PINN RMSE 0.00829"

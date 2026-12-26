@@ -1,0 +1,100 @@
+Using device: cuda
+Options: seed=2, inlet ramp=1.0 d, causal eps=0.02, batch col/bc/ic/neu/out=6000/6000/2000/1000/1000, init=None, model_dir=./model_inletbc300_s2_causal80k, fig_dir=./figures_inletbc300_s2_causal80k
+Hard BCs: walls=True, inlet=False (blend 0.5 dm)
+Inlet: bc weight=300.0, ic weight=150.0, inlet col=0, hi-freq features=0 (sigma 10.0), x stretch=0.0 dm
+============================================================
+De Simoni 2-D reactive-transport PINN  –  V4
+  Domain   : [0,10.0] x [0,4.0] dm  x  [0,300.0d]
+  Plume    : y ∈ [1.3,2.7] dm  (end-member 2, a=0)
+  Outer    : y < 1.3 and y > 2.7  (end-member 1, a=1)
+  End-mbr 1: CA=0.5, CB=0.2  (outer bands + IC)
+  End-mbr 2: CA=0.2, CB=0.5  (plume inlet)
+  IC       : a=1 everywhere  (domain = end-member 1 at t=0)
+  K_eq     : 0.1  (CA·CB = K at equilibrium)
+============================================================
+Epoch     0 | Loss 1.0817e+02 | PDE 2.138e+00 | BC 1.871e-01 | IC 3.292e-01 | Neu 7.817e-18 | LR 1.00e-03 | causal w_min=0.00
+Epoch  1000 | Loss 2.0358e+01 | PDE 1.791e+00 | BC 5.620e-02 | IC 7.376e-03 | Neu 6.257e-17 | LR 1.00e-03 | causal w_min=0.00
+Epoch  2000 | Loss 1.2738e+01 | PDE 1.773e+00 | BC 3.359e-02 | IC 1.945e-03 | Neu 7.007e-17 | LR 9.98e-04 | causal w_min=0.03
+Epoch  3000 | Loss 1.0349e+01 | PDE 2.026e+00 | BC 2.527e-02 | IC 4.515e-04 | Neu 4.186e-17 | LR 9.97e-04 | causal w_min=0.00
+Epoch  4000 | Loss 9.5320e+00 | PDE 1.836e+00 | BC 2.315e-02 | IC 8.886e-04 | Neu 6.661e-17 | LR 9.94e-04 | causal w_min=0.00
+Epoch  5000 | Loss 1.2389e+01 | PDE 1.787e+00 | BC 3.247e-02 | IC 1.735e-03 | Neu 7.628e-17 | LR 9.90e-04 | causal w_min=0.00
+Epoch  6000 | Loss 1.0781e+01 | PDE 1.902e+00 | BC 2.738e-02 | IC 2.070e-04 | Neu 3.551e-17 | LR 9.86e-04 | causal w_min=0.00
+Epoch  7000 | Loss 1.0778e+01 | PDE 2.141e+00 | BC 2.593e-02 | IC 9.073e-04 | Neu 7.247e-17 | LR 9.81e-04 | causal w_min=0.00
+Epoch  8000 | Loss 9.3274e+00 | PDE 2.055e+00 | BC 2.194e-02 | IC 3.230e-05 | Neu 3.733e-17 | LR 9.76e-04 | causal w_min=0.00
+Epoch  9000 | Loss 9.6989e+00 | PDE 2.355e+00 | BC 2.160e-02 | IC 4.601e-04 | Neu 6.564e-17 | LR 9.69e-04 | causal w_min=0.00
+Epoch 10000 | Loss 1.1530e+01 | PDE 1.712e+00 | BC 3.032e-02 | IC 1.006e-03 | Neu 5.761e-17 | LR 9.62e-04 | causal w_min=0.00
+Epoch 11000 | Loss 9.9677e+00 | PDE 1.806e+00 | BC 2.493e-02 | IC 5.447e-04 | Neu 4.788e-17 | LR 9.55e-04 | causal w_min=0.00
+Epoch 12000 | Loss 1.0948e+01 | PDE 1.815e+00 | BC 2.790e-02 | IC 1.056e-03 | Neu 8.054e-17 | LR 9.46e-04 | causal w_min=0.00
+Epoch 13000 | Loss 8.2232e+00 | PDE 1.885e+00 | BC 1.895e-02 | IC 1.330e-04 | Neu 5.105e-17 | LR 9.37e-04 | causal w_min=0.00
+Epoch 14000 | Loss 9.7193e+00 | PDE 1.876e+00 | BC 2.393e-02 | IC 2.429e-04 | Neu 4.713e-17 | LR 9.27e-04 | causal w_min=0.00
+Epoch 15000 | Loss 1.0499e+01 | PDE 1.802e+00 | BC 2.683e-02 | IC 3.131e-04 | Neu 3.886e-17 | LR 9.17e-04 | causal w_min=0.00
+Epoch 16000 | Loss 9.6678e+00 | PDE 1.839e+00 | BC 2.367e-02 | IC 7.426e-04 | Neu 5.344e-17 | LR 9.05e-04 | causal w_min=0.00
+Epoch 17000 | Loss 8.4823e+00 | PDE 1.824e+00 | BC 1.960e-02 | IC 1.112e-03 | Neu 5.736e-17 | LR 8.94e-04 | causal w_min=0.00
+Epoch 18000 | Loss 9.9376e+00 | PDE 2.241e+00 | BC 2.302e-02 | IC 2.443e-04 | Neu 4.881e-17 | LR 8.81e-04 | causal w_min=0.00
+Epoch 19000 | Loss 9.3101e+00 | PDE 1.791e+00 | BC 2.271e-02 | IC 7.215e-04 | Neu 6.268e-17 | LR 8.68e-04 | causal w_min=0.00
+Epoch 20000 | Loss 1.1258e+01 | PDE 1.831e+00 | BC 2.908e-02 | IC 6.053e-04 | Neu 7.023e-17 | LR 8.55e-04 | causal w_min=0.00
+Epoch 21000 | Loss 8.3301e+00 | PDE 1.793e+00 | BC 1.917e-02 | IC 1.245e-03 | Neu 6.700e-17 | LR 8.41e-04 | causal w_min=0.00
+Epoch 22000 | Loss 8.7015e+00 | PDE 1.842e+00 | BC 2.060e-02 | IC 4.181e-04 | Neu 5.854e-17 | LR 8.26e-04 | causal w_min=0.00
+Epoch 23000 | Loss 1.0707e+01 | PDE 1.809e+00 | BC 2.746e-02 | IC 3.589e-04 | Neu 6.003e-17 | LR 8.11e-04 | causal w_min=0.00
+Epoch 24000 | Loss 9.4092e+00 | PDE 1.843e+00 | BC 2.310e-02 | IC 1.350e-04 | Neu 4.393e-17 | LR 7.96e-04 | causal w_min=0.00
+Epoch 25000 | Loss 8.9192e+00 | PDE 2.343e+00 | BC 1.913e-02 | IC 3.188e-04 | Neu 6.806e-17 | LR 7.80e-04 | causal w_min=0.00
+Epoch 26000 | Loss 1.0716e+01 | PDE 1.764e+00 | BC 2.786e-02 | IC 3.658e-05 | Neu 6.342e-17 | LR 7.64e-04 | causal w_min=0.00
+Epoch 27000 | Loss 8.0599e+00 | PDE 1.791e+00 | BC 1.875e-02 | IC 2.992e-04 | Neu 7.417e-17 | LR 7.47e-04 | causal w_min=0.00
+Epoch 28000 | Loss 8.7807e+00 | PDE 1.865e+00 | BC 2.091e-02 | IC 1.250e-04 | Neu 6.379e-17 | LR 7.30e-04 | causal w_min=0.00
+Epoch 29000 | Loss 9.7291e+00 | PDE 2.056e+00 | BC 2.216e-02 | IC 2.249e-03 | Neu 6.145e-17 | LR 7.12e-04 | causal w_min=0.00
+Epoch 30000 | Loss 9.9835e+00 | PDE 1.756e+00 | BC 2.540e-02 | IC 1.378e-04 | Neu 7.557e-17 | LR 6.94e-04 | causal w_min=0.00
+Epoch 31000 | Loss 8.7914e+00 | PDE 1.778e+00 | BC 2.136e-02 | IC 7.912e-05 | Neu 5.366e-17 | LR 6.76e-04 | causal w_min=0.00
+Epoch 32000 | Loss 1.0584e+01 | PDE 1.866e+00 | BC 2.682e-02 | IC 3.256e-04 | Neu 6.560e-17 | LR 6.58e-04 | causal w_min=0.00
+Epoch 33000 | Loss 8.7542e+00 | PDE 2.209e+00 | BC 1.921e-02 | IC 2.767e-04 | Neu 5.820e-17 | LR 6.39e-04 | causal w_min=0.00
+Epoch 34000 | Loss 7.6519e+00 | PDE 1.774e+00 | BC 1.759e-02 | IC 6.183e-05 | Neu 4.888e-17 | LR 6.21e-04 | causal w_min=0.00
+Epoch 35000 | Loss 6.9831e+00 | PDE 1.742e+00 | BC 1.545e-02 | IC 1.618e-04 | Neu 5.945e-17 | LR 6.02e-04 | causal w_min=0.00
+Epoch 36000 | Loss 7.2504e+00 | PDE 1.855e+00 | BC 1.588e-02 | IC 7.331e-05 | Neu 4.900e-17 | LR 5.82e-04 | causal w_min=0.00
+Epoch 37000 | Loss 1.0132e+01 | PDE 1.864e+00 | BC 2.543e-02 | IC 1.070e-04 | Neu 5.227e-17 | LR 5.63e-04 | causal w_min=0.00
+Epoch 38000 | Loss 8.2181e+00 | PDE 1.723e+00 | BC 1.962e-02 | IC 2.168e-04 | Neu 6.844e-17 | LR 5.44e-04 | causal w_min=0.12
+Epoch 39000 | Loss 8.8079e+00 | PDE 1.793e+00 | BC 2.124e-02 | IC 2.975e-04 | Neu 6.731e-17 | LR 5.24e-04 | causal w_min=0.17
+Epoch 40000 | Loss 6.1800e+00 | PDE 1.819e+00 | BC 1.247e-02 | IC 9.718e-05 | Neu 6.174e-17 | LR 5.05e-04 | causal w_min=0.00
+Epoch 41000 | Loss 6.0950e+00 | PDE 1.784e+00 | BC 1.237e-02 | IC 2.982e-05 | Neu 6.217e-17 | LR 4.86e-04 | causal w_min=0.00
+Epoch 42000 | Loss 6.4667e+00 | PDE 1.848e+00 | BC 1.331e-02 | IC 7.278e-05 | Neu 6.038e-17 | LR 4.66e-04 | causal w_min=0.00
+Epoch 43000 | Loss 6.8650e+00 | PDE 1.803e+00 | BC 1.484e-02 | IC 5.226e-05 | Neu 7.434e-17 | LR 4.47e-04 | causal w_min=0.00
+Epoch 44000 | Loss 6.9067e+00 | PDE 1.789e+00 | BC 1.503e-02 | IC 7.841e-05 | Neu 5.512e-17 | LR 4.28e-04 | causal w_min=0.00
+Epoch 45000 | Loss 6.2678e+00 | PDE 1.781e+00 | BC 1.288e-02 | IC 1.836e-04 | Neu 7.370e-17 | LR 4.08e-04 | causal w_min=0.00
+Epoch 46000 | Loss 4.6916e+00 | PDE 1.002e+00 | BC 1.119e-02 | IC 4.020e-05 | Neu 6.120e-17 | LR 3.89e-04 | causal w_min=0.42
+Epoch 47000 | Loss 5.7535e+00 | PDE 1.499e+00 | BC 1.245e-02 | IC 1.366e-04 | Neu 5.934e-17 | LR 3.71e-04 | causal w_min=0.20
+Epoch 48000 | Loss 5.3533e+00 | PDE 1.480e+00 | BC 1.126e-02 | IC 2.895e-05 | Neu 5.340e-17 | LR 3.52e-04 | causal w_min=0.11
+Epoch 49000 | Loss 5.7886e+00 | PDE 1.690e+00 | BC 1.175e-02 | IC 7.789e-05 | Neu 7.042e-17 | LR 3.34e-04 | causal w_min=0.02
+Epoch 50000 | Loss 4.9002e+00 | PDE 1.678e+00 | BC 8.818e-03 | IC 1.174e-04 | Neu 6.081e-17 | LR 3.16e-04 | causal w_min=0.02
+Epoch 51000 | Loss 4.9255e+00 | PDE 1.723e+00 | BC 8.721e-03 | IC 7.231e-05 | Neu 5.838e-17 | LR 2.98e-04 | causal w_min=0.01
+Epoch 52000 | Loss 5.7206e+00 | PDE 1.708e+00 | BC 1.140e-02 | IC 1.512e-04 | Neu 6.015e-17 | LR 2.80e-04 | causal w_min=0.05
+Epoch 53000 | Loss 4.6590e+00 | PDE 9.446e-01 | BC 1.128e-02 | IC 1.357e-04 | Neu 6.039e-17 | LR 2.63e-04 | causal w_min=0.44
+Epoch 54000 | Loss 4.9235e+00 | PDE 1.478e+00 | BC 9.838e-03 | IC 1.791e-05 | Neu 5.860e-17 | LR 2.46e-04 | causal w_min=0.12
+Epoch 55000 | Loss 6.0331e+00 | PDE 1.694e+00 | BC 1.253e-02 | IC 8.805e-05 | Neu 5.343e-17 | LR 2.30e-04 | causal w_min=0.01
+Epoch 56000 | Loss 4.8668e+00 | PDE 1.631e+00 | BC 8.955e-03 | IC 3.772e-05 | Neu 5.444e-17 | LR 2.14e-04 | causal w_min=0.04
+Epoch 57000 | Loss 4.4136e+00 | PDE 1.501e+00 | BC 8.029e-03 | IC 2.886e-05 | Neu 5.822e-17 | LR 1.99e-04 | causal w_min=0.10
+Epoch 58000 | Loss 4.0019e+00 | PDE 1.556e+00 | BC 6.405e-03 | IC 4.520e-05 | Neu 4.804e-17 | LR 1.84e-04 | causal w_min=0.06
+Epoch 59000 | Loss 3.0083e+00 | PDE 6.489e-01 | BC 7.145e-03 | IC 2.662e-05 | Neu 5.793e-17 | LR 1.69e-04 | causal w_min=0.60
+Epoch 60000 | Loss 3.5967e+00 | PDE 1.343e+00 | BC 6.014e-03 | IC 1.803e-05 | Neu 5.154e-17 | LR 1.55e-04 | causal w_min=0.20
+Epoch 61000 | Loss 3.7863e+00 | PDE 1.493e+00 | BC 5.982e-03 | IC 6.407e-06 | Neu 5.251e-17 | LR 1.41e-04 | causal w_min=0.14
+Epoch 62000 | Loss 3.9356e+00 | PDE 1.748e+00 | BC 5.327e-03 | IC 4.694e-05 | Neu 5.332e-17 | LR 1.29e-04 | causal w_min=0.00
+Epoch 63000 | Loss 3.5506e+00 | PDE 1.520e+00 | BC 5.058e-03 | IC 4.220e-05 | Neu 5.404e-17 | LR 1.16e-04 | causal w_min=0.10
+Epoch 64000 | Loss 3.7692e+00 | PDE 1.345e+00 | BC 6.590e-03 | IC 1.071e-06 | Neu 6.011e-17 | LR 1.05e-04 | causal w_min=0.22
+Epoch 65000 | Loss 2.5264e+00 | PDE 9.469e-01 | BC 4.215e-03 | IC 7.828e-06 | Neu 5.534e-17 | LR 9.34e-05 | causal w_min=0.44
+Epoch 66000 | Loss 2.7040e+00 | PDE 1.029e+00 | BC 4.435e-03 | IC 2.139e-05 | Neu 5.315e-17 | LR 8.29e-05 | causal w_min=0.39
+Epoch 67000 | Loss 1.8314e+00 | PDE 5.015e-01 | BC 3.867e-03 | IC 3.586e-05 | Neu 4.998e-17 | LR 7.31e-05 | causal w_min=0.69
+Epoch 68000 | Loss 2.7210e+00 | PDE 9.861e-01 | BC 4.690e-03 | IC 6.029e-06 | Neu 5.793e-17 | LR 6.39e-05 | causal w_min=0.40
+Epoch 69000 | Loss 1.4853e+00 | PDE 4.659e-01 | BC 2.885e-03 | IC 7.561e-06 | Neu 5.183e-17 | LR 5.55e-05 | causal w_min=0.71
+Epoch 70000 | Loss 1.6071e+00 | PDE 5.782e-01 | BC 2.789e-03 | IC 1.092e-05 | Neu 5.090e-17 | LR 4.77e-05 | causal w_min=0.65
+Epoch 71000 | Loss 2.0201e+00 | PDE 9.325e-01 | BC 2.590e-03 | IC 1.012e-05 | Neu 5.379e-17 | LR 4.06e-05 | causal w_min=0.43
+Epoch 72000 | Loss 1.4862e+00 | PDE 5.053e-01 | BC 2.709e-03 | IC 1.470e-05 | Neu 5.243e-17 | LR 3.42e-05 | causal w_min=0.70
+Epoch 73000 | Loss 9.5686e-01 | PDE 1.793e-01 | BC 2.388e-03 | IC 3.178e-05 | Neu 4.849e-17 | LR 2.86e-05 | causal w_min=0.89
+Epoch 74000 | Loss 1.2032e+00 | PDE 3.734e-01 | BC 2.356e-03 | IC 6.566e-06 | Neu 5.554e-17 | LR 2.37e-05 | causal w_min=0.77
+Epoch 75000 | Loss 1.0560e+00 | PDE 3.572e-01 | BC 1.935e-03 | IC 1.367e-05 | Neu 5.065e-17 | LR 1.95e-05 | causal w_min=0.79
+Epoch 76000 | Loss 1.0328e+00 | PDE 3.433e-01 | BC 1.922e-03 | IC 8.668e-06 | Neu 5.768e-17 | LR 1.61e-05 | causal w_min=0.79
+Epoch 77000 | Loss 8.3199e-01 | PDE 2.121e-01 | BC 1.835e-03 | IC 1.129e-05 | Neu 4.754e-17 | LR 1.34e-05 | causal w_min=0.87
+Epoch 78000 | Loss 8.1670e-01 | PDE 2.199e-01 | BC 1.745e-03 | IC 1.897e-05 | Neu 5.164e-17 | LR 1.15e-05 | causal w_min=0.86
+Epoch 79000 | Loss 7.0735e-01 | PDE 1.462e-01 | BC 1.717e-03 | IC 3.962e-06 | Neu 4.966e-17 | LR 1.04e-05 | causal w_min=0.91
+Saved loss_history_v4.png
+Saved 2d_snapshots_v4.png
+Saved transverse_profiles_v4.png
+Saved breakthrough_v4.png
+
+Done. Figures saved in ././figures_inletbc300_s2_causal80k/

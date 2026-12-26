@@ -1,0 +1,21 @@
+case,check,quantity,where,value,threshold,sense,passed,note,ckpt
+E2-2D,node NRMSE,A+,"node 211 (x=2, y=0)",0.02126495031410756,0.05,<=,True,,2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,node NSE,A+,"node 211 (x=2, y=0)",-0.3169058836057599,0.95,>=,False,,2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,t50 relative error,A+,"node 211 (x=2, y=0)",0.24507634837564807,0.1,<=,False,"t50 CORE2D 11.5 d, PINN 8.7 d",2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,node NRMSE,A+,"node 421 (x=4, y=0)",0.02942513921663,0.05,<=,True,,2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,node NSE,A+,"node 421 (x=4, y=0)",0.20270633270139893,0.95,>=,False,,2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,t50 relative error,A+,"node 421 (x=4, y=0)",0.29185011402585376,0.1,<=,False,"t50 CORE2D 23.8 d, PINN 16.8 d",2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,node NRMSE,A+,"node 741 (x=7, y=1)",0.024128142665371815,0.05,<=,True,,2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,node NSE,A+,"node 741 (x=7, y=1)",0.7074456123906842,0.95,>=,False,,2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,t50 relative error,A+,"node 741 (x=7, y=1)",0.2719399911280157,0.1,<=,False,"t50 CORE2D 43.0 d, PINN 31.3 d",2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,node NRMSE,B-2,"node 211 (x=2, y=0)",0.04666271467341941,0.05,<=,True,,2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,node NSE,B-2,"node 211 (x=2, y=0)",-0.09521736023440619,0.95,>=,False,,2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,t50 relative error,B-2,"node 211 (x=2, y=0)",0.19710939108311484,0.1,<=,False,"t50 CORE2D 9.8 d, PINN 7.8 d",2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,node NRMSE,B-2,"node 421 (x=4, y=0)",0.058139063514407834,0.05,<=,False,,2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,node NSE,B-2,"node 421 (x=4, y=0)",0.3878907914667742,0.95,>=,False,,2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,t50 relative error,B-2,"node 421 (x=4, y=0)",0.23809357319891164,0.1,<=,False,"t50 CORE2D 19.5 d, PINN 14.9 d",2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,node NRMSE,B-2,"node 741 (x=7, y=1)",0.04598578724771081,0.05,<=,True,,2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,node NSE,B-2,"node 741 (x=7, y=1)",0.7923478540039854,0.95,>=,False,,2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,t50 relative error,B-2,"node 741 (x=7, y=1)",0.24565369087495714,0.1,<=,False,"t50 CORE2D 37.5 d, PINN 28.3 d",2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,field NRMSE,A+,all snapshots,0.03921674728498416,0.05,<=,True,,2Dcases\Equ\case3\model\pinn_case3_final.pth
+E2-2D,field NRMSE,B-2,all snapshots,0.048055371866541324,0.05,<=,True,,2Dcases\Equ\case3\model\pinn_case3_final.pth

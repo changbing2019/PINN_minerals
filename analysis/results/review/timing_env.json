@@ -1,0 +1,8 @@
+{
+ "torch": "2.5.1",
+ "cuda": "12.4",
+ "cudnn": 90100,
+ "numpy": "1.26.4",
+ "gpu": "NVIDIA RTX 4000 Ada Generation",
+ "gpu_note": "shared with concurrent training jobs (~99 % utilization)"
+}

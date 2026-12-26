@@ -1,0 +1,166 @@
+<python-env>\lib\site-packages\torch\autograd\graph.py:825: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at C:\cb\pytorch_1000000000000\work\aten\src\ATen\cuda\CublasHandlePool.cpp:135.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+Epoch 0, Loss = 5.188e-01
+Epoch 1000, Loss = 9.816e-03
+Epoch 2000, Loss = 8.523e-03
+Epoch 3000, Loss = 6.268e-03
+Epoch 4000, Loss = 5.107e-03
+Epoch 5000, Loss = 3.411e-03
+Epoch 6000, Loss = 4.111e-03
+Epoch 7000, Loss = 3.188e-03
+Epoch 8000, Loss = 3.201e-03
+Epoch 9000, Loss = 3.954e-03
+Epoch 10000, Loss = 2.215e-03
+Epoch 11000, Loss = 1.412e-03
+Epoch 12000, Loss = 1.584e-03
+Epoch 13000, Loss = 2.325e-03
+Epoch 14000, Loss = 1.979e-03
+Epoch 15000, Loss = 1.371e-03
+Epoch 16000, Loss = 1.826e-03
+Epoch 17000, Loss = 2.294e-03
+Epoch 18000, Loss = 1.495e-03
+Epoch 19000, Loss = 1.955e-03
+Epoch 20000, Loss = 1.090e-03
+Epoch 21000, Loss = 2.942e-03
+Epoch 22000, Loss = 2.644e-03
+Epoch 23000, Loss = 1.688e-03
+Epoch 24000, Loss = 2.047e-03
+Epoch 25000, Loss = 3.280e-03
+Epoch 26000, Loss = 2.207e-03
+Epoch 27000, Loss = 1.705e-03
+Epoch 28000, Loss = 1.768e-03
+Epoch 29000, Loss = 1.756e-03
+Epoch 30000, Loss = 2.227e-03
+Epoch 31000, Loss = 1.198e-03
+Epoch 32000, Loss = 6.589e-04
+Epoch 33000, Loss = 1.056e-03
+Epoch 34000, Loss = 1.796e-03
+Epoch 35000, Loss = 1.130e-03
+Epoch 36000, Loss = 1.397e-03
+Epoch 37000, Loss = 1.493e-03
+Epoch 38000, Loss = 1.942e-03
+Epoch 39000, Loss = 1.573e-03
+Epoch 39999, Loss = 8.286e-04
+Model saved to model/pinn_model.pt
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)
+<repo>\mineralreactions_equ\Case2\case2_PINN_eq_v2.py:275: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.
+  df_temp = df_temp.applymap(try_to_numeric)

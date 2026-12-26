@@ -1,0 +1,15 @@
+model,trainable,frozen_params,non_linear_trainables,ckpt
+K1-1D-Da0.1,17027,0,,<repo>\mineralreaction_kin\models_K1_k1e-3_causal_then_plain_120k\model_final.pt
+K1-1D-Da1,17027,0,,<repo>\mineralreaction_kin\models_K1_k1e-2_causal_then_plain_120k\model_final.pt
+K1-1D-Da10,87427,0,,<repo>\mineralreaction_kin\models_K1_k1e-1_w128f16_causal_then_plain_120k\model_final.pt
+K2-1D,17027,0,,<repo>\mineralreaction_kin\models_K2_k1e-3_causal_then_plain_120k\model_final.pt
+K3-1D,17157,0,,<repo>\mineralreaction_kin\models_K3_k1e-3_causal_then_plain_120k\model_final.pt
+K1-2D-Da0.1,149763,0,,<repo>\2Dcases\kin\Case1\models_K1_k1e-3_ebtie_causal_then_plain_120k\phase2_model.pth
+K1-2D-Da1,149763,0,,<repo>\2Dcases\kin\Case1\models_K1_k1e-2_ebtie_causal_then_plain_120k\phase2_model.pth
+K1-2D-Da10,149763,0,,<repo>\2Dcases\kin\Case1\models_K1_k1e-1_ebtie_causal_then_plain_120k\phase2_model.pth
+K2-2D,149763,0,,<repo>\2Dcases\kin\Case2\models_K2_k1e-3_ebtie_causal_then_plain_120k\phase2_model.pth
+K3-2D,150149,0,,<repo>\2Dcases\kin\Case3\models_K3_k1e-3_ebtie_causal_then_plain_120k\phase2_model.pth
+E1-1D,8577,0,,<repo>\mineralreactions_equ\Case1\model\pinn_model.pt
+E2-1D,8577,0,,<repo>\mineralreactions_equ\Case2\model\pinn_model.pt
+E3-1D,8577,0,,<repo>\mineralreactions_equ\Case3\model\pinn_model.pt
+E1-2D,296449,192,,<repo>\2Dcases\Equ\case1\model\pinn_desimoni_v4_final.pth
