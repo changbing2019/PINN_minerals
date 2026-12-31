@@ -1,5 +1,7 @@
 # PINN_minerals
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25848164.svg)](https://doi.org/10.5281/zenodo.25848164)
+
 Code, trained networks and reference simulations for the paper
 
 > Yang, C. A physics-informed neural network approach for simulating multicomponent reactive transport coupled with
@@ -122,6 +124,18 @@ A="--seed 2 --inlet-ramp 1 --hard-walls --bc-weight 300 --ic-weight 150 --n-col 
 python pinn_2D_DeSimoni_V4.py $A --epochs 80000 --causal-eps 0.02 --model-dir ./model_inletbc300_s2_causal80k
 python pinn_2D_DeSimoni_V4.py $A --epochs 40000 --lr 2e-4 --init-ckpt ./model_inletbc300_s2_causal80k/pinn_desimoni_v4_final.pth --model-dir ./model_inletbc300_s2_120k
 ```
+
+## How to cite
+
+The code, trained networks and CORE2D runs of this repository are archived at Zenodo. To cite them, please use:
+
+> Yang, C., 2026. PINN_minerals, release v1.0.0 [software]. Zenodo. https://doi.org/10.5281/zenodo.25848164
+
+This DOI always resolves to the latest release. The DOI of release v1.0.0 alone, which holds the exact code and
+networks behind the submitted paper, is https://doi.org/10.5281/zenodo.25848165. Please also cite the paper:
+
+> Yang, C. A physics-informed neural network approach for simulating multicomponent reactive transport coupled with
+> mineral reactions. Submitted to *Journal of Hydrology*.
 
 ## License
 
