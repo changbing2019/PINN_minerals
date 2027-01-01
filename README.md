@@ -137,7 +137,7 @@ The code, trained networks and CORE2D runs of this repository are archived at Ze
 > Yang, C., 2026. PINN_minerals, release v1.1.1 [software]. Zenodo. https://doi.org/10.5281/zenodo.25848164
 
 This DOI always resolves to the latest release. Release v1.1.1 holds the exact code, networks and analysis scripts
-behind the paper; its own DOI is listed on the Zenodo record. Earlier releases: v1.1.0
+behind the paper (https://doi.org/10.5281/zenodo.25858273). Earlier releases: v1.1.0
 (https://doi.org/10.5281/zenodo.25855983), and v1.0.0 (https://doi.org/10.5281/zenodo.25848165), the version of the
 initial submission. Please also cite the paper:
 
