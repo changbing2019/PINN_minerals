@@ -32,9 +32,10 @@ are unaffected.
 
 CORE2D's initial snapshot (added 2026-12-24)
 --------------------------------------------
-CORE2D writes its t = 0 snapshot with the boundary (inflow) water already on the
-inflow nodes, whereas the continuous problem, and hence the PINN and the
-semi-analytical references, hold the initial water everywhere at t = 0.  The
+CORE2D's t = 0 snapshot still holds the initial water on the inflow nodes, whereas
+the correction PINNs (exact-transport baseline) and the semi-analytical reference
+hold the inflow (plume) water there from t = 0 (corrected 2026-12-31; the earlier
+wording had this reversed).  The
 kinetic run and its equilibrium twin share this snapshot, so it adds to the PINN
 error but not to the kinetic signal.  With ``FIELD_EXCLUDE_T0`` (default True)
 the field checks (field NRMSE, kinetic-signal ratio) and the discretization-error

@@ -200,8 +200,8 @@ def main():
         "the domain at 300 d; ρ, error ratio (Equation 22 of the paper). Tables S1–S5 and S7 compare the PINNs "
         "with CORE2D, Table S6 compares the semi-analytical solution with CORE2D, and Table S8 compares the 2-D "
         "equilibrium PINN with the semi-analytical solution. Texts S1–S3 give method details referred to in the paper. Reason for the two exclusion rules: CORE2D does "
-        "not react at its prescribed-concentration inflow nodes, and it writes its first output (t = 0) with the inflow "
-        "water already on these nodes. Both properties follow from the way CORE2D implements prescribed-"
+        "not react at its prescribed-concentration inflow nodes, and its first output (t = 0) still holds the initial "
+        "water on these nodes, whereas the correction PINNs and the semi-analytical solution hold the inflow water there from t = 0. Both properties follow from the way CORE2D implements prescribed-"
         "concentration boundaries."))
 
     # Texts S1-S3: method details moved from the paper (v48) --------------------
@@ -247,8 +247,8 @@ def main():
         "of the interior points are concentrated where the solution changes most: near the edges of the inlet band, "
         "close to the inlet and, in the kinetic cases, at early and late times. The remaining interior points are "
         "drawn uniformly (equilibrium) or by Latin hypercube sampling (kinetic), and one third of the inlet points are "
-        "concentrated at the edges of the inlet band. All random number generators were seeded (seed 42, or seed 2 "
-        "for the 2-D equilibrium network). GPU computations were not made deterministic, so a repeated run with the "
+        "concentrated at the edges of the inlet band. PyTorch and NumPy were seeded (seed 42, or seed 2 "
+        "for the 2-D equilibrium network; repeated runs used seeds 7 and 13 for the 2-D kinetic networks and seed 1 for the 2-D equilibrium network). The Latin hypercube samples of the 2-D kinetic networks were not seeded. GPU computations were not made deterministic, so a repeated run with the "
         "same seed is not bit-for-bit identical. The Fourier features of the 1-D network for Case 1 at Da = 10 are "
         "sin and cos of kπx/L, k = 1, …, 16. The inputs are scaled to [0, 1] in 1-D and in the 2-D equilibrium "
         "network, and to [−1, 1] in the 2-D kinetic networks. The networks were implemented with Python 3.9 and CUDA "
@@ -256,7 +256,7 @@ def main():
     para(doc, "Text S3. Training experiments with the 2-D equilibrium network", size=10, bold=True)
     para(doc, (
         "In the first configuration of the network, the zero-gradient condition at the lateral boundaries was a term of "
-        "the loss, and the inlet and initial conditions were weighted by 20 and 10. That network underestimated the mineral by 25, 34 and 24% in E1, E2 and E3 (30, 39 and 29% in a second "
+        "the loss, the inlet and initial conditions were weighted by 20 and 10, the causality parameter was 0.1, and 2000 inlet points were drawn at every iteration. That network underestimated the mineral by 25, 34 and 24% in E1, E2 and E3 (30, 39 and 29% in a second "
         "training run). Its breakthrough at x = 4 and 7 dm "
         "came 3–13 d early, and it let plume water leak through the lateral boundaries. Imposing this condition exactly "
         "removed the leak and improved the breakthrough curves, but the deficit grew to "
@@ -393,7 +393,7 @@ def main():
               note="The 2-D equilibrium network serves E1–E3. The network of the paper imposes the zero-gradient "
                    "condition at the lateral boundaries exactly and weights the inflow boundary and initial conditions by 300 and "
                    "150 (Section 3.5); the other 2-D equilibrium rows are the earlier configurations, with the inlet "
-                   "and initial conditions weighted by 20 and 10. A second training run differs from the first only "
+                   "and initial conditions weighted by 20 and 10, a causality parameter of 0.1 and 2000 inlet points per iteration. A second training run differs from the first only "
                    "in the random initialization and sampling. Run 1 of the 2-D kinetic direct PINNs "
                    "is the one shown in Figure 7.")
 
@@ -408,11 +408,10 @@ def main():
                              g(f"{q} total")])
     add_table(doc, "Table S5. CORE2D discretization-error estimate for the kinetic cases (NRMSE over all mesh nodes, %): differences from the base run "
                    "for half the time step (Δt) and for a changed mesh in x and y (1-D: half the element size; 2-D: "
-                   "twice the element size), and their sum. Thresholds are relaxed to three times the sum where that "
-                   "is larger (Section 4.3).",
+                   "twice the element size), and their sum.",
               ["Case", "Quantity", "Δt", "x", "y", "Sum"], rows, [5.2, 2.2, 1.8, 1.8, 1.8, 1.8],
-              note="Differences are Richardson-scaled assuming first-order convergence (factor 2 for Δt/2 and 1 for "
-                   "2Δx and 2Δy), which gives a conservative estimate.")
+              note="Differences are Richardson-scaled assuming first-order convergence (factor 2 for Δt/2 and the 1-D Δx/2, and 1 for "
+                   "the 2-D 2Δx and 2Δy), which gives a conservative estimate.")
 
     # S6 -------------------------------------------------------------------
     rows = []
