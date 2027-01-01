@@ -11,6 +11,7 @@ The exact dP field is computed with equ2d_exact_reference.py on a fine grid (cac
 results/ga_exact_E1.npz; delete it to recompute).
 
 Usage:  python graphical_abstract.py   ->  figures/graphical_abstract.{png,pdf}
+        (main_layout(), the author's three-column design; --scatter draws the solute-vs-mineral-error chart instead)
 """
 from __future__ import annotations
 
@@ -201,5 +202,75 @@ def main():
     print(d.round(2).to_string(index=False))
 
 
+# ---------------------------------------------------------------------------------------------------- author's layout
+def main_layout():
+    """The author's three-column design (2027-01-01), redrawn from the project data: mixing-driven precipitation
+    (semi-analytical E1 field) -> the equilibrium and correction-based PINNs -> their 2-D mineral-mass errors against
+    the numerical solutions (results/metric_summary.csv). No pass/fail criteria."""
+    from matplotlib.colors import PowerNorm
+    from matplotlib.patches import FancyArrowPatch
+    d = per_network()
+    eq = d[d.model == "eq"].mass_err
+    bl = d[d.model == "bl"].mass_err
+    eq_txt = f"{eq.min():.0f}–{eq.max():.0f}%"
+    bl_txt = f"{np.ceil(bl.max()):.0f}%"
+    xs, ys, M = exact_field()
+
+    plt.rcParams.update({"font.family": "Arial", "font.size": 7, "text.color": INK})
+    fig = plt.figure(figsize=(13 / 2.54, 5 / 2.54))
+    W_, H_ = fig.get_size_inches()
+
+    def box(x, y, w, h, edge, fill, r=0.012):
+        fig.patches.append(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}",
+                                          transform=fig.transFigure, fc=fill, ec=edge, lw=0.8, zorder=1))
+
+    def arrow(x0, y0, x1, y1):
+        fig.patches.append(FancyArrowPatch((x0, y0), (x1, y1), transform=fig.transFigure, arrowstyle="-|>",
+                                           mutation_scale=6, lw=0.8, color=INK2, zorder=2))
+
+    # left: mixing-driven precipitation (semi-analytical solution, 2-D case E1, 300 d)
+    fig.text(0.015, 0.90, "Mixing-driven precipitation", weight="bold", fontsize=7.5, va="center")
+    ax = fig.add_axes([0.03, 0.20, 0.25, 0.60])
+    ax.pcolormesh(xs, ys, M.T, cmap="Purples", norm=PowerNorm(0.22, vmin=0, vmax=float(M.max())),
+                  shading="gouraud", rasterized=True)
+    ax.set_xlim(0, 2); ax.set_ylim(0, 4)
+    ax.set_xticks([]); ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_color(INK2); sp.set_linewidth(0.5)
+    ax.plot([0.0, 0.0], [1.4, 2.6], color=INK, lw=2.4, solid_capstyle="butt", clip_on=False, zorder=3)
+    ax.annotate("plume", xy=(0.03, 2.0), xytext=(0.36, 2.0), fontsize=6, color=INK, va="center",
+                arrowprops=dict(arrowstyle="<-", lw=0.6, color=INK))
+    ax.text(1.32, 2.0, "mixing\nzones", fontsize=6, color=INK, va="center", ha="left", linespacing=1.0)
+    for yz, yl in ((2.72, 2.12), (1.28, 1.88)):
+        ax.plot([0.42, 1.27], [yz, yl], color=INK2, lw=0.5)
+    fig.text(0.155, 0.11, "Precipitated mineral at 300 d (2-D case E1)", fontsize=5.6, color=INK2,
+             ha="center", va="center")
+
+    # middle: the two formulations; right: their mineral-mass errors against the numerical solutions (2-D)
+    rows = [(0.50, C_EQ, "#e9f2fc", "Equilibrium PINN", "learns the mixing ratio \u2192\nderives the mineral rate",
+             "Precipitated mineral", f"{eq_txt} too low"),
+            (0.14, C_BL, "#e6f7f2", "Correction-based PINN", "known transport solution +\nlearned reaction-induced corrections",
+             "Mineral mass change", f"within {bl_txt}")]
+    xm, wm, xr, wr, h = 0.355, 0.305, 0.715, 0.27, 0.30
+    fig.text(xr + wr, 0.90, "2-D error vs. numerical solutions", weight="bold", fontsize=7, ha="right",
+             va="center")
+    for y, col, fill, title, body, r1, r2 in rows:
+        box(xm, y, wm, h, col, "white")
+        box(xm, y + h - 0.095, wm, 0.095, col, fill)
+        fig.text(xm + 0.012, y + h - 0.048, title, weight="bold", fontsize=7, va="center", color=INK)
+        fig.text(xm + 0.012, y + 0.105, body, fontsize=6.2, va="center", color=INK, linespacing=1.15)
+        box(xr, y, wr, h, col, fill)
+        fig.text(xr + 0.015, y + h * 0.66, r1, fontsize=6.6, va="center", color=INK)
+        fig.text(xr + 0.015, y + h * 0.30, r2, weight="bold", fontsize=9, va="center", color=INK)
+        arrow(0.285, 0.50, xm - 0.006, y + h / 2)
+        arrow(xm + wm + 0.004, y + h / 2, xr - 0.006, y + h / 2)
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT.with_suffix(".png"), dpi=600)
+    fig.savefig(OUT.with_suffix(".pdf"))
+    print("written", OUT.with_suffix(".png"), "| equilibrium", eq_txt, "| correction-based", bl_txt)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    main() if "--scatter" in sys.argv else main_layout()
