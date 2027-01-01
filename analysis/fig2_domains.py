@@ -131,7 +131,7 @@ for yv in (0.6, 3.4):
 axi.text(1.15, 4.25, "(b) 2-D domain", fontsize=9, fontweight="bold", va="bottom", transform=axi.transData)
 
 cb = fig.colorbar(cf, cax=cax, ticks=[0, 0.5, 1])
-cb.set_label("plume-water fraction a at t = 300 d", fontsize=7)
+cb.set_label("mixing ratio a at t = 300 d", fontsize=7)
 cb.outline.set_linewidth(0.6)
 cax.tick_params(labelsize=7)
 pos = ax2.get_position(); cpos = cax.get_position()   # align colorbar with the equal-aspect panel

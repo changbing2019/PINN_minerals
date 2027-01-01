@@ -6,7 +6,8 @@ Figure 7  breakthrough at the observation nodes on the plume centre line (x = 2,
           rows Case 1 Da = 0.1, 1, 10, Case 2, Case 3; columns A+, second solute (B-, B2-, C+), dP of a mineral
           (AB, A2B, CB).  CORE2D symbols every 10 d, baseline PINN solid, PINN without baseline dashed.
 Figure 8  dP at t = 300 d: rows Case 1 Da = 0.1 (AB), Case 1 Da = 10 (AB), Case 3 (CB); columns CORE2D,
-          baseline PINN - CORE2D, PINN without baseline - CORE2D (one symmetric colour scale per row).
+          correction PINN (same colour scale), correction PINN - CORE2D, direct PINN - CORE2D (one symmetric
+          colour scale per row for the two differences; layout of 2026-12-31).
           CORE2D's inflow nodes (x = 0, dP = 0 by construction) are excluded from the differences.
 
 Model paths are the ones scored in analysis/results/acceptance_kinetic.md (baseline) and
@@ -117,8 +118,8 @@ def figure7(data):
     x_nodes = [2, 4, 7]
     h = [Line2D([], [], color=c, lw=1.3, marker="o", ms=3.0, mfc="white", mec=c, mew=0.8, label=f"x = {x:g} dm")
          for c, x in zip(NODE_COLORS, x_nodes)]
-    h += [Line2D([], [], color=MUTED, lw=1.3, label="PINN with baseline"),
-          Line2D([], [], color=MUTED, lw=0.9, ls=DASH, label="PINN without baseline"),
+    h += [Line2D([], [], color=MUTED, lw=1.3, label="Correction PINN"),
+          Line2D([], [], color=MUTED, lw=0.9, ls=DASH, label="Direct PINN"),
           Line2D([], [], color=MUTED, lw=0, marker="o", ms=3.0, mfc="white", mec=MUTED, label="CORE2D")]
     fig.legend(handles=h, loc="upper center", ncol=len(h), bbox_to_anchor=(0.5, 0.997), fontsize=7.2,
                handlelength=2.2, columnspacing=1.1)
@@ -127,11 +128,13 @@ def figure7(data):
 
 
 def figure8(data):
+    """Rows: Case 1 Da = 0.1 (AB), Case 1 Da = 10 (AB), Case 3 (CB). Columns: CORE2D, correction PINN (same colour
+    scale), correction PINN - CORE2D and direct PINN - CORE2D (one symmetric scale per row)."""
     rows = [("K1-Da0.1", "AB"), ("K1-Da10", "AB"), ("K3", "CB")]
-    fig = plt.figure(figsize=(7.48, 3.1))
-    gs = fig.add_gridspec(3, 7, width_ratios=[1, 0.045, 0.24, 1, 0.08, 1, 0.045], wspace=0.08, hspace=0.3,
-                          left=0.06, right=0.915, top=0.96, bottom=0.12)
-    letters = iter("abcdefghi")
+    fig = plt.figure(figsize=(7.48, 2.6))
+    gs = fig.add_gridspec(3, 9, width_ratios=[1, 0.04, 1, 0.045, 0.5, 1, 0.04, 1, 0.045], wspace=0.05,
+                          hspace=0.36, left=0.085, right=0.935, top=0.95, bottom=0.13)
+    letters = iter("abcdefghijkl")
     for r, (name, q) in enumerate(rows):
         ref, (p_eb, p_pl) = data[name]
         f = ref.fields
@@ -140,30 +143,34 @@ def figure8(data):
         X, Y = np.meshgrid(xs, ys, indexing="ij")
         g = last.pivot_table(index="x", columns="y", values=q).reindex(index=xs, columns=ys).to_numpy()
         tt = np.full(X.size, float(last.time.iloc[0]))
-        e_eb = p_eb(X.ravel(), Y.ravel(), tt)[q].reshape(X.shape) - g
+        v_eb = p_eb(X.ravel(), Y.ravel(), tt)[q].reshape(X.shape)
+        e_eb = v_eb - g
         e_pl = p_pl(X.ravel(), Y.ravel(), tt)[q].reshape(X.shape) - g
         e_eb[0, :] = 0.0; e_pl[0, :] = 0.0                       # CORE2D inflow nodes (dP = 0 by construction)
+        v_eb[0, :] = np.nan                                      # not compared at the inflow nodes
         title = CASES[name][4]
-        # CORE2D field
-        ax = fig.add_subplot(gs[r, 0])
+        show_x = r == 2
         vmax = float(np.percentile(g[1:], 99.5))
-        im = ax.pcolormesh(X, Y, g, cmap="Oranges", vmin=0, vmax=vmax, shading="gouraud", rasterized=True)
-        decorate(ax, f"({next(letters)}) {title}: CORE2D, {LABEL[q]}", r == 2, True)
-        cb = fig.colorbar(im, cax=fig.add_subplot(gs[r, 1]), extend="max")
-        cb.set_label("mol L$^{-1}$", fontsize=6.5); cb.ax.tick_params(labelsize=6); cb.outline.set_linewidth(0.5)
-        # differences, one symmetric scale per row
+        for k, (v, lab) in enumerate([(g, "CORE2D"), (v_eb, "Correction PINN")]):
+            ax = fig.add_subplot(gs[r, 2 * k])
+            im = ax.pcolormesh(X, Y, v, cmap="Oranges", vmin=0, vmax=vmax, shading="gouraud", rasterized=True)
+            decorate(ax, f"({next(letters)}) {lab}", show_x, k == 0)
+            if k == 0:
+                ax.set_ylabel(f"{title}\ny (dm)", fontsize=7)
+        cb = fig.colorbar(im, cax=fig.add_subplot(gs[r, 3]), extend="max")
+        cb.set_label(f"{LABEL[q]} (mol L$^{{-1}}$)", fontsize=6.5); cb.ax.tick_params(labelsize=6); cb.outline.set_linewidth(0.5)
         lim = float(np.percentile(np.abs(np.concatenate([e_eb[1:].ravel(), e_pl[1:].ravel()])), 99.5))
         ex = int(np.floor(np.log10(lim))) if lim < 0.1 else 0       # colour-bar unit factor
         e_eb, e_pl, lim = e_eb / 10 ** ex, e_pl / 10 ** ex, lim / 10 ** ex
         norm = TwoSlopeNorm(0.0, -lim, lim)
         print(f"{name} {q}: colour limit +-{lim * 10 ** ex:.3g} mol/L; CORE2D max {g[1:].max():.3g}")
-        for k, (e, lab) in enumerate([(e_eb, "with baseline"), (e_pl, "without baseline")]):
-            ax = fig.add_subplot(gs[r, 3 + 2 * k])
+        for k, (e, lab) in enumerate([(e_eb, "Correction PINN"), (e_pl, "Direct PINN")]):
+            ax = fig.add_subplot(gs[r, 5 + 2 * k])
             im = ax.pcolormesh(X, Y, e, cmap="RdBu_r", norm=norm, shading="gouraud", rasterized=True)
-            decorate(ax, f"({next(letters)}) PINN {lab} − CORE2D", r == 2, False)
+            decorate(ax, f"({next(letters)}) {lab} − CORE2D", show_x, False)
             print(f"{name} {q} {lab}: RMSE (x > 0) {10 ** ex * np.sqrt(np.mean(e[1:] ** 2)):.3g}, "
                   f"max |e| {10 ** ex * np.abs(e[1:]).max():.3g}")
-        cb = fig.colorbar(im, cax=fig.add_subplot(gs[r, 6]), extend="both")
+        cb = fig.colorbar(im, cax=fig.add_subplot(gs[r, 8]), extend="both")
         unit = "mol L$^{-1}$" if ex == 0 else f"10$^{{{ex}}}$ mol L$^{{-1}}$"
         cb.set_label(unit, fontsize=6.5); cb.ax.tick_params(labelsize=6); cb.outline.set_linewidth(0.5)
     save(fig, 8)
@@ -172,7 +179,7 @@ def figure8(data):
 def decorate(ax, title, show_x, show_y):
     ax.set_aspect("equal"); ax.set_xlim(0, 10); ax.set_ylim(0, 4)
     ax.set_xticks([0, 2, 4, 6, 8, 10]); ax.set_yticks([0, 2, 4])
-    ax.set_title(title, loc="left", fontsize=7.5, pad=2.5)
+    ax.set_title(title, loc="left", fontsize=6.8, pad=2.5)
     if show_x:
         ax.set_xlabel("x (dm)")
     else:
@@ -193,6 +200,8 @@ def save(fig, n):
 
 
 if __name__ == "__main__":
-    data = {name: load(name) for name in CASES}
-    figure7(data)
+    only8 = "--fig8" in sys.argv
+    data = {name: load(name) for name in (["K1-Da0.1", "K1-Da10", "K3"] if only8 else CASES)}
+    if not only8:
+        figure7(data)
     figure8(data)

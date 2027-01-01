@@ -1,0 +1,23 @@
+case,model,quantity,kind,rel_l2,n
+E1-2D,semi-analytical,A+,solute,0.0032088278342855157,64260
+E1-2D,semi-analytical,B-,solute,0.004393922269782305,64260
+E1-2D,semi-analytical,C,solute,0.01139852026110489,64260
+E1-2D,semi-analytical,AB,mineral,0.5475902532913973,63000
+E1-2D,equilibrium PINN,A+,solute,0.016041510044398306,64260
+E1-2D,equilibrium PINN,B-,solute,0.018741357109011664,64260
+E1-2D,equilibrium PINN,AB,mineral,0.35678315047143877,63000
+E2-2D,semi-analytical,A+,solute,0.0037729944404202784,64260
+E2-2D,semi-analytical,B-2,solute,0.004368826110585474,64260
+E2-2D,semi-analytical,C,solute,0.01139852026110489,64260
+E2-2D,semi-analytical,A2B,mineral,0.600375683376094,63000
+E2-2D,equilibrium PINN,A+,solute,0.018356969619684457,64260
+E2-2D,equilibrium PINN,B-2,solute,0.02040305161390372,64260
+E2-2D,equilibrium PINN,A2B,mineral,0.36040678437617407,63000
+E3-2D,semi-analytical,A+,solute,0.0043815921939415,64260
+E3-2D,semi-analytical,B-,solute,0.00322300318539608,64260
+E3-2D,semi-analytical,C+,solute,0.004381592193941602,64260
+E3-2D,semi-analytical,AB,mineral,0.6002670964148679,63000
+E3-2D,equilibrium PINN,A+,solute,0.01872518624920229,64260
+E3-2D,equilibrium PINN,B-,solute,0.016187309124953624,64260
+E3-2D,equilibrium PINN,C+,solute,0.01872518624920202,64260
+E3-2D,equilibrium PINN,AB,mineral,0.39336195415084685,63000

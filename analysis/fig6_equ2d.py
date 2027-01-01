@@ -96,7 +96,7 @@ def figure(name, n):
     bot = gs[1].subgridspec(1, 2, wspace=0.28)
 
     X, Y = np.meshgrid(xs[zx], ys, indexing="ij")
-    maps = [(core, "(a) CORE2D"), (exact, "(b) Reference"), (pinn, "(c) PINN")]
+    maps = [(core, "(a) CORE2D"), (exact, "(b) Semi-analytical"), (pinn, "(c) PINN")]
     for k, (M, title) in enumerate(maps):
         ax = fig.add_subplot(top[0, k])
         im = ax.pcolormesh(X, Y, M[zx], cmap="Oranges", vmin=0, vmax=vmax, shading="gouraud", rasterized=True)
@@ -117,7 +117,7 @@ def figure(name, n):
     ax = fig.add_subplot(top[0, 5])
     im = ax.pcolormesh(X, Y, err[zx], cmap="RdBu_r", norm=TwoSlopeNorm(0, -lim, lim), shading="gouraud", rasterized=True)
     ax.set_aspect("equal"); ax.set_xlim(0, X_ZOOM); ax.set_ylim(0, 4)
-    ax.set_title("(d) PINN − reference", loc="left", fontsize=8, pad=3)
+    ax.set_title("(d) PINN − semi-analytical", loc="left", fontsize=8, pad=3)
     ax.set_xlabel("x (dm)"); ax.set_yticklabels([]); ax.tick_params(labelsize=7)
     cb = fig.colorbar(im, cax=fig.add_subplot(top[0, 6]), extend="both")
     cb.set_label("difference (mol L$^{-1}$)", fontsize=7); cb.ax.tick_params(labelsize=6.5)
@@ -152,7 +152,7 @@ def figure(name, n):
         ax.spines[s].set_visible(False)
 
     h = [Line2D([], [], lw=0, marker="o", ms=3.2, mfc="white", mec=INK, label="CORE2D"),
-         Line2D([], [], color=C_REF, lw=1.3, label="Semi-analytical reference"),
+         Line2D([], [], color=C_REF, lw=1.3, label="Semi-analytical solution"),
          Line2D([], [], color=C_PINN, lw=1.3, label="PINN")]
     ax.legend(handles=h, loc="upper left", fontsize=7)
     OUT.mkdir(parents=True, exist_ok=True)

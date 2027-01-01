@@ -1,0 +1,11 @@
+case,model,quantity,kind,rel_l2,n
+E1-1D,equilibrium PINN,A+,solute,0.04229018429744656,3060
+E1-1D,equilibrium PINN,B-,solute,0.08208009829716992,3060
+E1-1D,equilibrium PINN,AB,mineral,1.0000497266078325,3000
+E2-1D,equilibrium PINN,A+,solute,0.07204639485048234,3060
+E2-1D,equilibrium PINN,B-2,solute,0.03438311313982449,3060
+E2-1D,equilibrium PINN,A2B,mineral,1.004320360160373,3000
+E3-1D,equilibrium PINN,A+,solute,0.11893869621600069,3060
+E3-1D,equilibrium PINN,B-,solute,0.030179120523105313,3060
+E3-1D,equilibrium PINN,C+,solute,0.711445164625399,3060
+E3-1D,equilibrium PINN,AB+CB,mineral,0.922044968125454,3000

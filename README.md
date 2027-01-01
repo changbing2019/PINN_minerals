@@ -8,16 +8,18 @@ Code, trained networks and reference simulations for the paper
 > mineral reactions. Submitted to *Journal of Hydrology*.
 
 Physics-informed neural networks (PINNs) are trained for 1-D and 2-D multicomponent reactive transport with
-equilibrium and kinetic mineral reactions and verified against the reactive transport code CORE2D V4 with
-acceptance criteria fixed before training. The repository holds everything needed to recompute every table and
+equilibrium and kinetic mineral reactions and compared with the reactive transport code CORE2D V4 and, for the 2-D
+equilibrium cases, a semi-analytical solution. The comparison uses error metrics at the observation nodes (NRMSE, NSE,
+breakthrough time) and over the model domain (relative L2 error, integral and sign of the mineral change, error ratio
+against the equilibrium solution). The repository holds everything needed to recompute every table and
 figure of the paper from the trained networks, and the scripts and settings to retrain them.
 
 ## Contents
 
 | Folder | Contents |
 |---|---|
-| `analysis/` | Acceptance test (`acceptance.py`, criteria in `CRITERIA`), error measures, readers for the CORE2D decks and outputs, scoring drivers, the semi-analytical 2-D equilibrium reference, figure scripts, the supplement builder and the checks described below |
-| `analysis/results/` | Saved scoring reports (`acceptance_*.csv` / `.md`, one row per check), reference comparisons and the additional analyses of the review (`review/`) |
+| `analysis/` | Error metrics (`acceptance.py`; the saved reports also keep the pass/fail thresholds of an earlier draft in `CRITERIA`, which the paper no longer uses), the collection of node series, relative L2 errors and mineral integrals (`collect_pinn_outputs.py`), the metric tables (`metric_summary.py`), readers for the CORE2D decks and outputs, scoring drivers, the semi-analytical 2-D equilibrium reference, figure scripts, the supplement builder and the checks described below |
+| `analysis/results/` | Saved scoring reports (`acceptance_*.csv` / `.md`, one row per metric), the collected outputs (`pinn_outputs_*`) and metric tables (`metric_summary.csv`, `metric_tables.json`), reference comparisons and the additional analyses of the review (`review/`) |
 | `mineralreaction_kin/` | 1-D kinetic PINNs (Cases 1–3): training scripts, trained networks, and the CORE2D runs in `harmonized/` (Case 1 at Da = 0.1, 1, 10; Cases 2 and 3; discretization runs `*_disc_t`, `*_disc_x`) |
 | `mineralreactions_equ/` | 1-D equilibrium PINNs (E1–E3, mixing-ratio formulation): training scripts, trained networks, CORE2D runs |
 | `2Dcases/kin/` | 2-D kinetic PINNs (Cases 1–3): training scripts, `exact_transport.py` (exact conservative transport used as the baseline), trained networks with the baseline (three runs) and without it (two runs) |
@@ -51,12 +53,15 @@ All commands below are run from the repository root unless stated otherwise.
 
 | Paper item | Command | Output |
 |---|---|---|
-| Kinetic PINNs, 1-D and 2-D (Tables 4, 6, S1–S3) | `python analysis/rescore_kinetic.py` | `analysis/results/acceptance_kinetic.*` |
+| Kinetic PINNs, 1-D and 2-D (Tables 4, 5, S1, S3) | `python analysis/rescore_kinetic.py` | `analysis/results/acceptance_kinetic.*` |
 | 1-D equilibrium PINNs (Section 5.1) | `python analysis/run_acceptance_equ1d.py` | `analysis/results/acceptance_equ1d.*` |
 | 2-D equilibrium PINN and semi-analytical reference (Section 5.3, Table S6) | `python analysis/equ2d_exact_reference.py --obs centre` | `analysis/results/acceptance_equ2d_mineral_centre.*`, `equ2d_*_centre.*` |
 | Repeated runs and variants of a 2-D kinetic PINN (Table S4) | `python analysis/run_acceptance.py --case K1-2D-Da0.1 --ckpt 2Dcases/kin/Case1/models_K1_k1e-3_ebties7_causal_then_plain_120k/phase2_model.pth --out analysis/results/acceptance_K1-2D-Da0.1_ebties7_ctp120k` | as given |
 | CORE2D discretization error (Table S5) | `python analysis/run_acceptance.py --core2d-error` | `analysis/results/core2d_discretization.*` |
-| Figures 2–8 | `python analysis/fig2_domains.py`, `fig_results_1d.py`, `fig6_equ2d.py`, `fig78_kin2d.py` | `figures/` |
+| Node series, relative L2 errors and mineral integrals of all PINNs (Table S2, Figures 9 and 10) | `python analysis/collect_pinn_outputs.py --only kinetic` (then `direct`, `control`, `equ1d`, `equ2d`, and finally `--only merge`) | `analysis/results/pinn_outputs_*` |
+| Metric tables (Tables 4, 5 and 7) | `python analysis/metric_summary.py` | `analysis/results/metric_summary.csv`, `metric_tables.json` |
+| Computing times (Table 6) | `analysis/results/review/scripts/repro/params_timing.py` | `analysis/results/review/timing*.csv` |
+| Figures 1–10 and graphical abstract | `python analysis/fig1_schematic.py`, `fig2_domains.py`, `fig_results_1d.py`, `fig6_equ2d.py`, `fig78_kin2d.py`, `fig9_10_summary.py`, `graphical_abstract.py` | `figures/` |
 | Supplementary tables | `python analysis/make_supplement.py` | `analysis/results/supplementary_material.docx` |
 
 Case names: `K1-1D-Da0.1`, `K1-1D-Da1`, `K1-1D-Da10`, `K2-1D`, `K3-1D`, `K1-2D-Da0.1`, `K1-2D-Da1`, `K1-2D-Da10`,
@@ -71,7 +76,7 @@ Two scripts check the code and the published numbers:
   CORE2D deck and fails on any mismatch. Report: `analysis/results/consistency_report.md`.
 - `python analysis/check_reproduction.py` rescores every network reported in the paper from the files in this
   repository and compares each value with the saved report, row by row (relative tolerance 1e-4, because GPU
-  arithmetic is not bit-for-bit deterministic); any difference or changed pass/fail verdict is listed. It leaves the
+  arithmetic is not bit-for-bit deterministic); any difference is listed. It leaves the
   saved reports unchanged. `--quick` runs one case per group in about ten minutes. Report:
   `analysis/results/check_reproduction.md`.
 

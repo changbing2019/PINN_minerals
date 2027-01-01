@@ -1,0 +1,45 @@
+  captured K1-1D-Da0.1|kinetic PINN
+K1-1D-Da0.1 mineralreaction_kin\models_K1_k1e-3_causal_then_plain_120k\model_final.pt
+  captured K1-1D-Da1|kinetic PINN
+K1-1D-Da1 mineralreaction_kin\models_K1_k1e-2_causal_then_plain_120k\model_final.pt
+  captured K1-1D-Da10|kinetic PINN
+K1-1D-Da10 mineralreaction_kin\models_K1_k1e-1_w128f16_causal_then_plain_120k\model_final.pt
+  captured K2-1D|kinetic PINN
+K2-1D mineralreaction_kin\models_K2_k1e-3_causal_then_plain_120k\model_final.pt
+  captured K3-1D|kinetic PINN
+K3-1D mineralreaction_kin\models_K3_k1e-3_causal_then_plain_120k\model_final.pt
+  captured K1-2D-Da0.1|correction PINN
+K1-2D-Da0.1 2Dcases\kin\Case1\models_K1_k1e-3_ebtie_causal_then_plain_120k\phase2_model.pth
+  captured K1-2D-Da1|correction PINN
+K1-2D-Da1 2Dcases\kin\Case1\models_K1_k1e-2_ebtie_causal_then_plain_120k\phase2_model.pth
+  captured K1-2D-Da10|correction PINN
+K1-2D-Da10 2Dcases\kin\Case1\models_K1_k1e-1_ebtie_causal_then_plain_120k\phase2_model.pth
+  captured K2-2D|correction PINN
+K2-2D 2Dcases\kin\Case2\models_K2_k1e-3_ebtie_causal_then_plain_120k\phase2_model.pth
+  captured K3-2D|correction PINN
+K3-2D 2Dcases\kin\Case3\models_K3_k1e-3_ebtie_causal_then_plain_120k\phase2_model.pth
+done kinetic
+  captured K1-2D-Da0.1|direct PINN
+K1-2D-Da0.1 2Dcases\kin\Case1\models_K1_k1e-3_lt1r025_causal_then_plain_120k\phase2_model.pth
+  captured K1-2D-Da1|direct PINN
+K1-2D-Da1 2Dcases\kin\Case1\models_K1_k1e-2_lt1r025_causal_then_plain_120k\phase2_model.pth
+  captured K1-2D-Da10|direct PINN
+K1-2D-Da10 2Dcases\kin\Case1\models_K1_k1e-1_lt1r025_causal_then_plain_120k\phase2_model.pth
+  captured K2-2D|direct PINN
+K2-2D 2Dcases\kin\Case2\models_K2_k1e-3_lt1r025_causal_then_plain_120k\phase2_model.pth
+  captured K3-2D|direct PINN
+K3-2D 2Dcases\kin\Case3\models_K3_k1e-3_lt1r025_causal_then_plain_120k\phase2_model.pth
+done direct
+E1-2D: exact mineral on 51 x 21 nodes x 2100 times ...
+E1-2D: PINN mineral ...
+  captured E1-2D|semi-analytical
+  captured E1-2D|equilibrium PINN
+E2-2D: exact mineral on 51 x 21 nodes x 2100 times ...
+E2-2D: PINN mineral ...
+  captured E2-2D|semi-analytical
+  captured E2-2D|equilibrium PINN
+E3-2D: exact mineral on 51 x 21 nodes x 2100 times ...
+E3-2D: PINN mineral ...
+  captured E3-2D|semi-analytical
+  captured E3-2D|equilibrium PINN
+done equ2d

@@ -1,0 +1,4 @@
+case,model,quantity,kind,rel_l2,n
+K1-2D-Da0.1,conservative control,A+,solute,0.01336445390433026,64260
+K1-2D-Da0.1,conservative control,B-,solute,0.018690063019298448,64260
+K1-2D-Da0.1,conservative control,AB,mineral,1.0,63000

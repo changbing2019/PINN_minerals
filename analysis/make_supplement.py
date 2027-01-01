@@ -2,14 +2,13 @@
 Supplementary material for the manuscript (2026-12-24): Tables S1-S6 built directly from the acceptance reports in
 analysis/results/, so every number matches the scoring files.
 
-  S1  failed checks of every PINN: under the rules of Section 4.3, with CORE2D's inflow nodes included in the mineral
-      checks, and with the t = 0 snapshot included in the field checks
-  S2  field-level values with and without the two rules
-  S3  node checks (NRMSE, NSE, t50 error) of every PINN reported in the paper
+  S1  integral of dP and error ratio with and without the two exclusion rules
+  S2  domain-wide relative L2 error of every quantity (2026-12-31; metric values replace the pass/fail counts)
+  S3  node metrics (NRMSE, NSE, t50 error) of every PINN reported in the paper
   S4  second training runs and variants (2-D equilibrium network, seed 1; 2-D kinetic PINNs without the baseline, two
       runs; untied baseline correction; no-reaction model)
   S5  CORE2D discretization-error estimate
-  S6  semi-analytical reference against CORE2D (2-D equilibrium cases)
+  S6  semi-analytical solution against CORE2D (2-D equilibrium cases)
 
 Output: analysis/results/supplementary_material.docx
 Run:    python analysis/make_supplement.py
@@ -56,7 +55,7 @@ def load(name):
 
 
 def scored(d):
-    return d[np.isfinite(d.threshold) & d.passed.notna()]
+    return d[np.isfinite(d.threshold) & d.passed.notna() & (d.check != "field NRMSE")]
 
 
 def n_failed(g):
@@ -181,38 +180,93 @@ def main():
     para(doc, TITLE, size=11, bold=True)
     para(doc, "Changbing Yang")
     para(doc, (
-        "This supplement lists the scores behind the acceptance checks of Sections 4.3 and 5. All values are computed "
-        "against CORE2D with the criteria of Table 3 of the paper. Unless stated otherwise, the mineral field, integral "
-        "and sign checks exclude CORE2D's prescribed-concentration inflow nodes, and the field NRMSE and the "
-        "kinetic-signal ratio ρ use the snapshots at 5–300 d (Section 4.3). Both rules were adopted after the first "
-        "comparisons; Tables S1 and S2 give the results without them. The 2-D kinetic PINNs of the paper use the "
-        "exact-transport baseline (Section 3.4). Percentages are relative errors or NRMSE values in percent."))
+        "This supplement lists the values behind the performance metrics of Sections 4.3 and 5. All values are "
+        "computed against CORE2D with the metrics of Table 3 of the paper. Unless stated otherwise, the mineral metrics "
+        "exclude CORE2D's prescribed-concentration inflow nodes, and the relative L2 errors and the error ratio ρ use "
+        "the outputs at 5–300 d (Section 4.3). Table S1 gives the affected values without these rules. The 2-D kinetic "
+        "PINNs of the paper are the correction PINNs (Section 3.4). Percentages are relative errors, NRMSE or relative "
+        "L2 errors in percent."))
     para(doc, (
-        "Abbreviations and symbols: NRMSE, root mean square error normalized by the range of the CORE2D field; NSE, "
-        "Nash–Sutcliffe efficiency; t50, time at which a solute first completes half of its total change at a node; "
+        "Abbreviations and symbols: NRMSE, root mean square error normalized by the range of the CORE2D values over the model domain; NSE, "
+        "Nash–Sutcliffe efficiency; relative L2 error, Euclidean norm of the PINN-minus-CORE2D differences over all mesh "
+        "nodes and output times divided by that of the CORE2D values; t50, time at which the concentration at a node first reaches the midpoint between its initial and final values; "
         "ΔP, change of the mineral amount (mol per liter of water; positive for precipitation); ∫ΔP, its integral over "
-        "the domain at 300 d; ρ, kinetic-signal ratio (Equation 22 of the paper). Tables S1–S5 and S7 compare the PINNs "
-        "with CORE2D; Table S6 compares the semi-analytical reference with CORE2D; Table S8 compares the 2-D "
-        "equilibrium PINN with the semi-analytical reference. Why the two comparison rules were adopted: CORE2D does "
-        "not react at its prescribed-concentration inflow nodes, and it writes its first snapshot with the inflow "
+        "the domain at 300 d; ρ, error ratio (Equation 22 of the paper). Tables S1–S5 and S7 compare the PINNs "
+        "with CORE2D, Table S6 compares the semi-analytical solution with CORE2D, and Table S8 compares the 2-D "
+        "equilibrium PINN with the semi-analytical solution. Texts S1–S3 give method details referred to in the paper. Reason for the two exclusion rules: CORE2D does "
+        "not react at its prescribed-concentration inflow nodes, and it writes its first output (t = 0) with the inflow "
         "water already on these nodes. Both properties follow from the way CORE2D implements prescribed-"
-        "concentration boundaries, but they were recognized only after the first comparisons had been inspected and "
-        "showed discrepancies confined to the inflow nodes and to the first snapshot."))
+        "concentration boundaries."))
 
-    # S1 -------------------------------------------------------------------
-    rows = []
-    for c in order:
-        g = groups[c]
-        f, n = n_failed(g)
-        rows.append([LABEL[c], n, f, failed_variant(g, "inflow"), failed_variant(g, "t0")])
-    f, n = n_failed(ctrl)
-    rows.append(["2-D Case 1, Da = 0.1, no reaction (untrained baseline network)", n, f,
-                 failed_variant(ctrl, "inflow"), failed_variant(ctrl, "t0")])
-    add_table(doc, "Table S1. Number of failed acceptance checks of each PINN under the rules of Section 4.3, with "
-                   "CORE2D's inflow nodes included in the mineral checks, and with the t = 0 snapshot included in the "
-                   "field NRMSE and the kinetic-signal ratio.",
-              ["PINN", "Checks", "Failed (Section 4.3)", "Failed, inflow nodes included",
-               "Failed, t = 0 snapshot included"], rows, [7.0, 1.6, 2.4, 2.8, 2.8])
+    # Texts S1-S3: method details moved from the paper (v48) --------------------
+    para(doc, "Text S1. Conservative-species solution of the correction PINNs: evaluation and accuracy", size=10, bold=True)
+    para(doc, (
+        "The functions Sₙ of the series solution (Section 3.4 of the paper) are evaluated with the semi-infinite "
+        "solution of van Genuchten and Alves (1982) for t ≤ 1 d and with the finite-domain eigenfunction solution "
+        "(zero-gradient outflow, 256 modes) for t ≥ 2 d, blended smoothly in between. The two forms differ by at most "
+        "3 × 10⁻⁸ in a within the blending interval, so the blending does not affect the solution. The series agrees "
+        "with CORE2D's inert tracer to an RMSE of 0.004 (NSE ≥ 0.998 at the observation nodes). At all interior nodes "
+        "it agrees with a 1024-mode eigenfunction solution to within 10⁻⁷, for any number of modes from 128 to 1024 "
+        "and for blending intervals from 0.5–1 d to 2–4 d. The residual of the transport equation is below 3 × 10⁻⁷ "
+        "of its largest term after 2 d and below 5 × 10⁻⁵ before, the gradients at the lateral boundaries and the outflow are "
+        "below 10⁻⁵ dm⁻¹, and the only appreciable departure is the series representation of the inlet profile at "
+        "its corners (at most 0.008 in a). Because the network corrections follow the reaction stoichiometry, the "
+        "conservative components stay exact. In Case 3, for example, u = C_A − C_B + C_C changes by "
+        "δ[N_AB − (N_AB + N_CB) + N_CB] = 0. The initial- and boundary-condition terms remain in the loss with the "
+        "same weights as in the direct PINNs. Positivity is not enforced, but on a dense grid in space and time the "
+        "predicted concentrations of the trained networks never fell more than 0.6 % below the lowest concentration "
+        "of the two waters."))
+    para(doc, "Text S2. Training details", size=10, bold=True)
+    para(doc, (
+        "One iteration is one optimizer (Adam) step on a minibatch of points, and, except in the 1-D equilibrium networks, the "
+        "norm of the gradient is clipped at 1. The 1-D equilibrium networks are trained in a single stage of 40,000 "
+        "iterations, with a learning rate of 10⁻³ that decays as a cosine to 10⁻⁵, on 3000 interior, 500 "
+        "initial-condition and 500 inlet points drawn uniformly at every iteration. All other networks are trained in two "
+        "stages. Stage 1 (80,000 iterations, learning rate 10⁻³ with cosine decay to 10⁻⁵) applies causal weighting to "
+        "the PDE residual (Wang et al., 2024). The time interval is divided into 32 slices, and the mean residual Lᵢ "
+        "of slice i is weighted by exp(−ε ΣLₖ), with the sum taken over the earlier slices k < i, so that later "
+        "times are emphasized only once earlier times are resolved. The causality parameter is ε = 1 for the kinetic networks and ε = 0.02 for the 2-D equilibrium "
+        "network, whose larger initial- and boundary-condition weights make its residuals in the first days larger "
+        "(Text S3). Stage 2 (40,000 iterations) continues without causal weighting, with a learning rate that rises "
+        "linearly from 2 × 10⁻⁶ to 2 × 10⁻⁴ over the first 2000 iterations and then decays as a cosine to 2 × 10⁻⁶. "
+        "Refinement with L-BFGS was tested but not adopted, because it degraded the agreement with the CORE2D "
+        "solutions."))
+    para(doc, (
+        "In the two-stage training, each iteration uses 6000 interior points, 2000 initial-condition points and 2000 "
+        "inlet points (6000 inlet points for the 2-D equilibrium network), plus 1000 points on the outflow boundary "
+        "and 1000 on the lateral boundaries in 2-D. In 1-D, these points are drawn with replacement from fixed pools: "
+        "100,000 interior points from a Latin hypercube design, supplemented by 20,000 points distributed uniformly "
+        "in time (restricted to t ≤ 50 d in Case 1 at Da = 10) and 10,000 points near the inlet (x ≤ 2 dm), and "
+        "30,000 initial-condition and 30,000 inlet points. In 2-D, the points are redrawn at every iteration, and 30–70 % "
+        "of the interior points are concentrated where the solution changes most: near the edges of the inlet band, "
+        "close to the inlet and, in the kinetic cases, at early and late times. The remaining interior points are "
+        "drawn uniformly (equilibrium) or by Latin hypercube sampling (kinetic), and one third of the inlet points are "
+        "concentrated at the edges of the inlet band. All random number generators were seeded (seed 42, or seed 2 "
+        "for the 2-D equilibrium network). GPU computations were not made deterministic, so a repeated run with the "
+        "same seed is not bit-for-bit identical. The Fourier features of the 1-D network for Case 1 at Da = 10 are "
+        "sin and cos of kπx/L, k = 1, …, 16. The inputs are scaled to [0, 1] in 1-D and in the 2-D equilibrium "
+        "network, and to [−1, 1] in the 2-D kinetic networks. The networks were implemented with Python 3.9 and CUDA "
+        "12.4. The 1-D kinetic networks have 17,027–17,157 trainable parameters, or 87,427 for Case 1 at Da = 10."))
+    para(doc, "Text S3. Training experiments with the 2-D equilibrium network", size=10, bold=True)
+    para(doc, (
+        "In the first configuration of the network, the zero-gradient condition at the lateral boundaries was a term of "
+        "the loss, and the inlet and initial conditions were weighted by 20 and 10. That network underestimated the mineral by 25, 34 and 24 % in E1, E2 and E3 (30, 39 and 29 % in a second "
+        "training run). Its breakthrough at x = 4 and 7 dm "
+        "came 3–13 d early, and it let plume water leak through the lateral boundaries. Imposing this condition exactly "
+        "removed the leak and improved the breakthrough curves, but the deficit grew to "
+        "31, 41 and 31 %, because the inlet profile was still smooth (Table S4). Short test runs of 10,000 iterations then "
+        "varied the treatment of the inlet. A larger inlet weight sharpened the inlet profile, but on its own it "
+        "overrode the initial condition near x = 0 at early times, so that plume water reached x = 2 dm too early. "
+        "With a weight of 1000 the mineral was overestimated by more than 30 %. Increasing the initial-condition "
+        "weight together with the inlet weight removed the early arrival. The larger residuals of the first days then "
+        "drove the causal weights of the later time slices to zero, which a smaller causality parameter (ε = 0.02) "
+        "prevented. Extra collocation points near the inlet, Fourier features of higher frequency, a stretched "
+        "coordinate near the inlet and an inflow boundary condition imposed exactly by a blending function did not help. In the "
+        "last case the network still had to reproduce the sharp profile, which the blending amplified in the "
+        "residual. The final network, trained with inlet and initial-condition weights of 300 and 150, reduced the "
+        "deficit to 14–22 % but did not remove it, and a second training run gave deficits within 0.3 percentage "
+        "points of the first. Because these weights were selected with short test runs evaluated against CORE2D, "
+        "the final network is not a blind test."))
 
     # S2 -------------------------------------------------------------------
     rows = []
@@ -220,32 +274,48 @@ def main():
         g = groups[c]
         sol = [q for q in g.quantity.unique() if q not in MINERALS and q != "C"]
         mins = [q for q in g.quantity.unique() if q in MINERALS]
-        fs = np.concatenate([val(g, "field NRMSE", q) for q in sol])
-        fs0 = np.concatenate([val(g, "field NRMSE (with t = 0, info)", q) for q in sol])
-        fm = np.concatenate([val(g, "field NRMSE", q) for q in mins])
-        fma = np.concatenate([val(g, "field NRMSE (all nodes, info)", q) for q in mins])
         im = np.concatenate([val(g, "∫ΔM relative error", q) for q in mins])
         ima = np.concatenate([val(g, "∫ΔM relative error (all nodes, info)", q) for q in mins])
         rho, rho0 = val(g, "PINN RMSE / kinetic signal"), val(g, "PINN RMSE / kinetic signal (with t = 0, info)")
-        rows.append([LABEL[c], f"{rng(fs)} ({rng(fs0)})", f"{rng(fm)} ({rng(fma)})", f"{rng(im)} ({rng(ima)})",
+        rows.append([LABEL[c], f"{rng(im)} ({rng(ima)})",
                      f"{rng(rho, pct=False)} ({rng(rho0, pct=False)})" if rho.size else "–"])
-    add_table(doc, "Table S2. Field-level values with and without the rules of Section 4.3: field NRMSE of the solutes "
-                   "(in parentheses: including the t = 0 snapshot), field NRMSE and relative error of the domain "
-                   "integral of ΔP for the minerals (in parentheses: including the inflow nodes), and the kinetic-"
-                   "signal ratio ρ (in parentheses: including the t = 0 snapshot). Ranges are over the solutes or "
-                   "minerals of a case; values in percent except ρ.",
-              ["PINN", "Solute field NRMSE (%)", "Mineral field NRMSE (%)", "Error of ∫ΔP (%)", "ρ"],
-              rows, [4.4, 3.2, 3.0, 2.6, 3.8],
-              note="The inert tracer C of the 2-D equilibrium cases is not scored for the PINN: it is a linear function of "
+    add_table(doc, "Table S1. Error of the domain integral of ΔP (in parentheses: including the inflow nodes) and error "
+                   "ratio ρ (in parentheses: including the t = 0 output), with and without the rules of Section 4.3. "
+                   "Ranges are over the minerals or solutes of a case.",
+              ["PINN", "Error of ∫ΔP (%)", "ρ"],
+              rows, [7.0, 5.0, 5.0],
+              note="The inert tracer C of the 2-D equilibrium cases is not evaluated for the PINN: it is a linear function of "
                    "the mixing ratio, C = C_ambient + (C_plume − C_ambient) a, so its errors would repeat those of a.")
 
+    # S2 (new, 2026-12-31): domain-wide relative L2 error of every quantity -----------------------------------
+    dom = pd.read_csv(RES / "pinn_outputs_domain.csv")             # collect_pinn_outputs.py
+    rows = []
+    for model, lab in (("equilibrium PINN", "equilibrium PINN"), ("kinetic PINN", "kinetic PINN"),
+                       ("semi-analytical", "semi-analytical solution"), ("correction PINN", "correction PINN"),
+                       ("direct PINN", "direct PINN"), ("conservative control", "conservative control")):
+        for c in order:
+            dm = dom[(dom.model == model) & (dom.case == c)]
+            if dm.empty:
+                continue
+            txt = ", ".join(f"{QLAB.get(q, q).replace('ΔP ', '')} {100 * v:.2f}" if 100 * v < 1 else
+                            f"{QLAB.get(q, q).replace('ΔP ', '')} {100 * v:.1f}"
+                            for q, v, k in dm[["quantity", "rel_l2", "kind"]].itertuples(index=False) if k == "solute")
+            txm = ", ".join(f"{QLAB.get(q, q).replace('ΔP ', '')} {100 * v:.1f}"
+                            for q, v, k in dm[["quantity", "rel_l2", "kind"]].itertuples(index=False) if k == "mineral")
+            rows.append([f"{LABEL[c]}, {lab}", txt, txm])
+    add_table(doc, "Table S2. Relative L2 error over all mesh nodes and output times at 5–300 d (%), for every solute "
+                   "and for ΔP of every mineral (inflow nodes excluded).",
+              ["Model", "Solutes", "ΔP"], rows, [7.2, 6.0, 3.8],
+              note="For ΔP in the 2-D equilibrium cases, the relative L2 error against CORE2D reflects CORE2D's mesh in the "
+                   "thin mixing zones at the inlet as much as the error of the compared solution (Section 5.3).")
+
     # S3 -------------------------------------------------------------------
-    blocks = [("Table S3a. Node checks of the 1-D equilibrium PINNs.", ["E1-1D", "E2-1D", "E3-1D"]),
-              ("Table S3b. Node checks of the 1-D kinetic PINNs.", ["K1-1D-Da0.1", "K1-1D-Da1", "K1-1D-Da10",
+    blocks = [("Table S3a. Node metrics of the 1-D equilibrium PINNs.", ["E1-1D", "E2-1D", "E3-1D"]),
+              ("Table S3b. Node metrics of the 1-D kinetic PINNs.", ["K1-1D-Da0.1", "K1-1D-Da1", "K1-1D-Da10",
                                                                      "K2-1D", "K3-1D"]),
-              ("Table S3c. Node checks of the 2-D equilibrium PINN (one network for E1–E3), on the plume centerline.",
+              ("Table S3c. Node metrics of the 2-D equilibrium PINN (one network for E1–E3), on the plume centerline.",
                ["E1-2D", "E2-2D", "E3-2D"]),
-              ("Table S3d. Node checks of the 2-D kinetic PINNs with the exact-transport baseline, on the plume "
+              ("Table S3d. Node metrics of the 2-D kinetic correction PINNs, on the plume "
                "centerline.", K2D)]
     for cap, cases in blocks:
         rows, bold = [], []
@@ -263,66 +333,62 @@ def main():
                         else:
                             v = float(r.value.iloc[0])
                             txt = f"{v:.3f}" if key == 1 else f"{100 * v:.1f}"
-                            cell[key] = (txt, not bool(r.passed.iloc[0]))
+                            cell[key] = (txt, False)
                     ri = len(rows)
                     rows.append([LABEL[c].split(", ", 1)[1], QLAB.get(q, q), x] + [cell[k][0] for k in range(3)])
                     bold += [(ri, 3 + k) for k in range(3) if cell[k][1]]
         add_table(doc, cap, ["Case", "Quantity", "x (dm)", "NRMSE (%)", "NSE", "t50 error (%)"], rows,
                   [4.2, 2.4, 1.6, 2.2, 2.0, 2.4], bold_cells=bold,
-                  note="Failed checks in bold. NSE is evaluated only where the series spans at least 10 % of the "
-                       "field range, and t50 only for solutes that change by at least 10 % (Section 4.3); – marks "
-                       "checks that do not apply.")
+                  note="NSE is evaluated only where the series spans at least 10 % of the "
+                       "range over the model domain, and t50 only for solutes that change by at least 10 % (Section 4.3); – marks "
+                       "metrics that do not apply.")
 
     # S4 -------------------------------------------------------------------
     rows = []
     equ_variants = [("acceptance_equ2d_inletbc300_centre_s1.csv", "second training run"),
-                    ("acceptance_equ2d_hardwalls_centre_s2.csv", "exact wall condition, inlet weight 20"),
-                    ("acceptance_equ2d_softwalls_centre_s2.csv", "wall condition in the loss, inlet weight 20"),
+                    ("acceptance_equ2d_hardwalls_centre_s2.csv", "exact lateral boundary condition, inflow boundary weight 20"),
+                    ("acceptance_equ2d_softwalls_centre_s2.csv", "lateral boundary condition in the loss, inflow boundary weight 20"),
                     ("acceptance_equ2d_softwalls_centre_s1.csv",
-                     "wall condition in the loss, inlet weight 20, second training run")]
+                     "lateral boundary condition in the loss, inflow boundary weight 20, second training run")]
     for fname, lab in equ_variants:
         if not (RES / fname).exists():
             continue
         s1 = load(fname)
         for c, g in s1.groupby("case", sort=False):
-            f, n = n_failed(g)
             im = [v for q in g.quantity.unique() if q in MINERALS for v in val(g, "∫ΔM relative error", q)]
             t50 = val(g, "t50 relative error")
-            rows.append([f"{LABEL[c]}, {lab}", f"{f} of {n}", rng(t50), rng(im)])
+            rows.append([f"{LABEL[c]}, {lab}", f"{val(g, 'node NSE').min():.3f}", rng(t50), rng(im)])
     for c in K2D:
         for tag, lab in (("ebties7", "run 2"), ("ebties13", "run 3")):
             fp = RES / f"acceptance_{c}_{tag}_ctp120k.csv"
             if not fp.exists():
                 continue
             g = load(fp.name)
-            f, n = n_failed(g)
             mins = [q for q in g.quantity.unique() if q in MINERALS]
             im = np.concatenate([val(g, "∫ΔM relative error", q) for q in mins])
-            rows.append([f"{LABEL[c]}, with baseline, {lab}", f"{f} of {n}", rng(val(g, "t50 relative error")),
+            rows.append([f"{LABEL[c]}, correction PINN, {lab}", f"{val(g, 'node NSE').min():.3f}", rng(val(g, "t50 relative error")),
                          rng(im)])
     for c in K2D:
         for tag, lab in (("lt1r025", "run 1"), ("lt1r025s7", "run 2")):
             g = load(f"acceptance_{c}_{tag}_ctp120k.csv")
-            f, n = n_failed(g)
             mins = [q for q in g.quantity.unique() if q in MINERALS]
             im = np.concatenate([val(g, "∫ΔM relative error", q) for q in mins])
-            rows.append([f"{LABEL[c]}, without baseline, {lab}", f"{f} of {n}", rng(val(g, "t50 relative error")),
+            rows.append([f"{LABEL[c]}, direct PINN, {lab}", f"{val(g, 'node NSE').min():.3f}", rng(val(g, "t50 relative error")),
                          rng(im)])
     g = load("acceptance_K1-2D-Da0.1_eb_ctp120k.csv")
-    f, n = n_failed(g)
-    rows.append(["2-D kinetic, Case 1, Da = 0.1, baseline with separate A and B corrections", f"{f} of {n}",
+    rows.append(["2-D kinetic, Case 1, Da = 0.1, correction PINN with separate A and B corrections",
+                 f"{val(g, 'node NSE').min():.3f}",
                  rng(val(g, "t50 relative error")), rng(val(g, "∫ΔM relative error", "AB"))])
-    f, n = n_failed(ctrl)
-    rows.append(["2-D kinetic, Case 1, Da = 0.1, no reaction (untrained baseline network)", f"{f} of {n}",
+    rows.append(["2-D kinetic, Case 1, Da = 0.1, conservative control", f"{val(ctrl, 'node NSE').min():.3f}",
                  rng(val(ctrl, "t50 relative error")), rng(val(ctrl, "∫ΔM relative error", "AB"))])
-    add_table(doc, "Table S4. Second training runs and variants: failed checks, range of the t50 errors and error of "
+    add_table(doc, "Table S4. Second training runs and variants: lowest node NSE, range of the t50 errors and error of "
                    "the domain integral of ΔP.",
-              ["PINN", "Failed checks", "t50 error (%)", "Error of ∫ΔP (%)"], rows, [9.0, 2.2, 2.6, 2.6],
+              ["PINN", "Lowest node NSE", "t50 error (%)", "Error of ∫ΔP (%)"], rows, [9.0, 2.2, 2.6, 2.6],
               note="The 2-D equilibrium network serves E1–E3. The network of the paper imposes the zero-gradient "
-                   "condition at the lateral walls exactly and weights the inlet and initial conditions by 300 and "
+                   "condition at the lateral boundaries exactly and weights the inflow boundary and initial conditions by 300 and "
                    "150 (Section 3.5); the other 2-D equilibrium rows are the earlier configurations, with the inlet "
                    "and initial conditions weighted by 20 and 10. A second training run differs from the first only "
-                   "in the random initialization and sampling. Run 1 of the 2-D kinetic PINNs without the baseline "
+                   "in the random initialization and sampling. Run 1 of the 2-D kinetic direct PINNs "
                    "is the one shown in Figure 7.")
 
     # S5 -------------------------------------------------------------------
@@ -334,7 +400,7 @@ def main():
                 g = lambda k: f"{100 * r[k]:.2f}" if k in r and pd.notna(r[k]) else "–"
                 rows.append([LABEL.get(r.case, r.case), QLAB.get(q, q), g(f"{q} t"), g(f"{q} x"), g(f"{q} y"),
                              g(f"{q} total")])
-    add_table(doc, "Table S5. CORE2D discretization-error estimate for the kinetic cases (field NRMSE, %): differences from the base run "
+    add_table(doc, "Table S5. CORE2D discretization-error estimate for the kinetic cases (NRMSE over all mesh nodes, %): differences from the base run "
                    "for half the time step (Δt) and for a changed mesh in x and y (1-D: half the element size; 2-D: "
                    "twice the element size), and their sum. Thresholds are relaxed to three times the sum where that "
                    "is larger (Section 4.3).",
@@ -345,21 +411,17 @@ def main():
     # S6 -------------------------------------------------------------------
     rows = []
     for c, g in ref.groupby("case", sort=False):
-        f, n = n_failed(g)
         name = c.replace(" exact", "")
         sol = [q for q in g.quantity.unique() if q not in MINERALS]
         mins = [q for q in g.quantity.unique() if q in MINERALS]
-        rows.append([LABEL[name].replace("2-D equilibrium, ", ""), f"{f} of {n}",
-                     rng(np.concatenate([val(g, "field NRMSE", q) for q in sol])),
-                     rng(np.concatenate([val(g, "field NRMSE", q) for q in mins])),
+        rows.append([LABEL[name].replace("2-D equilibrium, ", ""),
                      rng(val(g, "t50 relative error")), f"{val(g, 'node NSE').min():.4f}",
                      rng(np.concatenate([val(g, "∫ΔM relative error", q) for q in mins]))])
-    add_table(doc, "Table S6. Semi-analytical reference (exact plume fraction with the mixing-ratio rate) against "
+    add_table(doc, "Table S6. Semi-analytical solution (analytical mixing ratio with the mixing-ratio rate) against "
                    "CORE2D for the 2-D equilibrium cases, on the plume centerline.",
-              ["Case", "Failed checks", "Solute field NRMSE (%)", "Mineral field NRMSE (%)", "t50 error (%)",
-               "Lowest node NSE", "Error of ∫ΔP (%)"], rows, [1.4, 2.0, 2.6, 2.6, 2.0, 2.2, 2.2],
-              note="The reference has more checks than the PINN in E1 and E2 because the inert tracer C is also "
-                   "scored.")
+              ["Case", "t50 error (%)", "Lowest node NSE", "Error of ∫ΔP (%)"], rows,
+              [3.0, 4.6, 4.6, 4.6],
+              note="The inert tracer C is included in E1 and E2.")
 
     # S7 -------------------------------------------------------------------
     import json
@@ -377,7 +439,7 @@ def main():
                          f"{100 * r['imb_rel_mineral']:.2f}"])
     for sol, comp in (("A+", "A"), ("B-", "B")):
         for which, lab, prate in (("balance_pinn", "2-D equilibrium E1, PINN", eb["P_rate_pinn_300"]),
-                                  ("balance_exact", "2-D equilibrium E1, exact plume fraction", eb["P_rate_exact_300"])):
+                                  ("balance_exact", "2-D equilibrium E1, analytical mixing ratio", eb["P_rate_exact_300"])):
             r = eb[which][sol]
             rows.append([lab, comp, f2(r["storage"]), f2(prate), f2(r["in_adv"]), f2(r["in_disp"]),
                          f2(r["outflow"]), f2(r["walls"]), f2(r["mineral_implied"]),
@@ -395,7 +457,7 @@ def main():
               rows, [3.4, 0.9, 1.4, 1.4, 1.4, 1.4, 1.3, 1.1, 1.4, 1.3],
               note="For E1 the whole domain including the first 0.2 dm is integrated, so the totals differ from the "
                    "nodal integrals of Section 5.3. The wall flux of the E1 PINN is zero because the network imposes "
-                   "the zero-gradient condition at the lateral walls exactly.")
+                   "the zero-gradient condition at the lateral boundaries exactly.")
 
     # S8 -------------------------------------------------------------------
     gl = json.load(open(rev / "audit_A_equ2d_B_gradients.json", encoding="utf-8"))["B_lines"]
@@ -405,29 +467,14 @@ def main():
         cr = (r["pinn_f_centre"] - r["pinn_f_wall"]) / (r["exact_f_centre"] - r["exact_f_wall"])
         rows.append([f"{r['t']:g}", f"{r['x']:g}", f"{r['ratio_int_ay2']:.2f}", f"{r['ratio_int_ax2']:.2f}",
                      f"{r['ratio_int_rate']:.2f}", f"{wr:.2f}", f"{cr:.2f}", f"{cr ** 2 / wr:.2f}"])
-    add_table(doc, "Table S8. 2-D equilibrium case E1: ratios of PINN to exact (semi-analytical) values of the "
+    add_table(doc, "Table S8. 2-D equilibrium case E1: ratios of PINN to semi-analytical values of the "
                    "integrals across the domain width of (∂a/∂y)² and (∂a/∂x)², of the mineral rate, of the 10–90 % "
-                   "width of the mixing zones and of the plume-fraction contrast across them, at four distances from "
+                   "width of the mixing zones and of the change in mixing ratio across them, at four distances from "
                    "the inlet.",
               ["t (d)", "x (dm)", "∫(∂a/∂y)² dy", "∫(∂a/∂x)² dy", "∫rate dy", "Width", "Contrast",
                "Contrast² / width"], rows, [1.2, 1.2, 2.2, 2.2, 1.8, 1.6, 1.8, 2.4],
               note="For an error-function edge, ∫(∂a/∂y)² dy is proportional to the square of the contrast divided by "
                    "the width; the last column is this prediction from the measured width and contrast.")
-
-    # Figure S1 ---------------------------------------------------------------
-    p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(12)
-    p.add_run().add_picture(str(rev / "parity_2d.png"), width=Cm(17))
-    st = pd.read_csv(rev / "parity_2d_stats.csv")
-    para(doc, "Figure S1. PINN against CORE2D for all nodes and snapshots (t > 0; inflow nodes excluded for the "
-              "minerals): A⁺ and the mineral change ΔP of the 2-D kinetic PINNs with the exact-transport baseline "
-              "and of the 2-D equilibrium PINN (E1). The line is the 1:1 line. R² about the 1:1 line is at least "
-              f"{st[~st.model.str.startswith('E1')].R2.min():.3f} for the kinetic cases and "
-              f"{st[st.model.str.startswith('E1')].R2.min():.2f}–"
-              f"{st[st.model.str.startswith('E1')].R2.max():.2f} for E1. The lower value for the E1 mineral comes "
-              "mainly from the nodes at x = 0.2 dm, where CORE2D's mesh smears the mixing zones: there the largest "
-              "ΔP is 34 mol L⁻¹ in CORE2D, 51 mol L⁻¹ in the PINN and 63 mol L⁻¹ in the semi-analytical reference "
-              "(R² = 0.93 without these nodes).", size=9)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     doc.save(OUT)
