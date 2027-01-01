@@ -4,7 +4,7 @@ Manuscript Figures 9 and 10 (2026-12-31), from analysis/results/pinn_outputs_* (
 Figure 9   parity plots, PINN against CORE2D at the observation nodes (all output times): columns 1-D equilibrium,
            1-D kinetic, 2-D equilibrium, 2-D correction, 2-D direct PINNs; rows solutes and dP. Each quantity is
            scaled to [0, 1] with the smallest and largest CORE2D values at the observation nodes of its case, so that
-           all cases of a formulation share one panel (quantities that do not change at the nodes are left out). Colours mark the node (x = 2, 4,
+           all cases of a formulation share one panel. Colours mark the node (x = 2, 4,
            7 dm), as in Figures 3-5 and 7.
 Figure 10  domain integral of dP (without CORE2D's inflow nodes) against time, PINN and CORE2D, every case.
 
@@ -64,8 +64,7 @@ def figure9():
                         continue
                     ref, pin = z[f"{key}|{q}|core2d"], z[f"{key}|{q}|pinn"]
                     lo, rng = ref.min(), ref.max() - ref.min()          # CORE2D range over the node series
-                    if rng < 1e-3 * z[f"{key}|{q}|range"][0]:
-                        print(f"  skipped {key} {q}: no change at the nodes (range {rng:.2g})")
+                    if rng <= 0:
                         continue
                     for xv, col in NODE_COLORS.items():
                         m = np.isclose(x, xv)
