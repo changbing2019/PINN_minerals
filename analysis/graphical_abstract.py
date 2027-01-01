@@ -271,6 +271,171 @@ def main_layout():
     print("written", OUT.with_suffix(".png"), "| equilibrium", eq_txt, "| correction-based", bl_txt)
 
 
+# ---------------------------------------------------------------------------------------------------- pictorial layout
+def _net(fig, x0, y0, w, h, col, outs):
+    """Small fully connected network icon in figure coordinates: inputs x, y, t -> two hidden layers -> outputs."""
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Ellipse
+    layers = [["x", "y", "t"], [None] * 4, [None] * 4, outs]
+    xs = [x0 + w * k / 3 for k in range(4)]
+    pts = []
+    for k, lay in enumerate(layers):
+        n = len(lay)
+        ys = [y0 + h * (0.5 if n == 1 else 0.08 + 0.84 * (n - 1 - i) / (n - 1)) for i in range(n)]
+        pts.append(list(zip([xs[k]] * n, ys)))
+    W_, H_ = fig.get_size_inches()
+    for a, b in zip(pts[:-1], pts[1:]):
+        for p in a:
+            for q in b:
+                fig.lines.append(Line2D([p[0], q[0]], [p[1], q[1]], transform=fig.transFigure, lw=0.25,
+                                        color="#b5b5b5", zorder=1))
+    r = 0.028
+    for k, lay in enumerate(layers):
+        for (px, py), lab in zip(pts[k], lay):
+            fill = "white" if k in (0, 3) else col
+            fig.patches.append(Ellipse((px, py), 2 * r * H_ / W_, 2 * r, transform=fig.transFigure, fc=fill, ec=col,
+                                       lw=0.7, zorder=3))
+            if lab:
+                if k == 0:
+                    fig.text(px - 0.018, py, lab, fontsize=5.5, style="italic", ha="right", va="center", zorder=4)
+                else:
+                    fig.text(px + 0.018, py, lab, fontsize=6.2, ha="left", va="center", zorder=4)
+
+
+def _series(fig, rect, case, model, q, col, label):
+    d = pd.read_csv(RES / "pinn_outputs_integral.csv")
+    g = d[(d.case == case) & (d.model == model) & (d.quantity == q)].sort_values("time")
+    ax = fig.add_axes(rect)
+    ax.plot(g.time, g.pinn, color=col, lw=1.3, zorder=3)
+    ax.plot(g.time[::4], g.core2d[::4], "o", ms=2.2, mfc="white", mec=INK, mew=0.6, zorder=4)
+    ax.set_xlim(0, 300); ax.set_ylim(0, None)
+    ax.set_xticks([]); ax.set_yticks([])
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_color(INK2); ax.spines[sp].set_linewidth(0.5)
+    ax.set_xlabel("time", fontsize=5.5, labelpad=1, color=INK2)
+    ax.set_ylabel("mineral\nmass", fontsize=5.5, labelpad=1, color=INK2, linespacing=0.9)
+    ax.text(0.04, 0.96, label, transform=ax.transAxes, fontsize=7.5, weight="bold", va="top", color=INK)
+    return ax
+
+
+
+def _plume_sketch(ax):
+    """Illustration (not a computed field): a plume entering a domain of ambient water, with minerals
+    precipitating in the two mixing zones along its edges, most strongly near the inlet."""
+    from matplotlib.patches import Rectangle, RegularPolygon
+    C_AMB, C_PLM, C_MIN = "#eef2f7", "#bcd9f2", "#e08a2c"
+    ax.add_patch(Rectangle((0, 0), 10, 4, fc=C_AMB, ec=INK2, lw=0.5))
+    x = np.linspace(0, 10, 200)
+    half = 0.6 + 0.09 * x
+    ax.fill_between(x, 2 - half, 2 + half, color=C_PLM, lw=0)
+    for sgn in (1, -1):                                  # mixing zones: thin bands fading downstream
+        for k in range(12):
+            w = 0.05 + 0.05 * k
+            alpha = 0.55 * (1 - k / 12)
+            xx = x[x <= 7.5]
+            edge = 2 + sgn * (0.6 + 0.09 * xx)
+            ax.fill_between(xx, edge - w * np.exp(-xx / 3), edge + w * np.exp(-xx / 3), color=C_MIN,
+                            alpha=alpha / 6, lw=0)
+    rng = np.random.default_rng(3)
+    for sgn in (1, -1):                                  # mineral crystals, denser near the inlet
+        for i in range(16):
+            xc = 0.25 + 5.5 * rng.random() ** 1.8
+            yc = 2 + sgn * (0.6 + 0.09 * xc) + rng.normal(0, 0.09)
+            size = 0.16 * (1 - xc / 7.5) + 0.05
+            ax.add_patch(RegularPolygon((xc, yc), 6, radius=size, orientation=rng.random(), fc=C_MIN, ec="#a85f12",
+                                        lw=0.3, zorder=3))
+    ax.plot([0, 0], [1.4, 2.6], color=INK, lw=2.4, solid_capstyle="butt", clip_on=False, zorder=4)
+    ax.text(0.35, 3.72, r"A$^{+}$ + B$^{-}$ $\rightleftharpoons$ AB(s)", fontsize=6, color="#8a4a0b", ha="left",
+            va="center", zorder=5)
+    ax.text(0.35, 3.36, "equilibrium or kinetic", fontsize=5.4, color="#8a4a0b", ha="left", va="center", zorder=5)
+    ax.annotate("plume", xy=(0.15, 2.0), xytext=(1.5, 2.0), fontsize=6, color=INK, va="center", zorder=5,
+                arrowprops=dict(arrowstyle="<-", lw=0.6, color=INK))
+    ax.text(6.3, 2.0, "reaction\nzones", fontsize=6, color=INK, ha="center", va="center", linespacing=1.0, zorder=5)
+    for sgn in (1, -1):
+        ax.plot([5.7, 4.2], [2 + sgn * 0.32, 2 + sgn * (0.6 + 0.09 * 4.2 - 0.05)], color=INK2, lw=0.5, zorder=5)
+    ax.set_xlim(-0.1, 10.05); ax.set_ylim(-0.05, 4.05); ax.axis("off")
+
+
+def _curve_sketch(fig, rect, ratio, col, label):
+    """Illustration: mineral mass over time, numerical solution (circles) and PINN (line, ratio x numerical)."""
+    ax = fig.add_axes(rect)
+    t = np.linspace(0, 1, 60)
+    m = t ** 1.1
+    ax.plot(t, ratio * m, color=col, lw=1.4, zorder=3)
+    ax.plot(t[::5], m[::5], "o", ms=2.3, mfc="white", mec=INK, mew=0.6, zorder=4)
+    ax.set_xlim(0, 1.02); ax.set_ylim(0, 1.25)
+    ax.set_xticks([]); ax.set_yticks([])
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_color(INK2); ax.spines[sp].set_linewidth(0.5)
+    ax.set_xlabel("time", fontsize=5.5, labelpad=1, color=INK2)
+    ax.set_ylabel("mineral\nmass", fontsize=5.5, labelpad=1, color=INK2, linespacing=0.9)
+    ax.text(0.04, 0.98, label, transform=ax.transAxes, fontsize=7.5, weight="bold", va="top", color=INK)
+
+def main_pictorial():
+    """The author's three columns with less text (2027-01-01): an illustration of mixing-driven precipitation ->
+    network icons of the equilibrium and correction-based PINNs -> sketched mineral mass over time, PINN against the
+    numerical solution. The two percentages are the paper's results (metric_summary.csv); the drawings are
+    illustrations, not computed cases (author's choice)."""
+    from matplotlib.colors import PowerNorm
+    from matplotlib.patches import FancyArrowPatch
+    from matplotlib.lines import Line2D
+    d = per_network()
+    eq, bl = d[d.model == "eq"].mass_err, d[d.model == "bl"].mass_err
+    eq_txt, bl_txt = f"{eq.min():.0f}–{eq.max():.0f}% too low", f"within {np.ceil(bl.max()):.0f}%"
+    plt.rcParams.update({"font.family": "Arial", "font.size": 7, "text.color": INK})
+    fig = plt.figure(figsize=(13 / 2.54, 5 / 2.54))
+
+    def arrow(x0, y0, x1, y1):
+        fig.patches.append(FancyArrowPatch((x0, y0), (x1, y1), transform=fig.transFigure, arrowstyle="-|>",
+                                           mutation_scale=6, lw=0.8, color=INK2, zorder=2))
+
+    # left: mixing-driven precipitation (illustration)
+    _plume_sketch(fig.add_axes([0.02, 0.12, 0.27, 0.70]))
+
+    # middle: PINN diagram; its two outputs lead to the two results, the physics loss trains the network
+    from matplotlib.patches import FancyBboxPatch as _FB
+    fig.text(0.345, 0.92, "PINN", weight="bold", fontsize=7.5, va="center")
+    _net(fig, 0.355, 0.21, 0.15, 0.54, "#6b7a8f", ["", ""])
+    y_top, y_bot = 0.21 + 0.54 * 0.92, 0.21 + 0.54 * 0.08        # output nodes, aligned with the two plots
+    fig.patches.append(_FB((0.575, 0.365), 0.135, 0.235, boxstyle="round,pad=0,rounding_size=0.01",
+                           transform=fig.transFigure, fc="#f4f5f7", ec="#6b7a8f", lw=0.7, zorder=1))
+    fig.text(0.6425, 0.565, "physics loss", fontsize=6.0, weight="bold", ha="center", va="center")
+    for i, line in enumerate(["transport PDE", "rate law", "initial, boundary"]):
+        fig.text(0.6425, 0.51 - 0.05 * i, line, fontsize=5.6, ha="center", va="center", color=INK)
+    arrow(0.522, 0.515, 0.572, 0.515)
+    fig.text(0.547, 0.545, "AD", fontsize=5.2, ha="center", va="center", color=INK2)
+    arrow(0.572, 0.445, 0.522, 0.445)
+    fig.text(0.547, 0.415, "train", fontsize=5.2, ha="center", va="center", color=INK2)
+    arrow(0.298, 0.60, 0.338, 0.60)
+    outs = [(y_top, C_EQ, "Equilibrium", "a → mineral rate", 0.575, eq_txt, 0.82),
+            (y_bot, C_BL, "Correction-based", "transport + learned δN", 0.11, bl_txt, 0.985)]
+    for yo, col, name, note, py, res, ratio in outs:
+        arrow(0.522, yo, 0.745, yo)
+        fig.text(0.632, yo + 0.045, name, weight="bold", fontsize=6.3, ha="center", va="center", color=col)
+        fig.text(0.632, yo - 0.045, note, fontsize=5.6, ha="center", va="center", color=INK)
+        _curve_sketch(fig, [0.79, py, 0.195, 0.28], ratio, col, res)
+    # legend of the right column
+    fig.lines.append(Line2D([0.79, 0.815], [0.93, 0.93], transform=fig.transFigure, color=INK2, lw=1.3))
+    fig.text(0.82, 0.93, "PINN", fontsize=6, va="center")
+    fig.lines.append(Line2D([0.885], [0.93], transform=fig.transFigure, marker="o", ms=2.6, mfc="white", mec=INK,
+                            mew=0.6, lw=0))
+    fig.text(0.896, 0.93, "numerical", fontsize=6, va="center")
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT.with_suffix(".png"), dpi=600)
+    fig.savefig(OUT.with_suffix(".pdf"))
+    print("written", OUT.with_suffix(".png"), "|", eq_txt, "|", bl_txt)
+
+
 if __name__ == "__main__":
     import sys
-    main() if "--scatter" in sys.argv else main_layout()
+    if "--scatter" in sys.argv:
+        main()
+    elif "--boxes" in sys.argv:
+        main_layout()
+    else:
+        main_pictorial()
