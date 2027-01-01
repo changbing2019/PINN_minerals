@@ -171,8 +171,8 @@ def main():
                          "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2})
     fig = plt.figure(figsize=(13 / 2.54, 5 / 2.54))
     ax = fig.add_axes([0.085, 0.2, 0.62, 0.66])
-    groups = [("eq", C_EQ, "Equilibrium PINN"), ("nobl", C_NOBL, "Kinetic PINN (direct)"),
-              ("bl", C_BL, "Kinetic PINN (correction)")]
+    groups = [("eq", C_EQ, "Equilibrium PINN"), ("nobl", C_NOBL, "Kinetic PINN\n(direct)"),
+              ("bl", C_BL, "Kinetic PINN\n(correction-based)")]
     for m, col, lab in groups:
         g = d[d.model == m]
         ax.scatter(g.rel_l2, g.mass_err, s=16, color=col, edgecolor="white", linewidth=0.5, zorder=3,

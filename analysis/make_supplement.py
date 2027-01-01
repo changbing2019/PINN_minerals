@@ -190,7 +190,7 @@ def main():
         "computed against CORE2D with the metrics of Table 3 of the paper. Unless stated otherwise, the mineral metrics "
         "exclude CORE2D's prescribed-concentration inflow nodes, and the relative L2 errors and the error ratio ρ use "
         "the outputs at 5–300 d (Section 4.3). Table S1 gives the affected values without these rules. The 2-D kinetic "
-        "PINNs of the paper are the correction PINNs (Section 3.4). Percentages are relative errors, NRMSE or relative "
+        "PINNs of the paper are the correction-based PINNs (Section 3.4). Percentages are relative errors, NRMSE or relative "
         "L2 errors in percent."))
     para(doc, (
         "Abbreviations and symbols: NRMSE, root mean square error normalized by the range of the CORE2D values over the model domain; NSE, "
@@ -201,11 +201,11 @@ def main():
         "with CORE2D, Table S6 compares the semi-analytical solution with CORE2D, and Table S8 compares the 2-D "
         "equilibrium PINN with the semi-analytical solution. Texts S1–S3 give method details referred to in the paper. Reason for the two exclusion rules: CORE2D does "
         "not react at its prescribed-concentration inflow nodes, and its first output (t = 0) still holds the initial "
-        "water on these nodes, whereas the correction PINNs and the semi-analytical solution hold the inflow water there from t = 0. Both properties follow from the way CORE2D implements prescribed-"
+        "water on these nodes, whereas the correction-based PINNs and the semi-analytical solution hold the inflow water there from t = 0. Both properties follow from the way CORE2D implements prescribed-"
         "concentration boundaries."))
 
     # Texts S1-S3: method details moved from the paper (v48) --------------------
-    para(doc, "Text S1. Conservative-species solution of the correction PINNs: evaluation and accuracy", size=10, bold=True)
+    para(doc, "Text S1. Conservative-species solution of the correction-based PINNs: evaluation and accuracy", size=10, bold=True)
     para(doc, (
         "The functions Sₙ of the series solution (Section 3.4 of the paper) are evaluated with the semi-infinite "
         "solution of van Genuchten and Alves (1982) for t ≤ 1 d and with the finite-domain eigenfunction solution "
@@ -297,7 +297,7 @@ def main():
     dom = pd.read_csv(RES / "pinn_outputs_domain.csv")             # collect_pinn_outputs.py
     rows = []
     for model, lab in (("equilibrium PINN", "equilibrium PINN"), ("kinetic PINN", "kinetic PINN"),
-                       ("semi-analytical", "semi-analytical solution"), ("correction PINN", "correction PINN"),
+                       ("semi-analytical", "semi-analytical solution"), ("correction PINN", "correction-based PINN"),
                        ("direct PINN", "direct PINN"), ("conservative control", "conservative control")):
         for c in order:
             dm = dom[(dom.model == model) & (dom.case == c)]
@@ -321,7 +321,7 @@ def main():
                                                                      "K2-1D", "K3-1D"]),
               ("Table S3c. Node metrics of the 2-D equilibrium PINN (one network for E1–E3), on the plume centerline.",
                ["E1-2D", "E2-2D", "E3-2D"]),
-              ("Table S3d. Node metrics of the 2-D kinetic correction PINNs, on the plume "
+              ("Table S3d. Node metrics of the 2-D kinetic correction-based PINNs, on the plume "
                "centerline.", K2D)]
     for cap, cases in blocks:
         rows, bold = [], []
@@ -372,7 +372,7 @@ def main():
             g = load(fp.name)
             mins = [q for q in g.quantity.unique() if q in MINERALS]
             im = np.concatenate([val(g, "∫ΔM relative error", q) for q in mins])
-            rows.append([f"{LABEL[c]}, correction PINN, {lab}", f"{val(g, 'node NSE').min():.3f}", rng(val(g, "t50 relative error")),
+            rows.append([f"{LABEL[c]}, correction-based PINN, {lab}", f"{val(g, 'node NSE').min():.3f}", rng(val(g, "t50 relative error")),
                          rng(im)])
     for c in K2D:
         for tag, lab in (("lt1r025", "run 1"), ("lt1r025s7", "run 2")):
@@ -382,7 +382,7 @@ def main():
             rows.append([f"{LABEL[c]}, direct PINN, {lab}", f"{val(g, 'node NSE').min():.3f}", rng(val(g, "t50 relative error")),
                          rng(im)])
     g = load("acceptance_K1-2D-Da0.1_eb_ctp120k.csv")
-    rows.append(["2-D kinetic, Case 1, Da = 0.1, correction PINN with separate A and B corrections",
+    rows.append(["2-D kinetic, Case 1, Da = 0.1, correction-based PINN with separate A and B corrections",
                  f"{val(g, 'node NSE').min():.3f}",
                  rng(val(g, "t50 relative error")), rng(val(g, "∫ΔM relative error", "AB"))])
     rows.append(["2-D kinetic, Case 1, Da = 0.1, conservative control", f"{val(ctrl, 'node NSE').min():.3f}",

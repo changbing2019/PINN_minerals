@@ -118,7 +118,7 @@ def figure7(data):
     x_nodes = [2, 4, 7]
     h = [Line2D([], [], color=c, lw=1.3, marker="o", ms=3.0, mfc="white", mec=c, mew=0.8, label=f"x = {x:g} dm")
          for c, x in zip(NODE_COLORS, x_nodes)]
-    h += [Line2D([], [], color=MUTED, lw=1.3, label="Correction PINN"),
+    h += [Line2D([], [], color=MUTED, lw=1.3, label="Correction-based PINN"),
           Line2D([], [], color=MUTED, lw=0.9, ls=DASH, label="Direct PINN"),
           Line2D([], [], color=MUTED, lw=0, marker="o", ms=3.0, mfc="white", mec=MUTED, label="CORE2D")]
     fig.legend(handles=h, loc="upper center", ncol=len(h), bbox_to_anchor=(0.5, 0.997), fontsize=7.2,
@@ -151,7 +151,7 @@ def figure8(data):
         title = CASES[name][4]
         show_x = r == 2
         vmax = float(np.percentile(g[1:], 99.5))
-        for k, (v, lab) in enumerate([(g, "CORE2D"), (v_eb, "Correction PINN")]):
+        for k, (v, lab) in enumerate([(g, "CORE2D"), (v_eb, "Correction-based PINN")]):
             ax = fig.add_subplot(gs[r, 2 * k])
             im = ax.pcolormesh(X, Y, v, cmap="Oranges", vmin=0, vmax=vmax, shading="gouraud", rasterized=True)
             decorate(ax, f"({next(letters)}) {lab}", show_x, k == 0)
@@ -164,7 +164,7 @@ def figure8(data):
         e_eb, e_pl, lim = e_eb / 10 ** ex, e_pl / 10 ** ex, lim / 10 ** ex
         norm = TwoSlopeNorm(0.0, -lim, lim)
         print(f"{name} {q}: colour limit +-{lim * 10 ** ex:.3g} mol/L; CORE2D max {g[1:].max():.3g}")
-        for k, (e, lab) in enumerate([(e_eb, "Correction PINN"), (e_pl, "Direct PINN")]):
+        for k, (e, lab) in enumerate([(e_eb, "Correction-based"), (e_pl, "Direct")]):
             ax = fig.add_subplot(gs[r, 5 + 2 * k])
             im = ax.pcolormesh(X, Y, e, cmap="RdBu_r", norm=norm, shading="gouraud", rasterized=True)
             decorate(ax, f"({next(letters)}) {lab} − CORE2D", show_x, False)

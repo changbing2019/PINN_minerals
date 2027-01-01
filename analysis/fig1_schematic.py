@@ -112,7 +112,7 @@ ax.text(53, 10.2, "fixed number of iterations", ha="center", fontsize=6.5, color
 
 # ---------------------------------------------------------------- inset: correction PINN
 box(1.5, 1.5, 37, 20, C_CORR, FILL_CORR, lw=1.0)
-ax.text(3.5, 18.6, "Correction PINN (2-D kinetic cases, Eq. 19)", ha="left", va="center", fontsize=7.5, weight="bold")
+ax.text(3.5, 18.6, "Correction-based PINN (2-D kinetic cases, Eq. 19)", ha="left", va="center", fontsize=6.8, weight="bold")
 ax.text(3.5, 13.2, "$C_j \\;=\\;$", ha="left", va="center", fontsize=8.5)
 box(10.3, 10.4, 17.4, 5.6, INK2, "white", lw=0.7, r=0.8)
 ax.text(19.0, 13.2, "$C_j^{0} + a\\,(C_j^{p} - C_j^{0})$", ha="center", va="center", fontsize=8)
@@ -121,7 +121,7 @@ box(30.0, 10.4, 6.6, 5.6, C_CORR, "white", lw=0.9, r=0.8)
 ax.text(33.3, 13.2, "$\\delta N_j$", ha="center", va="center", fontsize=8.5)
 ax.text(19.0, 8.6, "conservative-species solution\nfrom the analytical $a$ (Section 3.4)", ha="center", va="top", fontsize=6.2, color=INK2,
         linespacing=1.1)
-ax.text(33.3, 8.6, "network:\nreaction\ncorrection", ha="center", va="top", fontsize=6.2, color=INK2,
+ax.text(33.3, 8.6, "network:\nreaction-\ninduced\ncorrection", ha="center", va="top", fontsize=6.2, color=INK2,
         linespacing=1.1)
 
 OUT.mkdir(parents=True, exist_ok=True)

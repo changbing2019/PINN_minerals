@@ -31,8 +31,8 @@ plt.rcParams.update({"font.family": "Arial", "font.size": 8, "pdf.fonttype": 42,
                      "xtick.color": INK, "ytick.color": INK, "legend.frameon": False})
 
 COLS = [("equilibrium PINN", "1D", "1-D equilibrium"), ("kinetic PINN", "1D", "1-D kinetic"),
-        ("equilibrium PINN", "2D", "2-D equilibrium"), ("correction PINN", "2D", "2-D correction PINNs"),
-        ("direct PINN", "2D", "2-D direct PINNs")]
+        ("equilibrium PINN", "2D", "2-D equilibrium"), ("correction PINN", "2D", "2-D correction-based"),
+        ("direct PINN", "2D", "2-D direct")]
 
 
 def save(fig, n):
@@ -136,7 +136,7 @@ def figure10():
     for c in range(4):
         axs[3, c].set_xlabel("Time (d)", fontsize=7)
     handles = [Line2D([], [], ls="", marker="o", ms=3.5, mfc="white", mec=INK, label="CORE2D"),
-               Line2D([], [], color=INK, lw=1.2, label="PINN (equilibrium, kinetic or correction)"),
+               Line2D([], [], color=INK, lw=1.2, label="PINN (equilibrium, kinetic or correction-based)"),
                Line2D([], [], color=INK, lw=1.0, ls=(0, (3, 2)), label="Direct PINN"),
                Line2D([], [], color="#666666", lw=1.0, ls=(0, (1, 1.2)), label="Semi-analytical solution")]
     fig.legend(handles=handles, loc="upper center", ncol=4, fontsize=7, bbox_to_anchor=(0.5, 1.0))
