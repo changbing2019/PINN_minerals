@@ -117,7 +117,13 @@ def borders(table):
         e.set(qn("w:sz"), "4" if edge != "insideH" else "2")
         e.set(qn("w:color"), "000000" if edge != "insideH" else "BFBFBF")
         b.append(e)
-    pr.append(b)
+    # schema order of tblPr: tblBorders comes before shd, tblLayout, tblCellMar, tblLook, tblCaption
+    later = [c for c in pr if c.tag in {qn(f"w:{n}") for n in
+                                         ("shd", "tblLayout", "tblCellMar", "tblLook", "tblCaption", "tblDescription")}]
+    if later:
+        later[0].addprevious(b)
+    else:
+        pr.append(b)
 
 
 def add_table(doc, caption, header, rows, widths, note=None, bold_cells=()):
@@ -214,7 +220,7 @@ def main():
         "conservative components stay exact. In Case 3, for example, u = C_A − C_B + C_C changes by "
         "δ[N_AB − (N_AB + N_CB) + N_CB] = 0. The initial- and boundary-condition terms remain in the loss with the "
         "same weights as in the direct PINNs. Positivity is not enforced, but on a dense grid in space and time the "
-        "predicted concentrations of the trained networks never fell more than 0.6 % below the lowest concentration "
+        "predicted concentrations of the trained networks never fell more than 0.6% below the lowest concentration "
         "of the two waters."))
     para(doc, "Text S2. Training details", size=10, bold=True)
     para(doc, (
@@ -237,7 +243,7 @@ def main():
         "and 1000 on the lateral boundaries in 2-D. In 1-D, these points are drawn with replacement from fixed pools: "
         "100,000 interior points from a Latin hypercube design, supplemented by 20,000 points distributed uniformly "
         "in time (restricted to t ≤ 50 d in Case 1 at Da = 10) and 10,000 points near the inlet (x ≤ 2 dm), and "
-        "30,000 initial-condition and 30,000 inlet points. In 2-D, the points are redrawn at every iteration, and 30–70 % "
+        "30,000 initial-condition and 30,000 inlet points. In 2-D, the points are redrawn at every iteration, and 30–70% "
         "of the interior points are concentrated where the solution changes most: near the edges of the inlet band, "
         "close to the inlet and, in the kinetic cases, at early and late times. The remaining interior points are "
         "drawn uniformly (equilibrium) or by Latin hypercube sampling (kinetic), and one third of the inlet points are "
@@ -250,21 +256,21 @@ def main():
     para(doc, "Text S3. Training experiments with the 2-D equilibrium network", size=10, bold=True)
     para(doc, (
         "In the first configuration of the network, the zero-gradient condition at the lateral boundaries was a term of "
-        "the loss, and the inlet and initial conditions were weighted by 20 and 10. That network underestimated the mineral by 25, 34 and 24 % in E1, E2 and E3 (30, 39 and 29 % in a second "
+        "the loss, and the inlet and initial conditions were weighted by 20 and 10. That network underestimated the mineral by 25, 34 and 24% in E1, E2 and E3 (30, 39 and 29% in a second "
         "training run). Its breakthrough at x = 4 and 7 dm "
         "came 3–13 d early, and it let plume water leak through the lateral boundaries. Imposing this condition exactly "
         "removed the leak and improved the breakthrough curves, but the deficit grew to "
-        "31, 41 and 31 %, because the inlet profile was still smooth (Table S4). Short test runs of 10,000 iterations then "
+        "31, 41 and 31%, because the inlet profile was still smooth (Table S4). Short test runs of 10,000 iterations then "
         "varied the treatment of the inlet. A larger inlet weight sharpened the inlet profile, but on its own it "
         "overrode the initial condition near x = 0 at early times, so that plume water reached x = 2 dm too early. "
-        "With a weight of 1000 the mineral was overestimated by more than 30 %. Increasing the initial-condition "
+        "With a weight of 1000 the mineral was overestimated by more than 30%. Increasing the initial-condition "
         "weight together with the inlet weight removed the early arrival. The larger residuals of the first days then "
         "drove the causal weights of the later time slices to zero, which a smaller causality parameter (ε = 0.02) "
         "prevented. Extra collocation points near the inlet, Fourier features of higher frequency, a stretched "
         "coordinate near the inlet and an inflow boundary condition imposed exactly by a blending function did not help. In the "
         "last case the network still had to reproduce the sharp profile, which the blending amplified in the "
         "residual. The final network, trained with inlet and initial-condition weights of 300 and 150, reduced the "
-        "deficit to 14–22 % but did not remove it, and a second training run gave deficits within 0.3 percentage "
+        "deficit to 14–22% but did not remove it, and a second training run gave deficits within 0.3 percentage "
         "points of the first. Because these weights were selected with short test runs evaluated against CORE2D, "
         "the final network is not a blind test."))
 
@@ -339,8 +345,8 @@ def main():
                     bold += [(ri, 3 + k) for k in range(3) if cell[k][1]]
         add_table(doc, cap, ["Case", "Quantity", "x (dm)", "NRMSE (%)", "NSE", "t50 error (%)"], rows,
                   [4.2, 2.4, 1.6, 2.2, 2.0, 2.4], bold_cells=bold,
-                  note="NSE is evaluated only where the series spans at least 10 % of the "
-                       "range over the model domain, and t50 only for solutes that change by at least 10 % (Section 4.3); – marks "
+                  note="NSE is evaluated only where the series spans at least 10% of the "
+                       "range over the model domain, and t50 only for solutes that change by at least 10% (Section 4.3); – marks "
                        "metrics that do not apply.")
 
     # S4 -------------------------------------------------------------------
@@ -468,7 +474,7 @@ def main():
         rows.append([f"{r['t']:g}", f"{r['x']:g}", f"{r['ratio_int_ay2']:.2f}", f"{r['ratio_int_ax2']:.2f}",
                      f"{r['ratio_int_rate']:.2f}", f"{wr:.2f}", f"{cr:.2f}", f"{cr ** 2 / wr:.2f}"])
     add_table(doc, "Table S8. 2-D equilibrium case E1: ratios of PINN to semi-analytical values of the "
-                   "integrals across the domain width of (∂a/∂y)² and (∂a/∂x)², of the mineral rate, of the 10–90 % "
+                   "integrals across the domain width of (∂a/∂y)² and (∂a/∂x)², of the mineral rate, of the 10–90% "
                    "width of the mixing zones and of the change in mixing ratio across them, at four distances from "
                    "the inlet.",
               ["t (d)", "x (dm)", "∫(∂a/∂y)² dy", "∫(∂a/∂x)² dy", "∫rate dy", "Width", "Contrast",
@@ -477,6 +483,9 @@ def main():
                    "the width; the last column is this prediction from the measured width and contrast.")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    zoom = doc.settings.element.find(qn("w:zoom"))
+    if zoom is not None and zoom.get(qn("w:percent")) is None:
+        zoom.set(qn("w:percent"), "100")  # required by the schema; python-docx's template omits it
     doc.save(OUT)
     print("written", OUT)
 

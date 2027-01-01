@@ -130,7 +130,7 @@ def main_two_panel():
         ax.text(0.15, yc + 0.27, lab, fontsize=6.3, color=INK, va="bottom", zorder=4,
                 bbox=dict(fc="white", ec="none", pad=0.6))
     ax.axvline(10, color=INK2, lw=0.6, ls=(0, (3, 2)), zorder=1)
-    ax.text(10.3, -0.55, "10 % limit", fontsize=5.8, color=INK2, va="bottom",
+    ax.text(10.3, -0.55, "10% limit", fontsize=5.8, color=INK2, va="bottom",
             bbox=dict(fc="white", ec="none", pad=0.4))
     ax.set_xlim(0, 24); ax.set_ylim(-0.6, 2.75)
     ax.set_yticks([]); ax.set_xticks([0, 5, 10, 15, 20])
